@@ -26,7 +26,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hotel La Rocca San Marino – Centro Storico">
+  <meta property="og:image:alt" content="Hotel La Rocca San Marino – Historic Center">
   <meta property="og:site_name" content="Hotel La Rocca San Marino">
   <meta property="og:locale" content="en_US">
 
@@ -46,7 +46,7 @@
   </noscript>
   <link rel="stylesheet" href="../css/style.css">
   <script src="https://unpkg.com/lucide@latest" defer></script>
-  <link rel="preload" as="image" href="../content/foto/hero-poster.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="../content/foto/home-hero.webp" fetchpriority="high">
 </head>
 <body>
 
@@ -63,7 +63,7 @@
           </span>
           <span class="nav-menu-label" data-i18n="nav_menu">MENU</span>
         </button>
-        <a href="#" class="nav-block-action btn-richiedi" data-camera="To be defined" data-i18n="nav_book_short">BOOK</a>
+        <a href="#" class="nav-block-action btn-richiedi" data-camera="To be defined" data-i18n="nav_book_short" data-crm-booking>BOOK</a>
       </div>
 
       <!-- A DESTRA: Social Ufficiali e Lingua -->
@@ -140,7 +140,7 @@
             <li><a href="dove-siamo" data-i18n="nav_location">LOCATION</a></li>
           </ul>
           <div class="nav-overlay-actions">
-            <a href="#" class="btn btn-primary btn-richiedi" data-camera="To be defined" data-i18n="nav_book">BOOK NOW</a>
+            <a href="#" class="btn btn-primary btn-richiedi" data-camera="To be defined" data-i18n="nav_book" data-crm-booking>BOOK NOW</a>
           </div>
         </div>
         <div class="nav-overlay-col nav-overlay-info">
@@ -173,55 +173,61 @@
     </div>
   </div>
 
-  <!-- ==================== HERO ==================== -->
-  <section class="hero" id="hero">
-    <div class="hero-video-wrapper">
-      <video id="heroVideo" src="../content/video/video_mod1.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="../content/foto/hero-poster.webp">
-        <source src="../content/video/video_mod1.mp4" type="video/mp4">
-      </video>
-      <script>
-        (function() {
-          var v = document.getElementById('heroVideo');
-          if (v) {
-            v.muted = true;
-            v.defaultMuted = true;
-            var p = v.play();
-            if (p !== undefined) {
-              p.catch(function() {
-                var unlock = function() {
-                  v.muted = true;
-                  v.play();
-                  ['touchstart', 'touchend', 'pointerdown', 'scroll'].forEach(function(e) {
-                    window.removeEventListener(e, unlock, true);
-                  });
-                };
-                ['touchstart', 'touchend', 'pointerdown', 'scroll'].forEach(function(e) {
-                  window.addEventListener(e, unlock, { capture: true, passive: true, once: true });
-                });
-              });
-            }
-          }
-        })();
-      </script>
-    </div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <div class="hero-brand-logo">
-        <a href="./" title="Hotel La Rocca San Marino">
-          <img src="../content/logo.png" alt="Hotel La Rocca San Marino" decoding="async" width="500" height="500">
-        </a>
-      </div>
-<p class="subtitle">San Marino · Historic Old Town</p>
-      <h1>Hotel La Rocca</h1>
-      <p class="tagline">A unique experience in the heart of the world's oldest Republic. Elegance, comfort, and breathtaking views over the hills and valleys of San Marino.</p>
-      <div class="hero-cta">
-        <a href="camere" class="btn btn-primary">Discover Rooms</a>
-        <a href="#about" class="btn btn-outline">Our Heritage</a>
-      </div>
-    </div>
-    <div class="hero-scroll-indicator">
-      <span>Scroll</span>
+  <!-- ==================== HERO STATICA ==================== -->
+  <section class="hero-static" id="hero">
+    <img src="../content/foto/home-hero.webp"
+      alt="Hotel La Rocca – Dream, relax, experience San Marino in the heart of the historic center"
+      class="hero-static-img" loading="eager" fetchpriority="high" decoding="async" width="1603" height="912">
+    <div class="hero-static-scrim" aria-hidden="true"></div>
+    <a href="#home-showcase" class="hero-scroll-indicator hero-static-scroll" aria-label="Scroll to next section">
+      <span data-i18n="hero_scroll">Scroll</span>
       <div class="scroll-line"></div>
+    </a>
+  </section>
+
+  <!-- ==================== FRASE 1 & PHOTO CAROUSEL ==================== -->
+  <section class="section-padding home-showcase-section" id="home-showcase">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="overline" data-i18n="hero_subtitle">San Marino · Historic Old Town</p>
+        <h1 data-i18n="hero_title">Hotel La Rocca</h1>
+        <div class="section-divider"></div>
+        <p data-i18n="hero_tagline">A unique experience in the world's oldest Republic.</p>
+      </div>
+
+      <div class="home-gallery-carousel reveal" id="homeGalleryCarousel" aria-label="Hotel La Rocca and San Marino photo gallery">
+        <div class="home-gallery-stage">
+          <div class="home-gallery-track">
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-1.webp" alt="Scenic sunset view of San Marino" loading="lazy" decoding="async" width="1365" height="2048">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-2.webp" alt="Palazzo Pubblico in San Marino historic center" loading="lazy" decoding="async" width="1638" height="2048">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-3.webp" alt="Hotel La Rocca San Marino Reception" loading="lazy" decoding="async" width="1200" height="1600">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-4.webp" alt="Panoramic balcony overlooking the hills of San Marino" loading="lazy" decoding="async" width="1377" height="1142">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-5.webp" alt="Sogno Room with illuminated Moon decor – Hotel La Rocca" loading="lazy" decoding="async" width="1744" height="2495">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-6.webp" alt="Desiderio Room with panoramic balcony – Hotel La Rocca" loading="lazy" decoding="async" width="1116" height="1409">
+            </div>
+          </div>
+
+          <div class="home-gallery-nav-bar">
+            <button type="button" class="home-gallery-arrow side-arrow prev" aria-label="Previous photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="home-gallery-arrow side-arrow next" aria-label="Next photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -229,27 +235,30 @@
   <section class="section-padding" id="about">
     <div class="container">
       <div class="section-header reveal">
-        <p class="overline">Our Heritage</p>
-        <h2>A Haven of Elegance in the Historic Center</h2>
+        <p class="overline">Our Story</p>
+        <h2>The warmth of home, the charm of San Marino.</h2>
         <div class="section-divider"></div>
-        <p>Located in the very heart of the Republic of San Marino, Hotel La Rocca is the ideal starting point to explore this UNESCO World Heritage town.</p>
+        <p>In the enchanting historic center of San Marino, among alleys steeped in history, fascinating monuments, and breathtaking views, you can enjoy a unique experience dedicated to relaxation and hospitality.</p>
       </div>
 
-      <div class="about-grid">
-        <div class="about-image reveal">
-          <img src="../content/foto/radici-6.webp" alt="Panoramic view Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
+      <div class="about-grid about-grid-portrait">
+        <div class="about-image about-image-portrait reveal">
+          <img src="../content/foto/home-about-desiderio.webp" alt="Desiderio Room with starry ceiling – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1354" height="1830">
         </div>
         <div class="about-text reveal">
           <h3>Where History Meets <span class="text-gold">Comfort</span></h3>
-          <p>At Hotel La Rocca, located in the historic heart of San Marino, we offer a unique and unforgettable experience. Our family-run management is committed to providing a warm and welcoming atmosphere, with personalized service that will make you feel right at home. Thanks to our privileged location atop Mount Titano, you will enjoy breathtaking views of the historic town and the surrounding scenery.</p>
-          <p>Our rooms, equipped with all modern comforts, are designed to ensure maximum relaxation. We offer air conditioning, private bathrooms with hairdryer and shower enclosure, free Wi-Fi, an All Inclusive minibar, and plasma TV. We care about the environment and sustainability: room sanitization is carried out using ozone systems. Our staff is always at your disposal for tips, concierge assistance, and organizing your activities. Contact us directly by email or phone to request information and room photos.</p>
+          <p>The hotel's privileged location lets you immerse yourself in the timeless atmosphere of the UNESCO World Heritage historic center and comfortably explore the wonders of the world's oldest Republic.</p>
+          <p>Our rooms are designed to offer you a pleasant and relaxing stay in a setting where you can truly feel at home. Some rooms also feature a balcony with panoramic views, allowing you to enjoy special moments admiring the stunning landscapes of San Marino and its surroundings.</p>
+          <p>At your disposal you will find every modern comfort: private bathroom with shower enclosure, hairdryer, air conditioning, minibar, 40” Smart TV, and free Wi-Fi.</p>
+          <p>Davide and Donatella will be at your disposal to make your stay even more enjoyable, happy to share advice and recommendations to organize visits, excursions, and activities to discover San Marino and its surroundings.</p>
+          <p>Contact us directly by email or phone: we will be delighted to answer every inquiry and help you plan the perfect stay.</p>
 
           <div class="about-features">
             <div class="about-feature">
               <span class="icon"><i data-lucide="castle"></i></span>
               <div>
                 <h4>UNESCO Historic Center</h4>
-                <p>A few steps from the Three Towers</p>
+                <p>A few steps from the Three Towers and main landmarks</p>
               </div>
             </div>
             <div class="about-feature">
@@ -260,17 +269,17 @@
               </div>
             </div>
             <div class="about-feature">
-              <span class="icon"><i data-lucide="concierge-bell"></i></span>
+              <span class="icon"><i data-lucide="parking-circle"></i></span>
               <div>
-                <h4>Personalized Hospitality</h4>
-                <p>Attentive, personalized care</p>
+                <h4>Parking</h4>
+                <p>Public car parks in the immediate vicinity</p>
               </div>
             </div>
             <div class="about-feature">
-              <span class="icon"><i data-lucide="parking-circle"></i></span>
+              <span class="icon"><i data-lucide="concierge-bell"></i></span>
               <div>
-                <h4>Nearby Parking</h4>
-                <p>Public parking just a 3-min walk away</p>
+                <h4>Personalized Hospitality</h4>
+                <p>Attentive care for every detail</p>
               </div>
             </div>
           </div>
@@ -284,124 +293,107 @@
     <div class="container">
       <div class="section-header reveal">
         <p class="overline">Our Rooms</p>
-        <h2>A Unique Experience for Every Guest</h2>
+        <h2>Eleven rooms, eleven ways to feel at home</h2>
         <div class="section-divider"></div>
-        <p>Eleven unique rooms, each with its own character and soul. Discover the one made for you.</p>
+        <p>Hotel La Rocca features eleven rooms, each one different from the next, with its own style and personality. Cozy and comfortable spaces designed to offer you a pleasant stay in the heart of San Marino. Discover the room that suits you best and let Hotel La Rocca welcome you!</p>
       </div>
 
-      <div class="rooms-grid">
-        <!-- Camera Anima -->
-        <div class="room-card reveal">
+      <div class="rooms-grid rooms-grid-categories">
+        <!-- Category 1: Deluxe Double – Sogno -->
+        <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/anima.webp" alt="Camera Anima – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1200" height="632">
-            <span class="room-badge">Single</span>
+            <img src="../content/foto/cat-deluxe-sogno.webp" alt="Deluxe Double Room Sogno – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="713" height="1135">
+            <span class="room-badge">Deluxe Double</span>
           </div>
           <div class="room-card-body">
-            <h3>Anima</h3>
-            <p class="room-desc">Cozy single room with historic center view, private bathroom, air conditioning, Wi-Fi, plasma TV, and All Inclusive minibar.</p>
+            <h3>“Sogno”</h3>
+            <p class="room-desc">A room of exclusive charm, where elegance and romance meet. The Moon, centerpiece of the space, creates an enveloping and evocative atmosphere, making your stay unique and special.</p>
           </div>
           <div class="room-card-footer">
-            <a href="camere#anima" class="btn btn-secondary">Discover</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Anima">Request a Quote</button>
+            <a href="camere#deluxe" class="btn btn-secondary">Discover</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Sogno" data-crm-booking>Request a Quote</button>
           </div>
         </div>
 
-        <!-- Camera Armonia -->
-        <div class="room-card reveal">
+        <!-- Category 2: Superior Double – Desiderio -->
+        <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/armonia.webp" alt="Camera Armonia – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Armonia</span>
+            <img src="../content/foto/cat-superior-desiderio.webp" alt="Superior Double Room Desiderio – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1354" height="1830">
+            <span class="room-badge">Superior Double</span>
           </div>
           <div class="room-card-body">
-            <h3>Armonia</h3>
-            <p class="room-desc">A room designed for those seeking balance and serenity. Warm furnishings and natural tones for a rejuvenating stay in the heart of San Marino.</p>
+            <h3>“Desiderio”</h3>
+            <p class="room-desc">Ideal for couples, this room stands out for its enchanting starry-sky ceiling above the bed, creating an intimate and special atmosphere.</p>
           </div>
           <div class="room-card-footer">
-            <a href="camere#armonia" class="btn btn-secondary">Discover</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Armonia">Request a Quote</button>
+            <a href="camere#superior" class="btn btn-secondary">Discover</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Desiderio" data-crm-booking>Request a Quote</button>
           </div>
         </div>
 
-        <!-- Camera Desiderio -->
-        <div class="room-card reveal">
+        <!-- Category 3: Quadruple Room – Incanto -->
+        <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/desiderio.webp" alt="Camera Desiderio – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Desiderio</span>
+            <img src="../content/foto/cat-quadrupla-incanto.webp" alt="Quadruple Room Incanto – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1536" height="1024">
+            <span class="room-badge">Quadruple Room</span>
           </div>
           <div class="room-card-body">
-            <h3>Desiderio</h3>
-            <p class="room-desc">An intimate and refined space where every detail invites relaxation. The perfect place for a special getaway.</p>
+            <h3>“Incanto”</h3>
+            <p class="room-desc">Spacious and welcoming, ideal for families or small groups.</p>
           </div>
           <div class="room-card-footer">
-            <a href="camere#desiderio" class="btn btn-secondary">Discover</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Desiderio">Request a Quote</button>
+            <a href="camere#quadrupla" class="btn btn-secondary">Discover</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Incanto" data-crm-booking>Request a Quote</button>
           </div>
         </div>
 
-        <!-- Camera Incanto -->
-        <div class="room-card reveal">
+        <!-- Category 4: Triple Room – Armonia, Legame, Speranza -->
+        <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/incanto.webp" alt="Camera Incanto – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Incanto</span>
+            <img src="../content/foto/cat-tripla.webp" alt="Triple Rooms Armonia, Legame, Speranza – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1920" height="1163">
+            <span class="room-badge">Triple Room</span>
           </div>
           <div class="room-card-body">
-            <h3>Incanto</h3>
-            <p class="room-desc">A room that enchants at first glance. Elegant finishes and soft light that embrace every moment of your stay.</p>
+            <h3>“Armonia” · “Legame” · “Speranza”</h3>
+            <p class="room-desc">A welcoming and comfortable solution, perfect for couples, families, or small groups.</p>
           </div>
           <div class="room-card-footer">
-            <a href="camere#incanto" class="btn btn-secondary">Discover</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Incanto">Request a Quote</button>
+            <a href="camere#triple" class="btn btn-secondary">Discover</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Triple (Armonia / Legame / Speranza)" data-crm-booking>Request a Quote</button>
           </div>
         </div>
 
-        <!-- Camera Sogno -->
-        <div class="room-card reveal">
+        <!-- Category 5: Double Room – Origini, Radici, Rinascita -->
+        <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/sogno.webp" alt="Camera Sogno – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Sogno</span>
+            <img src="../content/foto/cat-matrimoniale.webp" alt="Double Rooms Origini, Radici, Rinascita – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1080" height="1620">
+            <span class="room-badge">Double Room</span>
           </div>
           <div class="room-card-body">
-            <h3>Sogno</h3>
-            <p class="room-desc">A dreamlike oasis where comfort and design blend to create unforgettable nights with views of the medieval towers.</p>
+            <h3>“Origini” · “Radici” · “Rinascita”</h3>
+            <p class="room-desc">Simple and welcoming, ideal for a couples' getaway or solo travelers.</p>
           </div>
           <div class="room-card-footer">
-            <a href="camere#sogno" class="btn btn-secondary">Discover</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Sogno">Request a Quote</button>
+            <a href="camere#matrimoniali" class="btn btn-secondary">Discover</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Double (Origini / Radici / Rinascita)" data-crm-booking>Request a Quote</button>
           </div>
         </div>
 
-        <!-- Camera Radici -->
-        <div class="room-card reveal">
+        <!-- Category 6: Single Room – Quiete, Anima -->
+        <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/radici.webp" alt="Camera Radici – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Radici</span>
+            <img src="../content/foto/cat-singola.webp" alt="Single Rooms Quiete, Anima – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1620" height="1080">
+            <span class="room-badge">Single Room</span>
           </div>
           <div class="room-card-body">
-            <h3>Radici</h3>
-            <p class="room-desc">Inspired by San Marino traditions, this room celebrates authenticity with natural materials and an enveloping atmosphere.</p>
+            <h3>“Quiete” · “Anima”</h3>
+            <p class="room-desc">Our single room is designed for solo travelers. Cozy and carefully finished, it features a comfortable small double bed, ideal for offering extra space and comfort while resting.</p>
           </div>
           <div class="room-card-footer">
-            <a href="camere#radici" class="btn btn-secondary">Discover</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Radici">Request a Quote</button>
+            <a href="camere#singole" class="btn btn-secondary">Discover</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Single (Quiete / Anima)" data-crm-booking>Request a Quote</button>
           </div>
         </div>
-
-        <!-- Camera Quiete (hidden for 6-room preview)
-        <div class="room-card reveal">
-          <div class="room-card-image">
-            <img src="../content/foto/quiete.webp" alt="Camera Quiete – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Quiete</span>
-          </div>
-          <div class="room-card-body">
-            <h3>Quiete</h3>
-            <p class="room-desc">A silent retreat designed for those who wish to disconnect from routine. Soft lighting and absolute comfort for total relaxation.</p>
-          </div>
-          <div class="room-card-footer">
-            <a href="camere#quiete" class="btn btn-secondary">Discover</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Quiete">Request a Quote</button>
-          </div>
-        </div>
-        -->
       </div>
 
       <!-- Mobile Room Navigation Arrows & Swipe Hint -->
@@ -432,37 +424,47 @@
       <div class="services-grid">
         <div class="service-card reveal">
           <span class="service-icon"><i data-lucide="coffee"></i></span>
-          <h3>Breakfast at the Bar</h3>
-          <p>Breakfast is available at our on-site bar. An optional service featuring fresh local and international delicacies to start your day right.</p>
+          <h3>Hotel Bar</h3>
+          <p>Our hotel features a welcoming indoor bar available to our guests. The service is optional, paid separately, and not included in the room rate.</p>
         </div>
         <div class="service-card reveal">
           <span class="service-icon"><i data-lucide="wifi"></i></span>
-          <h3>Free High-Speed Wi-Fi</h3>
-          <p>Fast, reliable internet connection available in all hotel areas and guest rooms.</p>
+          <h3>Free Wi-Fi</h3>
+          <p>Internet connection available in all areas of the hotel and in all rooms.</p>
         </div>
         <div class="service-card reveal">
           <span class="service-icon"><i data-lucide="parking-circle"></i></span>
-          <h3>Partner Parking</h3>
-          <p>Detailed guidance on affiliated nearby parking and seamless management of the Historic Center ZTL zone.</p>
+          <h3>Parking</h3>
+          <p>The hotel is located in the Historic Center ZTL, just a few steps from public car parks No. 6 and No. 7 at a rate of € 6 per 24 h.</p>
         </div>
         <div class="service-card reveal">
-          <span class="service-icon"><i data-lucide="map"></i></span>
-          <h3>Strategic Location</h3>
-          <p>In the vibrant heart of the UNESCO Old Town, just moments from the Three Towers, museums, and finest restaurants.</p>
+          <span class="service-icon"><i data-lucide="concierge-bell"></i></span>
+          <h3>Reception</h3>
+          <p>We will be delighted to welcome you and help you discover San Marino, with recommendations for restaurants, sights, scenic itineraries, and experiences to make your stay special. Check-in from 14:00 to 19:00 · Check-out by 10:00.</p>
         </div>
         <div class="service-card reveal">
-          <span class="service-icon"><i data-lucide="luggage"></i></span>
-          <h3>Luggage Storage</h3>
-          <p>Complimentary luggage storage service so you can explore San Marino freely even after checking out.</p>
+          <span class="service-icon"><i data-lucide="cigarette-off"></i></span>
+          <h3>Non-Smoking Rooms</h3>
+          <p>All rooms are strictly non-smoking.</p>
         </div>
         <div class="service-card reveal">
-          <span class="service-icon"><i data-lucide="mountain"></i></span>
-          <h3>Panoramic Views</h3>
-          <p>Many of our rooms boast spectacular sweeping views across the rolling hills and valleys of San Marino.</p>
+          <span class="service-icon"><i data-lucide="ban"></i></span>
+          <h3>Pets</h3>
+          <p>Pets are not allowed inside the property.</p>
         </div>
       </div>
 
-      <div class="text-center reveal" style="margin-top: var(--space-2xl);">
+      <!-- Navigazione frecce carosello servizi su mobile (niente dots) -->
+      <div class="services-scroll-nav">
+        <button type="button" class="services-scroll-arrow prev" id="servicesScrollPrev" aria-label="Previous service" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="services-scroll-arrow next" id="servicesScrollNext" aria-label="Next service">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="text-center reveal services-cta-wrap" style="margin-top: var(--space-2xl);">
         <a href="servizi" class="btn btn-outline">All Services →</a>
       </div>
     </div>
@@ -525,6 +527,16 @@
         </div>
       </div>
 
+      <!-- Navigazione frecce carosello recensioni su mobile (niente dots) -->
+      <div class="reviews-scroll-nav">
+        <button type="button" class="reviews-scroll-arrow prev" id="reviewsScrollPrev" aria-label="Previous review" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="reviews-scroll-arrow next" id="reviewsScrollNext" aria-label="Next review">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
       <!-- Scatola CTA per lasciare una recensione -->
       <div class="reviews-cta-box reveal">
         <div class="reviews-cta-text">
@@ -557,119 +569,12 @@
         <p class="overline">Direct Booking</p>
         <h2>Request a Custom Quote</h2>
         <p class="quote-card-lead">Fill out the form to receive our best guaranteed rate and check the real-time availability of our rooms.</p>
-        <button class="btn btn-primary btn-richiedi" data-camera="Da definire">Request a Free Quote</button>
+        <button class="btn btn-primary btn-richiedi" data-camera="Da definire" data-crm-booking>Request a Free Quote</button>
       </div>
     </div>
   </section>
 
   <!-- ==================== MODAL PREVENTIVO ==================== -->
-  <div class="modal-overlay" id="modal-preventivo">
-    <div class="modal">
-            <div class="modal-header">
-        <div class="modal-pre-title">
-          <img src="../content/logo.png" alt="Hotel La Rocca" loading="lazy" decoding="async" width="500" height="500">
-          <span data-i18n="form_badge">Hotel La Rocca &bull; San Marino</span>
-        </div>
-        <h2>Richiedi <span class="text-gold">Preventivo</span></h2>
-        <p class="modal-subtitle" data-i18n="form_subtitle">Preventivo gratuito e senza impegno con la miglior tariffa garantita.</p>
-        <button class="modal-close" aria-label="Chiudi">&times;</button>
-      </div>
-
-      <form id="form-preventivo" action="../invia-richiesta.php" method="POST">
-        <input type="hidden" name="lang" value="en">
-        <input type="hidden" name="lang" value="it">
-
-        <!-- Camera selezionata (readonly) -->
-        <div class="form-group">
-          <label for="camera_selezionata" data-i18n="form_room_label">Selected Room <span class="required">*</span></label>
-          <input type="text" id="camera_selezionata" name="camera_selezionata" readonly required>
-        </div>
-
-        <!-- Date -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="checkin" data-i18n="form_checkin">Check-in <span class="required">*</span></label>
-            <input type="date" id="checkin" name="checkin" required>
-          </div>
-          <div class="form-group">
-            <label for="checkout" data-i18n="form_checkout">Check-out <span class="required">*</span></label>
-            <input type="date" id="checkout" name="checkout" required>
-          </div>
-        </div>
-
-        <!-- Ospiti -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ospiti_adulti" data-i18n="form_adults">Adults <span class="required">*</span></label>
-            <select id="ospiti_adulti" name="ospiti_adulti" required>
-              <option value="">Select</option>
-              <option value="1">1 Adult</option>
-              <option value="2" selected>2 Adults</option>
-              <option value="3">3 Adults</option>
-              <option value="4">4 Adults</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="ospiti_bambini" data-i18n="form_children">Children</label>
-            <select id="ospiti_bambini" name="ospiti_bambini">
-              <option value="0" selected>No children</option>
-              <option value="1">1 Child</option>
-              <option value="2">2 Children</option>
-              <option value="3">3 Children</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Dati personali -->
-        <div class="form-group">
-          <label for="nome_cognome" data-i18n="form_name">Full Name <span class="required">*</span></label>
-          <input type="text" id="nome_cognome" name="nome_cognome" placeholder="e.g. John Smith" data-i18n-placeholder="form_name_ph" required>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="email" data-i18n="form_email">Email <span class="required">*</span></label>
-            <input type="email" id="email" name="email" placeholder="name@example.com" data-i18n-placeholder="form_email_ph" required>
-          </div>
-          <div class="form-group">
-            <label for="telefono"><span class="lbl-text">Phone</span> <span class="optional-tag">(optional)</span></label>
-            <input type="tel" id="telefono" name="telefono" placeholder="+44 7123 456789" data-i18n-placeholder="form_phone_ph">
-          </div>
-        </div>
-
-        <!-- Note -->
-        <div class="form-group">
-          <label for="richieste_speciali"><span data-i18n="form_notes">Special Requests / Notes</span> <span class="optional-tag" data-i18n="form_optional">(optional)</span></label>
-          <textarea id="richieste_speciali" name="richieste_speciali" placeholder="e.g. late arrival, baby cot, twin bed preference..." data-i18n-placeholder="e.g. late arrival, baby cot, twin bed preference..."></textarea>
-          <p class="form-disclaimer-note">Note: please do not enter health, sensitive or medical/allergy-related data unless strictly necessary for managing your stay.</p>
-        </div>
-
-        <!-- Honeypot Anti-spam -->
-        <div class="ohnohoney">
-          <label for="website">If you are human, leave this field blank</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-
-        <!-- reCAPTCHA v2 -->
-        <div class="recaptcha-wrapper">
-          <div class="g-recaptcha" data-sitekey="6LeayI8tAAAAABW8OtaExPvf7Fk1sF-on3CQiWGZ"></div>
-        </div>
-
-        <!-- Privacy GDPR -->
-        <div class="form-group">
-          <label class="form-checkbox">
-            <input type="checkbox" id="privacy" name="privacy" required>
-            <span>I declare that I have read the <a href="privacy" target="_blank">Privacy Policy</a> and accept the <a href="termini" target="_blank">Terms and Conditions</a>. <span class="required">*</span></span>
-          </label>
-        </div>
-
-        <!-- Submit -->
-        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.95rem;" data-i18n="form_submit">Send Quote Request</button>
-
-      </form>
-    </div>
-  </div>
-
   <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
     <div class="container footer-container">
@@ -680,9 +585,7 @@
           <a href="./" class="footer-logo">
             <img src="../content/logo-stracked.png" alt="Hotel La Rocca San Marino" loading="lazy" decoding="async" width="600" height="235">
           </a>
-          <p class="footer-about" data-i18n="footer_about">
-            An authentic sanctuary of charm and timeless beauty nestled within the medieval towers of Mount Titano, a UNESCO World Heritage site. Breathtaking panoramas and warm hospitality.
-          </p>
+          <p class="footer-about" data-i18n="footer_about">A family-run hotel where hospitality, warmth, and attention to detail will make you feel right at home. We will be delighted to welcome you and guide you in discovering the charm of San Marino, amidst history, breathtaking views, and moments of relaxation.</p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/hotellaroccasm/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram Hotel La Rocca">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -695,21 +598,21 @@
 
         <!-- Colonna 2: Navigazione -->
         <div class="footer-col">
-          <h4 data-i18n="footer_col_explore">Navigazione</h4>
+          <h4 data-i18n="footer_col_explore">Navigation</h4>
           <ul>
             <li><a href="./" data-i18n="nav_home">Home</a></li>
-            <li><a href="camere" data-i18n="nav_rooms">Le Camere</a></li>
-            <li><a href="servizi" data-i18n="nav_services">Servizi</a></li>
-        <li><a href="bar">Il nostro bar</a></li>
-        <li><a href="attivita">Attività</a></li>
-            <li><a href="dove-siamo" data-i18n="nav_location">Dove Siamo &amp; Info ZTL</a></li>
+            <li><a href="camere" data-i18n="nav_rooms">Rooms</a></li>
+            <li><a href="servizi" data-i18n="nav_services">Services</a></li>
+        <li><a href="bar" data-i18n="nav_bar">Our Bar</a></li>
+        <li><a href="attivita" data-i18n="nav_activities">Activities</a></li>
+            <li><a href="dove-siamo" data-i18n="nav_location">Location &amp; ZTL Info</a></li>
 
           </ul>
         </div>
 
         <!-- Colonna 3: Contatti Diretti -->
         <div class="footer-col">
-          <h4 data-i18n="footer_col_contacts">Contatti Diretti</h4>
+          <h4 data-i18n="footer_col_contacts">Direct Contacts</h4>
           <ul class="footer-contact-list">
             <li>
               <i data-lucide="map-pin"></i>

@@ -2589,32 +2589,12 @@ h6 {
   .modal-header h2 {
     font-size: 1.5rem;
   }
-  .recaptcha-wrapper {
-    max-width: 100%;
-    overflow: hidden;
-  }
 }
 
 @media (max-width: 380px) {
   .modal {
     padding: 1.75rem 0.85rem 1.5rem;
   }
-  .recaptcha-wrapper {
-    transform: scale(0.88);
-    transform-origin: center center;
-  }
-}
-
-/* Honeypot */
-.ohnohoney {
-  display: none !important;
-}
-
-/* reCAPTCHA container */
-.recaptcha-wrapper {
-  margin-bottom: var(--space-lg);
-  display: flex;
-  justify-content: center;
 }
 
 /* ---------- LIGHTBOX ---------- */
@@ -4999,5 +4979,1286 @@ h6 {
   }
   .map-placeholder-buttons .btn {
     width: 100%;
+  }
+}
+
+/* ============================================================
+   FASE 1 – HOME PAGE: SCROLLBAR NASCOSTA, HERO FULL-SCREEN 100VH, CARRELLATA 4:5, ABOUT PORTRAIT
+   ============================================================ */
+
+/* Nasconde visivamente la scrollbar verticale mantenendo lo scroll fluido */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-x: hidden;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Hero statica full-screen 100% (header trasparente sovrapposto, nessuna banda laterale) */
+.hero-static {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #1c1914;
+}
+
+.hero-static-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Sfumatura discreta in basso per garantire leggibilità all'indicatore "Scorri" */
+.hero-static-scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 24%;
+  background: linear-gradient(180deg,
+    rgba(28, 25, 20, 0) 0%,
+    rgba(28, 25, 20, 0.35) 55%,
+    rgba(35, 41, 32, 0.72) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Indicatore "Scorri" cliccabile centrato in basso dentro l'Hero */
+.hero-scroll-indicator.hero-static-scroll {
+  bottom: 1.75rem;
+  z-index: 3;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.35rem 0.75rem;
+  transition: color 0.25s ease;
+}
+
+.hero-scroll-indicator.hero-static-scroll:hover {
+  color: var(--color-gold-light);
+}
+
+/* Sezione Frase n. 1 + Carrellata di foto – stile standard identico al resto del sito */
+.home-showcase-section {
+  scroll-margin-top: 72px;
+  background: var(--color-bg);
+  position: relative;
+}
+
+.home-showcase-section .section-header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-md);
+}
+
+/* Carosello orizzontale a card verticali uniformi (aspect-ratio: 4 / 5) – SOLO FRECCE */
+.home-gallery-carousel {
+  position: relative;
+}
+
+.home-gallery-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.home-gallery-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.35rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.6rem 0.35rem 0.9rem;
+  width: 100%;
+}
+
+.home-gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.home-gallery-card {
+  flex: 0 0 calc((100% - 4.05rem) / 4);
+  scroll-snap-align: start;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #232920;
+  border: 1px solid rgba(197, 160, 89, 0.38);
+  box-shadow:
+    0 12px 30px rgba(22, 27, 20, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.14);
+  transition: border-color 0.3s ease, box-shadow 0.35s var(--ease-out-expo);
+}
+
+.home-gallery-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, transparent 62%, rgba(24, 29, 22, 0.32) 100%);
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.home-gallery-card:hover {
+  border-color: rgba(197, 160, 89, 0.9);
+  box-shadow:
+    0 16px 38px rgba(20, 25, 18, 0.36),
+    0 0 0 1px rgba(197, 160, 89, 0.3);
+}
+
+.home-gallery-card:hover::after {
+  opacity: 0.85;
+}
+
+.home-gallery-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Frecce laterali eleganti su desktop, centrate sotto su mobile */
+.home-gallery-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(35, 41, 32, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 160, 89, 0.65);
+  color: var(--color-gold-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  flex-shrink: 0;
+}
+
+.home-gallery-arrow:hover {
+  background: var(--color-gold);
+  color: #1D221B;
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 24px rgba(197, 160, 89, 0.4);
+  transform: scale(1.06);
+}
+
+.home-gallery-arrow.side-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.home-gallery-arrow.side-arrow:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+.home-gallery-arrow.side-arrow.prev {
+  left: -18px;
+}
+
+.home-gallery-arrow.side-arrow.next {
+  right: -18px;
+}
+
+/* Sezione About Home con immagine verticale Desiderio */
+.about-grid.about-grid-portrait {
+  grid-template-columns: 0.9fr 1.15fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.about-image.about-image-portrait img {
+  aspect-ratio: 3 / 4;
+  max-height: 680px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Responsive Fase 1 */
+@media (max-width: 1280px) {
+  .home-gallery-arrow.side-arrow.prev {
+    left: 10px;
+  }
+
+  .home-gallery-arrow.side-arrow.next {
+    right: 10px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .home-gallery-card {
+    flex: 0 0 calc((100% - 2.7rem) / 3);
+  }
+}
+
+@media (max-width: 992px) {
+  .about-grid.about-grid-portrait {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image.about-image-portrait {
+    max-width: 440px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  /* Su tablet/mobile sposta le frecce in una barra pulita sotto il carosello */
+  .home-gallery-stage {
+    flex-direction: column;
+  }
+
+  .home-gallery-arrow.side-arrow {
+    position: static;
+    transform: none;
+  }
+
+  .home-gallery-arrow.side-arrow:hover {
+    transform: scale(1.05);
+  }
+
+  .home-gallery-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.1rem;
+  }
+}
+
+@media (min-width: 993px) {
+  .home-gallery-nav-bar {
+    display: contents;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-static {
+    height: clamp(310px, 82vw, 420px);
+    min-height: unset;
+    padding-top: 0;
+    background: var(--color-bg);
+  }
+
+  .hero-static-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    display: block;
+  }
+
+  .hero-static-scrim {
+    display: block;
+    bottom: -1px;
+    height: 42%;
+    background: linear-gradient(180deg,
+      rgba(124, 133, 101, 0) 0%,
+      rgba(124, 133, 101, 0.14) 24%,
+      rgba(124, 133, 101, 0.45) 52%,
+      rgba(124, 133, 101, 0.84) 78%,
+      #7C8565 95%,
+      #7C8565 100%);
+  }
+
+  .hero-scroll-indicator.hero-static-scroll {
+    display: none;
+  }
+
+  .home-showcase-section {
+    padding-top: 2rem;
+  }
+
+  .home-gallery-track {
+    gap: 1rem;
+    padding: 0.4rem 0.25rem 0.6rem;
+  }
+
+  .home-gallery-card {
+    flex: 0 0 calc((100% - 1rem) / 2);
+  }
+}
+
+@media (max-width: 540px) {
+  .home-gallery-track {
+    padding-left: 0.25rem;
+    padding-right: 1rem;
+  }
+
+  .home-gallery-card {
+    flex: 0 0 80%;
+  }
+
+  .home-gallery-arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ============================================================
+   FASE 2 – HOME PAGE: GRIGLIA 6 CATEGORIE CAMERE (3x2 DESKTOP)
+   ============================================================ */
+
+@media (min-width: 993px) {
+  .rooms-grid.rooms-grid-categories {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+.room-card.room-card-category {
+  display: flex;
+  flex-direction: column;
+}
+
+.room-card.room-card-category .room-card-image {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #232920;
+}
+
+.room-card.room-card-category .room-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.room-card.room-card-category .room-card-image::after {
+  display: none;
+}
+
+.room-card.room-card-category .room-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+}
+
+.room-card.room-card-category .room-card-body h3 {
+  font-size: 1.32rem;
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+}
+
+.room-card.room-card-category .room-card-body .room-desc {
+  display: block;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+  overflow: visible;
+  margin-bottom: 0;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.room-card.room-card-category .room-card-footer {
+  margin-top: auto;
+  padding: 0 var(--space-lg) var(--space-lg);
+}
+
+/* ============================================================
+   FASE 3 – PAGINA CAMERE: BARRA 6 CATEGORIE, CAROSELLI CONTAIN, FRASI POETICHE
+   ============================================================ */
+
+.rooms-category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: var(--space-2xl);
+  padding: 0.85rem 1rem;
+  background: var(--color-bg-section);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 18px rgba(29, 34, 27, 0.08);
+}
+
+.rooms-category-toggle,
+.cat-dd-num,
+.cat-dd-body {
+  display: none;
+}
+
+.rooms-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.rooms-category-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  background: var(--color-bg-card);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  color: #1D221B;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.rooms-category-pill:hover,
+.rooms-category-pill:focus-visible {
+  background: #232920;
+  color: var(--color-gold-light);
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+.room-category-group {
+  scroll-margin-top: 96px;
+  margin-bottom: var(--space-3xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 2px solid rgba(197, 160, 89, 0.28);
+}
+
+.room-category-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.room-category-banner {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.room-category-banner .overline {
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.35rem;
+}
+
+.room-category-banner h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  color: #1D221B;
+  margin-bottom: 0.4rem;
+}
+
+.room-category-banner p:not(.overline) {
+  color: #5C6450;
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 780px;
+}
+
+.room-category-group .room-section {
+  scroll-margin-top: 96px;
+}
+
+.room-category-group .room-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.room-equipment {
+  color: #5C6450;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  max-width: 820px;
+  margin-top: -0.35rem;
+  margin-bottom: var(--space-lg);
+}
+
+/* Carosello camere: object-fit: contain su sfondo scuro elegante per non tagliare né foto verticali né orizzontali */
+.room-carousel .carousel-viewport {
+  background: radial-gradient(ellipse at center, #2d3429 0%, #1c2119 100%);
+  border: 1px solid rgba(197, 160, 89, 0.38);
+  aspect-ratio: 16 / 10;
+  max-height: 580px;
+}
+
+.room-carousel .carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.room-carousel .carousel-arrow {
+  background: rgba(29, 34, 27, 0.85);
+  border-color: rgba(197, 160, 89, 0.55);
+  color: var(--color-gold-light);
+}
+
+.room-carousel .carousel-thumb {
+  background: #232920;
+}
+
+/* Frase poetica in grassetto sotto le foto della camera */
+.room-quote {
+  max-width: 860px;
+  margin: var(--space-lg) auto 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(197, 160, 89, 0.35);
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: clamp(1.18rem, 2vw, 1.38rem);
+  font-weight: 700;
+  font-style: italic;
+  color: #1D221B;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .room-detail {
+    padding-top: 1.25rem;
+  }
+
+  /* 1. Bottone a tendina compatto e flottante su Mobile (stile navbar PRENOTA / IT ▾) */
+  .rooms-category-nav {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0 auto 1.35rem;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 40;
+  }
+
+  .rooms-category-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: auto;
+    height: 40px;
+    padding: 0 1.2rem;
+    background: var(--color-header-bg);
+    color: var(--color-bg-card);
+    border: 1px solid rgba(197, 160, 89, 0.52);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 4px 14px rgba(29, 34, 27, 0.16);
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .rooms-category-toggle:focus,
+  .rooms-category-toggle:focus-visible {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.24), 0 4px 14px rgba(29, 34, 27, 0.18);
+  }
+
+  .rooms-category-toggle:active,
+  .rooms-category-nav.is-open .rooms-category-toggle {
+    background: #1B2019;
+    border-color: var(--color-gold);
+  }
+
+  .rooms-category-chevron {
+    flex-shrink: 0;
+    color: var(--color-gold);
+    transition: transform 0.28s var(--ease-out-expo);
+  }
+
+  .rooms-category-nav.is-open .rooms-category-chevron {
+    transform: rotate(180deg);
+  }
+
+  .rooms-category-list {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    width: min(320px, calc(100vw - 2rem));
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 0.35rem 0.55rem;
+    background: var(--color-header-bg);
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    border-radius: 10px;
+    box-shadow: 0 16px 38px rgba(20, 24, 18, 0.32);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 60;
+    transition:
+      opacity 0.22s ease,
+      transform 0.26s var(--ease-out-expo),
+      visibility 0.22s ease;
+  }
+
+  .rooms-category-nav.is-open .rooms-category-list {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .cat-desktop-label {
+    display: none;
+  }
+
+  .rooms-category-pill {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.65rem 0.65rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.16);
+    border-radius: 6px;
+    color: var(--color-bg-card);
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: normal;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .rooms-category-pill:last-child {
+    border-bottom: none;
+  }
+
+  .rooms-category-pill:hover,
+  .rooms-category-pill:active,
+  .rooms-category-pill:focus,
+  .rooms-category-pill:focus-visible {
+    outline: none;
+    background: rgba(197, 160, 89, 0.12);
+    color: var(--color-gold-light);
+    border-color: rgba(197, 160, 89, 0.22);
+    transform: none;
+  }
+
+  .rooms-category-pill.is-active {
+    background: rgba(197, 160, 89, 0.16);
+    box-shadow: inset 2.5px 0 0 var(--color-gold);
+  }
+
+  .cat-dd-num {
+    display: inline-block;
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--color-gold);
+    min-width: 1.35rem;
+  }
+
+  .cat-dd-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .cat-dd-title {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--color-bg-card);
+    line-height: 1.15;
+  }
+
+  .rooms-category-pill.is-active .cat-dd-title {
+    color: var(--color-gold-light);
+  }
+
+  .cat-dd-sub {
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 400;
+    color: rgba(250, 248, 245, 0.68);
+    line-height: 1.3;
+    margin-top: 0.12rem;
+  }
+
+  /* Scroll-margin adeguato affinché la navbar fissa non copra mai i titoli */
+  .room-category-group,
+  .room-category-group .room-section {
+    scroll-margin-top: 96px;
+  }
+
+  .room-category-group {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 2px solid rgba(197, 160, 89, 0.42);
+  }
+
+  .room-category-banner {
+    margin-bottom: var(--space-lg);
+    padding: 0 0.25rem var(--space-md);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+  }
+
+  .room-category-banner h2 {
+    font-size: 1.75rem;
+  }
+
+  /* 2. Ogni camera racchiusa in un blocco/card ben definito con ordine verticale rigoroso */
+  .room-category-group .room-section {
+    background: var(--color-bg-card);
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem 1.05rem 1.6rem;
+    margin-bottom: var(--space-xl);
+    box-shadow: 0 8px 26px rgba(29, 34, 27, 0.14);
+  }
+
+  .room-category-group .room-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.4);
+  }
+
+  /* Ordine verticale Mobile: 1. Intestazione -> 2. Carosello -> 3. Descrizione -> 4. Dotazioni -> 5. Badge -> 6. Frase poetica -> 7. CTA */
+  .room-section .room-header > div {
+    order: 1;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+  }
+
+  .room-section .room-header .overline {
+    font-size: 0.76rem;
+    letter-spacing: 0.2em;
+    color: var(--color-gold);
+    margin-bottom: 0.25rem;
+  }
+
+  .room-section .room-carousel {
+    order: 2;
+    margin-bottom: var(--space-lg);
+  }
+
+  .room-carousel .carousel-viewport {
+    aspect-ratio: 4 / 3;
+    max-height: 440px;
+  }
+
+  .room-section .room-desc {
+    order: 3;
+    font-size: 0.96rem;
+    line-height: 1.68;
+    margin-bottom: var(--space-sm);
+    color: #1D221B;
+  }
+
+  .room-section .room-equipment {
+    order: 4;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: #5C6450;
+    margin-top: 0.15rem;
+    margin-bottom: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px dashed rgba(197, 160, 89, 0.35);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .room-section .room-amenities {
+    order: 5;
+    margin-bottom: var(--space-md);
+  }
+
+  .room-section .room-quote {
+    order: 6;
+    font-size: 1.08rem;
+    line-height: 1.55;
+    margin: var(--space-xs) 0 var(--space-md);
+    padding: var(--space-md) 0.35rem;
+    border-top: 1px solid rgba(197, 160, 89, 0.38);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+    width: 100%;
+  }
+
+  .room-section .room-header .btn-richiedi {
+    order: 7;
+    margin: var(--space-xs) auto 0;
+  }
+}
+
+/* ============================================================
+   FASE 5 – SERVIZI: GRIGLIA 3×2 DESKTOP + CAROSELLO 1-CARD MOBILE IN HOME
+   ============================================================ */
+
+@media (min-width: 992px) {
+  #servizi-preview .services-grid,
+  .services-main-section .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+  }
+}
+
+#servizi-preview .service-card,
+.services-main-section .service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.services-scroll-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #servizi-preview .services-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0.25rem 0 0.75rem;
+  }
+
+  #servizi-preview .services-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  #servizi-preview .service-card {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    justify-content: center;
+    padding: 2rem 1.4rem;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  #servizi-preview .service-card:hover {
+    transform: none !important;
+  }
+
+  #servizi-preview .service-icon {
+    margin-bottom: var(--space-md);
+  }
+
+  #servizi-preview .service-icon svg,
+  #servizi-preview .service-icon i {
+    width: 42px;
+    height: 42px;
+  }
+
+  #servizi-preview .service-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.65rem;
+  }
+
+  #servizi-preview .service-card p {
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  .services-scroll-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+  }
+
+  .services-scroll-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(35, 41, 32, 0.78);
+    border: 1.5px solid var(--color-gold);
+    color: var(--color-gold);
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: all var(--transition-base);
+  }
+
+  .services-scroll-arrow:hover:not(:disabled),
+  .services-scroll-arrow:active:not(:disabled) {
+    background: var(--color-gold);
+    color: #fff;
+  }
+
+  .services-scroll-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: rgba(197, 160, 89, 0.3);
+    color: rgba(197, 160, 89, 0.4);
+  }
+
+  #servizi-preview .services-cta-wrap {
+    margin-top: var(--space-lg) !important;
+  }
+}
+
+/* ============================================================
+   FASE 6 – PAGINA BAR: HERO LOGO DODA' CAFFÈ ORO, MENU CTA, GALLERIA PANORAMICA
+   ============================================================ */
+
+.page-hero.page-hero-bar {
+  height: auto;
+  min-height: 520px;
+  padding: calc(var(--header-height) + 4.5rem) var(--space-md) 3.75rem;
+}
+
+.page-hero-bar .page-hero-brand-logo {
+  margin: 0 auto 1.35rem;
+}
+
+.page-hero-bar .page-hero-brand-logo a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.page-hero-bar .page-hero-brand-logo a:hover,
+.page-hero-bar .page-hero-brand-logo a:focus-visible {
+  opacity: 0.84;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.page-hero-bar .page-hero-brand-logo img {
+  width: auto;
+  height: clamp(118px, 12vw, 156px);
+  max-width: 175px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.78));
+}
+
+.bar-split-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-md) 0;
+}
+
+.bar-split-content .overline {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.4rem;
+}
+
+.bar-split-content h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 3.6vw, 2.95rem);
+  color: #1D221B;
+  margin-bottom: 0.25rem;
+  line-height: 1.18;
+}
+
+.bar-split-content .section-divider {
+  margin: 0.9rem auto 1.45rem;
+}
+
+.bar-split-content .bar-lead {
+  max-width: 480px;
+  margin-inline: auto;
+  margin-bottom: 0.95rem;
+  text-align: center;
+}
+
+.bar-breakfast-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 auto var(--space-lg);
+  max-width: 440px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: #5C6450;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.bar-breakfast-note svg,
+.bar-breakfast-note i {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-gold);
+}
+
+.bar-menu-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: var(--space-xs);
+}
+
+.bar-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bar-menu-btn svg,
+.bar-menu-btn i {
+  width: 18px;
+  height: 18px;
+}
+
+.bar-image-frame img[data-lightbox],
+.bar-gallery-item img[data-lightbox] {
+  cursor: pointer;
+}
+
+/* Griglia galleria Bar: banner panoramico full-width (3.6:1) + 5 foto bilanciate (3 + 2 su desktop) */
+.bar-gallery-grid.bar-gallery-grid-6 {
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-lg);
+}
+
+.bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item {
+  grid-column: span 2;
+  aspect-ratio: 4 / 3;
+}
+
+.bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item.bar-gallery-wide {
+  grid-column: span 3;
+  aspect-ratio: 16 / 10;
+}
+
+.bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item.bar-gallery-panoramic {
+  grid-column: 1 / -1;
+  aspect-ratio: 1477 / 407;
+  background: #232920;
+}
+
+.bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item.bar-gallery-panoramic img {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 991px) {
+  .bar-gallery-grid.bar-gallery-grid-6 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item,
+  .bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item.bar-gallery-wide {
+    grid-column: span 1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item.bar-gallery-panoramic {
+    grid-column: 1 / -1;
+    aspect-ratio: 1477 / 407;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-hero.page-hero-bar {
+    min-height: 430px;
+    padding: 6.5rem 1rem 3rem;
+  }
+
+  .page-hero-bar .page-hero-brand-logo {
+    margin-bottom: 1.1rem;
+  }
+
+  .page-hero-bar .page-hero-brand-logo img {
+    height: 112px;
+    max-width: 132px;
+  }
+
+  .bar-split-content {
+    align-items: center;
+    text-align: center;
+    padding: 0.25rem 0.35rem 0;
+  }
+
+  .bar-split-content .bar-lead {
+    max-width: 100%;
+    font-size: 1.02rem;
+  }
+
+  .bar-breakfast-note {
+    justify-content: center;
+    text-align: center;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .bar-gallery-grid.bar-gallery-grid-6 {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item,
+  .bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item.bar-gallery-wide,
+  .bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .bar-gallery-grid.bar-gallery-grid-6 .bar-gallery-item.bar-gallery-panoramic {
+    grid-column: 1 / -1;
+    aspect-ratio: 1477 / 407;
+  }
+}
+
+/* ============================================================
+   FASE A – CAROSELLO RECENSIONI SU MOBILE (#recensioni IN HOME)
+   ============================================================ */
+
+.reviews-scroll-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  #recensioni .reviews-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 0.25rem 0 0.75rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  #recensioni .reviews-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  #recensioni .review-card {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    padding: 1.85rem 1.4rem;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  #recensioni .review-card:hover {
+    transform: none !important;
+  }
+
+  .reviews-scroll-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-xl);
+  }
+
+  .reviews-scroll-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(35, 41, 32, 0.78);
+    border: 1.5px solid var(--color-gold);
+    color: var(--color-gold);
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: all var(--transition-base);
+  }
+
+  .reviews-scroll-arrow:hover:not(:disabled),
+  .reviews-scroll-arrow:active:not(:disabled) {
+    background: var(--color-gold);
+    color: #fff;
+  }
+
+  .reviews-scroll-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: rgba(197, 160, 89, 0.3);
+    color: rgba(197, 160, 89, 0.4);
   }
 }

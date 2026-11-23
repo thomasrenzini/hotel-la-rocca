@@ -37,7 +37,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hotel La Rocca San Marino – Centro Storico">
+  <meta property="og:image:alt" content="Hôtel La Rocca Saint-Marin – Centre Historique">
   <meta property="og:site_name" content="Hotel La Rocca San Marino">
   <meta property="og:locale" content="fr_FR">
 
@@ -64,7 +64,7 @@
           </span>
           <span class="nav-menu-label" data-i18n="nav_menu">MENU</span>
         </button>
-        <a href="#" class="nav-block-action btn-richiedi" data-camera="À définir" data-i18n="nav_book_short">RÉSERVER</a>
+        <a href="#" class="nav-block-action btn-richiedi" data-camera="À définir" data-i18n="nav_book_short" data-crm-booking>RÉSERVER</a>
       </div>
 
       <!-- A DESTRA: Social Ufficiali e Lingua -->
@@ -141,7 +141,7 @@
             <li><a href="dove-siamo" data-i18n="nav_location">Nous trouver</a></li>
           </ul>
           <div class="nav-overlay-actions">
-            <a href="#" class="btn btn-primary btn-richiedi" data-camera="À définir" data-i18n="nav_book">Réserver</a>
+            <a href="#" class="btn btn-primary btn-richiedi" data-camera="À définir" data-i18n="nav_book" data-crm-booking>Réserver</a>
           </div>
         </div>
         <div class="nav-overlay-col nav-overlay-info">
@@ -186,9 +186,8 @@
         </a>
       </div>
 <p class="overline">Nos Chambres</p>
-      <h1>Onze Chambres, Onze Histoires</h1>
-      <p>Chaque chambre est une expérience unique. Mobilier raffiné, confort contemporain et charme intemporel de Saint-Marin.
-      </p>
+      <h1>Onze chambres, onze façons de se sentir chez soi</h1>
+      <p>L'Hôtel La Rocca dispose de onze chambres, toutes différentes les unes des autres, chacune avec son propre style et sa propre personnalité. Des espaces chaleureux et confortables conçus pour vous offrir un séjour agréable au cœur de Saint-Marin.</p>
     </div>
   </section>
 
@@ -196,31 +195,97 @@
   <main class="room-detail">
     <div class="container">
 
-      <!-- ===== ANIMA ===== -->
-      <section class="room-section reveal" id="anima">
+      <!-- BARRA NAVIGAZIONE 6 CATEGORIE -->
+      <nav class="rooms-category-nav" aria-label="Catégories de chambres">
+        <button type="button" class="rooms-category-toggle" aria-expanded="false" aria-controls="roomsCategoryList">
+          <span class="rooms-category-toggle-label">Catégories Chambres</span>
+          <svg class="rooms-category-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="rooms-category-list" id="roomsCategoryList">
+          <a href="#deluxe" class="rooms-category-pill" data-cat-label="Deluxe">
+            <span class="cat-desktop-label">Double Deluxe</span>
+            <span class="cat-dd-num" aria-hidden="true">01</span>
+            <span class="cat-dd-body" aria-hidden="true">
+              <span class="cat-dd-title">Deluxe</span>
+              <span class="cat-dd-sub">Sogno</span>
+            </span>
+          </a>
+          <a href="#superior" class="rooms-category-pill" data-cat-label="Superior">
+            <span class="cat-desktop-label">Double Superior</span>
+            <span class="cat-dd-num" aria-hidden="true">02</span>
+            <span class="cat-dd-body" aria-hidden="true">
+              <span class="cat-dd-title">Superior</span>
+              <span class="cat-dd-sub">Desiderio</span>
+            </span>
+          </a>
+          <a href="#quadrupla" class="rooms-category-pill" data-cat-label="Quadruple">
+            <span class="cat-desktop-label">Quadruple</span>
+            <span class="cat-dd-num" aria-hidden="true">03</span>
+            <span class="cat-dd-body" aria-hidden="true">
+              <span class="cat-dd-title">Quadruple</span>
+              <span class="cat-dd-sub">Incanto</span>
+            </span>
+          </a>
+          <a href="#triple" class="rooms-category-pill" data-cat-label="Triples">
+            <span class="cat-desktop-label">Chambres Triples</span>
+            <span class="cat-dd-num" aria-hidden="true">04</span>
+            <span class="cat-dd-body" aria-hidden="true">
+              <span class="cat-dd-title">Triples</span>
+              <span class="cat-dd-sub">Armonia, Legame, Speranza</span>
+            </span>
+          </a>
+          <a href="#matrimoniali" class="rooms-category-pill" data-cat-label="Doubles">
+            <span class="cat-desktop-label">Chambres Doubles</span>
+            <span class="cat-dd-num" aria-hidden="true">05</span>
+            <span class="cat-dd-body" aria-hidden="true">
+              <span class="cat-dd-title">Doubles</span>
+              <span class="cat-dd-sub">Origini, Radici, Rinascita</span>
+            </span>
+          </a>
+          <a href="#singole" class="rooms-category-pill" data-cat-label="Simples">
+            <span class="cat-desktop-label">Chambres Simples</span>
+            <span class="cat-dd-num" aria-hidden="true">06</span>
+            <span class="cat-dd-body" aria-hidden="true">
+              <span class="cat-dd-title">Simples</span>
+              <span class="cat-dd-sub">Quiete, Anima</span>
+            </span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- ==================== CATEGORIA 1: MATRIMONIALE DELUXE ==================== -->
+      <div class="room-category-group" id="deluxe">
+      <!-- ===== SOGNO ===== -->
+      <section class="room-section reveal" id="sogno">
         <div class="room-header">
           <div>
-            <p class="overline" style="text-align:left;">Chambre Simple</p>
-            <h2>Anima <span class="room-type-tag">Chambre Simple</span></h2>
+            <p class="overline" style="text-align:left;">Double Deluxe</p>
+            <h2>“Sogno” <span class="room-type-tag">Double Deluxe</span></h2>
           </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Anima">Demander un Devis</button>
+          <button class="btn btn-primary btn-richiedi" data-camera="Sogno" data-crm-booking>Demander un Devis</button>
         </div>
-        <p class="room-desc">Chambre simple chaleureuse avec vue sur le centre historique, salle de bain privée, climatisation/chauffage, Wi-Fi, TV écran plat et minibar All Inclusive. Idéale pour les voyageurs en solo souhaitant découvrir Saint-Marin dans un confort absolu.</p>
+        <p class="room-desc">Une chambre au charme exclusif, où élégance et romantisme se rencontrent. La Lune, véritable protagoniste des lieux, crée une atmosphère enveloppante et envoûtante qui rend votre séjour unique et mémorable.</p>
+        <p class="room-desc">La splendide vue panoramique que l'on admire depuis le balcon embrasse la vallée de Saint-Marin et ses douces collines, offrant un tableau d'une rare beauté où se laisser séduire par le charme du paysage et la quiétude des lieux.</p>
+        <p class="room-equipment">La chambre est équipée d'une salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, bouilloire, Smart TV 40” et Wi-Fi gratuit.</p>
         <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="castle"></i></span> Vue Centre Historique</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Vue Panoramique</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> TV Écran Plat</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="coffee"></i></span> Bouilloire</span>
         </div>
         <div class="room-carousel">
           <div class="carousel-viewport">
             <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/anima.webp" alt="Anima – Vue d'ensemble" loading="lazy" decoding="async" width="1200" height="632"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/anima-2.webp" alt="Anima – Détail 1" loading="lazy" decoding="async" width="1200" height="632"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/anima-3.webp" alt="Anima – Détail 2" loading="lazy" decoding="async" width="1200" height="632"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/anima-5.webp" alt="Anima – Détail 3" loading="lazy" decoding="async" width="1200" height="632"></div>
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/sogno-new-1.webp" alt="Chambre Sogno – Double Deluxe – Photo 1" loading="lazy" decoding="async" width="1200" height="854"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/sogno-new-2.webp" alt="Chambre Sogno – Double Deluxe – Photo 2" loading="lazy" decoding="async" width="1086" height="1448"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/sogno-new-3.webp" alt="Chambre Sogno – Double Deluxe – Photo 3" loading="lazy" decoding="async" width="1200" height="1704"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/sogno-new-4.webp" alt="Chambre Sogno – Double Deluxe – Photo 4" loading="lazy" decoding="async" width="1060" height="1484"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/sogno-new-5.webp" alt="Chambre Sogno – Double Deluxe – Photo 5" loading="lazy" decoding="async" width="1200" height="2570"></div>
+              <div class="carousel-slide" data-index="5"><img src="../content/foto/sogno-new-6.webp" alt="Chambre Sogno – Double Deluxe – Photo 6" loading="lazy" decoding="async" width="1200" height="1717"></div>
+              <div class="carousel-slide" data-index="6"><img src="../content/foto/sogno-new-7.webp" alt="Chambre Sogno – Double Deluxe – Photo 7" loading="lazy" decoding="async" width="1200" height="2051"></div>
             </div>
             <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -228,723 +293,549 @@
             <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">4</span></div>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">7</span></div>
           </div>
           <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/anima.webp" alt="Anima – Vue d'ensemble" loading="lazy" decoding="async" width="1200" height="632"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/anima-2.webp" alt="Anima – Détail 1" loading="lazy" decoding="async" width="1200" height="632"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/anima-3.webp" alt="Anima – Détail 2" loading="lazy" decoding="async" width="1200" height="632"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/anima-5.webp" alt="Anima – Détail 3" loading="lazy" decoding="async" width="1200" height="632"></button>
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/sogno-new-1.webp" alt="Chambre Sogno – Double Deluxe – Photo 1" loading="lazy" decoding="async" width="1200" height="854"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/sogno-new-2.webp" alt="Chambre Sogno – Double Deluxe – Photo 2" loading="lazy" decoding="async" width="1086" height="1448"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/sogno-new-3.webp" alt="Chambre Sogno – Double Deluxe – Photo 3" loading="lazy" decoding="async" width="1200" height="1704"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/sogno-new-4.webp" alt="Chambre Sogno – Double Deluxe – Photo 4" loading="lazy" decoding="async" width="1060" height="1484"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/sogno-new-5.webp" alt="Chambre Sogno – Double Deluxe – Photo 5" loading="lazy" decoding="async" width="1200" height="2570"></button>
+            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/sogno-new-6.webp" alt="Chambre Sogno – Double Deluxe – Photo 6" loading="lazy" decoding="async" width="1200" height="1717"></button>
+            <button type="button" class="carousel-thumb" data-index="6" aria-label="Photo 7"><img src="../content/foto/sogno-new-7.webp" alt="Chambre Sogno – Double Deluxe – Photo 7" loading="lazy" decoding="async" width="1200" height="2051"></button>
           </div>
         </div>
+        <p class="room-quote"><strong>“Laissez place à vos rêves, aux désirs qui font briller les yeux et aux émotions qui rendent chaque instant unique. Car rêver, c'est croire en la beauté de la vie et continuer à regarder l'avenir avec émerveillement et espoir.”</strong></p>
       </section>
+      </div>
 
+      <!-- ==================== CATEGORIA 2: MATRIMONIALE SUPERIOR ==================== -->
+      <div class="room-category-group" id="superior">
+      <!-- ===== DESIDERIO ===== -->
+      <section class="room-section reveal" id="desiderio">
+        <div class="room-header">
+          <div>
+            <p class="overline" style="text-align:left;">Double Superior</p>
+            <h2>“Desiderio” <span class="room-type-tag">Double Superior</span></h2>
+          </div>
+          <button class="btn btn-primary btn-richiedi" data-camera="Desiderio" data-crm-booking>Demander un Devis</button>
+        </div>
+        <p class="room-desc">Idéale pour les couples, cette chambre se distingue par son superbe plafond au ciel étoilé au-dessus du lit, qui crée une atmosphère intime et privilégiée.</p>
+        <p class="room-desc">Le balcon privé avec vue panoramique sur la vallée est parfait pour savourer des instants de détente à deux.</p>
+        <p class="room-equipment">La chambre est équipée d'une salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, bouilloire, Smart TV 40” et Wi-Fi gratuit.</p>
+        <div class="room-amenities">
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Vue Panoramique</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="coffee"></i></span> Bouilloire</span>
+        </div>
+        <div class="room-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-slides">
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/desiderio-new-1.webp" alt="Chambre Desiderio – Double Superior – Photo 1" loading="lazy" decoding="async" width="1200" height="814"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/desiderio-new-2.webp" alt="Chambre Desiderio – Double Superior – Photo 2" loading="lazy" decoding="async" width="1024" height="1536"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/desiderio-new-3.webp" alt="Chambre Desiderio – Double Superior – Photo 3" loading="lazy" decoding="async" width="1200" height="1505"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/desiderio-new-4.webp" alt="Chambre Desiderio – Double Superior – Photo 4" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/desiderio-new-5.webp" alt="Chambre Desiderio – Double Superior – Photo 5" loading="lazy" decoding="async" width="1116" height="1409"></div>
+              <div class="carousel-slide" data-index="5"><img src="../content/foto/desiderio-new-6.webp" alt="Chambre Desiderio – Double Superior – Photo 6" loading="lazy" decoding="async" width="1200" height="1600"></div>
+            </div>
+            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">6</span></div>
+          </div>
+          <div class="carousel-thumbs">
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/desiderio-new-1.webp" alt="Chambre Desiderio – Double Superior – Photo 1" loading="lazy" decoding="async" width="1200" height="814"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/desiderio-new-2.webp" alt="Chambre Desiderio – Double Superior – Photo 2" loading="lazy" decoding="async" width="1024" height="1536"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/desiderio-new-3.webp" alt="Chambre Desiderio – Double Superior – Photo 3" loading="lazy" decoding="async" width="1200" height="1505"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/desiderio-new-4.webp" alt="Chambre Desiderio – Double Superior – Photo 4" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/desiderio-new-5.webp" alt="Chambre Desiderio – Double Superior – Photo 5" loading="lazy" decoding="async" width="1116" height="1409"></button>
+            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/desiderio-new-6.webp" alt="Chambre Desiderio – Double Superior – Photo 6" loading="lazy" decoding="async" width="1200" height="1600"></button>
+          </div>
+        </div>
+        <p class="room-quote"><strong>“Faites un vœu, confiez-le aux étoiles et laissez la magie de la nuit rendre chacun de vos rêves inoubliable.”</strong></p>
+      </section>
+      </div>
+
+      <!-- ==================== CATEGORIA 3: QUADRUPLA ==================== -->
+      <div class="room-category-group" id="quadrupla">
+      <!-- ===== INCANTO ===== -->
+      <section class="room-section reveal" id="incanto">
+        <div class="room-header">
+          <div>
+            <p class="overline" style="text-align:left;">Quadruple</p>
+            <h2>“Incanto” <span class="room-type-tag">Quadruple</span></h2>
+          </div>
+          <button class="btn btn-primary btn-richiedi" data-camera="Incanto" data-crm-booking>Demander un Devis</button>
+        </div>
+        <p class="room-desc">Spacieuse et accueillante, idéale pour les familles ou les petits groupes.</p>
+        <p class="room-desc">Elle dispose d'un lit double et d'un lit superposé afin d'offrir confort et praticité à tous les voyageurs. Le balcon privé offre une splendide vue panoramique sur la vallée de Saint-Marin à admirer à tout moment de la journée.</p>
+        <p class="room-equipment">La chambre est équipée d'une salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
+        <div class="room-amenities">
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Vue Panoramique</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
+        </div>
+        <div class="room-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-slides">
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/incanto-new-1.webp" alt="Chambre Incanto – Quadruple – Photo 1" loading="lazy" decoding="async" width="1200" height="822"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/incanto-new-2.webp" alt="Chambre Incanto – Quadruple – Photo 2" loading="lazy" decoding="async" width="1200" height="800"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/incanto-new-3.webp" alt="Chambre Incanto – Quadruple – Photo 3" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/incanto-new-4.webp" alt="Chambre Incanto – Quadruple – Photo 4" loading="lazy" decoding="async" width="1200" height="1496"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/incanto-new-5.webp" alt="Chambre Incanto – Quadruple – Photo 5" loading="lazy" decoding="async" width="1200" height="1335"></div>
+              <div class="carousel-slide" data-index="5"><img src="../content/foto/incanto-new-6.webp" alt="Chambre Incanto – Quadruple – Photo 6" loading="lazy" decoding="async" width="1080" height="1440"></div>
+            </div>
+            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">6</span></div>
+          </div>
+          <div class="carousel-thumbs">
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/incanto-new-1.webp" alt="Chambre Incanto – Quadruple – Photo 1" loading="lazy" decoding="async" width="1200" height="822"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/incanto-new-2.webp" alt="Chambre Incanto – Quadruple – Photo 2" loading="lazy" decoding="async" width="1200" height="800"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/incanto-new-3.webp" alt="Chambre Incanto – Quadruple – Photo 3" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/incanto-new-4.webp" alt="Chambre Incanto – Quadruple – Photo 4" loading="lazy" decoding="async" width="1200" height="1496"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/incanto-new-5.webp" alt="Chambre Incanto – Quadruple – Photo 5" loading="lazy" decoding="async" width="1200" height="1335"></button>
+            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/incanto-new-6.webp" alt="Chambre Incanto – Quadruple – Photo 6" loading="lazy" decoding="async" width="1080" height="1440"></button>
+          </div>
+        </div>
+        <p class="room-quote"><strong>“L'enchantement, c'est savoir regarder le monde avec des yeux pleins d'émerveillement, se laisser surprendre par la beauté et retrouver la magie dans les petites choses. Car certains instants ne s'expliquent pas, ils se vivent et se gardent dans le cœur.”</strong></p>
+      </section>
+      </div>
+
+      <!-- ==================== CATEGORIA 4: TRIPLE ==================== -->
+      <div class="room-category-group" id="triple">
+        <div class="room-category-banner reveal">
+          <p class="overline">Catégorie</p>
+          <h2>Chambres Triples</h2>
+          <p>Une solution chaleureuse et confortable, parfaite pour les couples, les familles ou les petits groupes.</p>
+        </div>
       <!-- ===== ARMONIA ===== -->
       <section class="room-section reveal" id="armonia">
         <div class="room-header">
           <div>
             <p class="overline" style="text-align:left;">Chambre Triple</p>
-            <h2>Armonia <span class="room-type-tag">Chambre Triple</span></h2>
+            <h2>“Armonia” <span class="room-type-tag">Chambre Triple</span></h2>
           </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Armonia">Demander un Devis</button>
+          <button class="btn btn-primary btn-richiedi" data-camera="Armonia" data-crm-booking>Demander un Devis</button>
         </div>
-        <p class="room-desc">1 lit double + 1 lit simple. Idéale pour les familles ou petits groupes, vue sur la vallée, salle de bain privée, climatisation, minibar All Inclusive, Smart TV 40", Wi-Fi.</p>
+        <p class="room-desc">La chambre dispose d’un lit double et d’un lit simple, sublimés par une splendide vue panoramique.</p>
+        <p class="room-equipment">Équipée d’une salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
         <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bed-double"></i></span> 1 Lit Double + 1 Lit Simple</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Vue Vallée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="users"></i></span> Familles ou Petits Groupes</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Vue Panoramique</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
         </div>
         <div class="room-carousel">
           <div class="carousel-viewport">
             <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/armonia.webp" alt="Armonia – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/armonia-7.webp" alt="Armonia – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/armonia-8.webp" alt="Armonia – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/armonia-9.webp" alt="Armonia – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="4"><img src="../content/foto/armonia-10.webp" alt="Armonia – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="5"><img src="../content/foto/armonia-11.webp" alt="Armonia – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></div>
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/armonia-new-1.webp" alt="Chambre Armonia – Chambre Triple – Photo 1" loading="lazy" decoding="async" width="1200" height="986"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/armonia-new-2.webp" alt="Chambre Armonia – Chambre Triple – Photo 2" loading="lazy" decoding="async" width="1200" height="1519"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/armonia-new-3.webp" alt="Chambre Armonia – Chambre Triple – Photo 3" loading="lazy" decoding="async" width="1200" height="726"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/armonia-new-4.webp" alt="Chambre Armonia – Chambre Triple – Photo 4" loading="lazy" decoding="async" width="1200" height="1710"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/armonia-new-5.webp" alt="Chambre Armonia – Chambre Triple – Photo 5" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="5"><img src="../content/foto/armonia-new-6.webp" alt="Chambre Armonia – Chambre Triple – Photo 6" loading="lazy" decoding="async" width="1200" height="1522"></div>
+              <div class="carousel-slide" data-index="6"><img src="../content/foto/armonia-new-7.webp" alt="Chambre Armonia – Chambre Triple – Photo 7" loading="lazy" decoding="async" width="1080" height="1618"></div>
             </div>
             <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
             <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">6</span>
-            </div>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">7</span></div>
           </div>
           <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/armonia.webp" alt="Armonia – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/armonia-7.webp" alt="Armonia – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/armonia-8.webp" alt="Armonia – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/armonia-9.webp" alt="Armonia – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/armonia-10.webp" alt="Armonia – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/armonia-11.webp" alt="Armonia – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></button>
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/armonia-new-1.webp" alt="Chambre Armonia – Chambre Triple – Photo 1" loading="lazy" decoding="async" width="1200" height="986"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/armonia-new-2.webp" alt="Chambre Armonia – Chambre Triple – Photo 2" loading="lazy" decoding="async" width="1200" height="1519"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/armonia-new-3.webp" alt="Chambre Armonia – Chambre Triple – Photo 3" loading="lazy" decoding="async" width="1200" height="726"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/armonia-new-4.webp" alt="Chambre Armonia – Chambre Triple – Photo 4" loading="lazy" decoding="async" width="1200" height="1710"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/armonia-new-5.webp" alt="Chambre Armonia – Chambre Triple – Photo 5" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/armonia-new-6.webp" alt="Chambre Armonia – Chambre Triple – Photo 6" loading="lazy" decoding="async" width="1200" height="1522"></button>
+            <button type="button" class="carousel-thumb" data-index="6" aria-label="Photo 7"><img src="../content/foto/armonia-new-7.webp" alt="Chambre Armonia – Chambre Triple – Photo 7" loading="lazy" decoding="async" width="1080" height="1618"></button>
           </div>
         </div>
+        <p class="room-quote"><strong>« L’harmonie est le plaisir de retrouver un équilibre entre pensées, émotions et désirs. C’est cet instant où tout ralentit, où le cœur se sent léger et où chaque chose semble enfin à sa place. »</strong></p>
       </section>
-
-      <!-- ===== DESIDERIO ===== -->
-      <section class="room-section reveal" id="desiderio">
-        <div class="room-header">
-          <div>
-            <p class="overline" style="text-align:left;">Chambre Double Supérieure</p>
-            <h2>Desiderio <span class="room-type-tag">Chambre Double Supérieure</span></h2>
-          </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Desiderio">Demander un Devis</button>
-        </div>
-        <p class="room-desc">Récemment rénovée. Salle de bain privée, sèche-cheveux, climatisation, minibar All Inclusive, Smart TV 40", Wi-Fi. Particularité : plafond avec ciel étoilé au-dessus du lit et balcon privé avec vue imprenable sur la vallée.</p>
-        <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="sparkles"></i></span> Récemment Rénovée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="moon"></i></span> Ciel Étoilé au-dessus du Lit</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Balcon Vue Vallée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain avec Sèche-cheveux</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
-        </div>
-        <div class="room-carousel">
-          <div class="carousel-viewport">
-            <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/desiderio.webp" alt="Desiderio – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/desiderio-2.webp" alt="Desiderio – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/desiderio-3.webp" alt="Desiderio – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/desiderio-4.webp" alt="Desiderio – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="4"><img src="../content/foto/desiderio-5.webp" alt="Desiderio – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="5"><img src="../content/foto/desiderio-6.webp" alt="Desiderio – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="6"><img src="../content/foto/desiderio-7.webp" alt="Desiderio – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="7"><img src="../content/foto/desiderio-8.webp" alt="Desiderio – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="8"><img src="../content/foto/desiderio-9.webp" alt="Desiderio – Détail 8" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="9"><img src="../content/foto/desiderio-10.webp" alt="Desiderio – Détail 9" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="10"><img src="../content/foto/desiderio-11.webp" alt="Desiderio – Détail 10" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="11"><img src="../content/foto/desiderio-12.webp" alt="Desiderio – Détail 11" loading="lazy" decoding="async" width="1200" height="632"></div>
-              <div class="carousel-slide" data-index="12"><img src="../content/foto/desiderio-13.webp" alt="Desiderio – Détail 12" loading="lazy" decoding="async" width="1600" height="843"></div>
-            </div>
-            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">13</span>
-            </div>
-          </div>
-          <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/desiderio.webp" alt="Desiderio – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/desiderio-2.webp" alt="Desiderio – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/desiderio-3.webp" alt="Desiderio – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/desiderio-4.webp" alt="Desiderio – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/desiderio-5.webp" alt="Desiderio – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/desiderio-6.webp" alt="Desiderio – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="6" aria-label="Foto 7"><img src="../content/foto/desiderio-7.webp" alt="Desiderio – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="7" aria-label="Foto 8"><img src="../content/foto/desiderio-8.webp" alt="Desiderio – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="8" aria-label="Foto 9"><img src="../content/foto/desiderio-9.webp" alt="Desiderio – Détail 8" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="9" aria-label="Foto 10"><img src="../content/foto/desiderio-10.webp" alt="Desiderio – Détail 9" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="10" aria-label="Foto 11"><img src="../content/foto/desiderio-11.webp" alt="Desiderio – Détail 10" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="11" aria-label="Foto 12"><img src="../content/foto/desiderio-12.webp" alt="Desiderio – Détail 11" loading="lazy" decoding="async" width="1200" height="632"></button>
-            <button type="button" class="carousel-thumb" data-index="12" aria-label="Foto 13"><img src="../content/foto/desiderio-13.webp" alt="Desiderio – Détail 12" loading="lazy" decoding="async" width="1600" height="843"></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== INCANTO ===== -->
-      <section class="room-section reveal" id="incanto">
-        <div class="room-header">
-          <div>
-            <p class="overline" style="text-align:left;">Chambre Quadruple</p>
-            <h2>Incanto <span class="room-type-tag">Chambre Quadruple</span></h2>
-          </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Incanto">Demander un Devis</button>
-        </div>
-        <p class="room-desc">Spacieuse solution pour familles jusqu'à 4 personnes, dotée de tout le confort moderne, salle de bain privée, climatisation, minibar All Inclusive, Smart TV 40", Wi-Fi.</p>
-        <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="users"></i></span> Jusqu'à 4 Personnes</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="sparkles"></i></span> Confort Moderne</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
-        </div>
-        <div class="room-carousel">
-          <div class="carousel-viewport">
-            <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/incanto.webp" alt="Incanto – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/incanto-2.webp" alt="Incanto – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/incanto-3.webp" alt="Incanto – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/incanto-4.webp" alt="Incanto – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="4"><img src="../content/foto/incanto-5.webp" alt="Incanto – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="5"><img src="../content/foto/incanto-6.webp" alt="Incanto – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="6"><img src="../content/foto/incanto-7.webp" alt="Incanto – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="7"><img src="../content/foto/incanto-8.webp" alt="Incanto – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="8"><img src="../content/foto/incanto-9.webp" alt="Incanto – Détail 8" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="9"><img src="../content/foto/incanto-10.webp" alt="Incanto – Détail 9" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="10"><img src="../content/foto/incanto-11.webp" alt="Incanto – Détail 10" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="11"><img src="../content/foto/incanto-12.webp" alt="Incanto – Détail 11" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="12"><img src="../content/foto/incanto-13.webp" alt="Incanto – Détail 12" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="13"><img src="../content/foto/incanto-14.webp" alt="Incanto – Détail 13" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="14"><img src="../content/foto/incanto-15.webp" alt="Incanto – Détail 14" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="15"><img src="../content/foto/incanto-16.webp" alt="Incanto – Détail 15" loading="lazy" decoding="async" width="1600" height="843"></div>
-            </div>
-            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">16</span>
-            </div>
-          </div>
-          <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/incanto.webp" alt="Incanto – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/incanto-2.webp" alt="Incanto – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/incanto-3.webp" alt="Incanto – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/incanto-4.webp" alt="Incanto – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/incanto-5.webp" alt="Incanto – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/incanto-6.webp" alt="Incanto – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="6" aria-label="Foto 7"><img src="../content/foto/incanto-7.webp" alt="Incanto – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="7" aria-label="Foto 8"><img src="../content/foto/incanto-8.webp" alt="Incanto – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="8" aria-label="Foto 9"><img src="../content/foto/incanto-9.webp" alt="Incanto – Détail 8" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="9" aria-label="Foto 10"><img src="../content/foto/incanto-10.webp" alt="Incanto – Détail 9" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="10" aria-label="Foto 11"><img src="../content/foto/incanto-11.webp" alt="Incanto – Détail 10" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="11" aria-label="Foto 12"><img src="../content/foto/incanto-12.webp" alt="Incanto – Détail 11" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="12" aria-label="Foto 13"><img src="../content/foto/incanto-13.webp" alt="Incanto – Détail 12" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="13" aria-label="Foto 14"><img src="../content/foto/incanto-14.webp" alt="Incanto – Détail 13" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="14" aria-label="Foto 15"><img src="../content/foto/incanto-15.webp" alt="Incanto – Détail 14" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="15" aria-label="Foto 16"><img src="../content/foto/incanto-16.webp" alt="Incanto – Détail 15" loading="lazy" decoding="async" width="1600" height="843"></button>
-          </div>
-        </div>
-      </section>
-
       <!-- ===== LEGAME ===== -->
       <section class="room-section reveal" id="legame">
         <div class="room-header">
           <div>
             <p class="overline" style="text-align:left;">Chambre Triple</p>
-            <h2>Legame <span class="room-type-tag">Chambre Triple</span></h2>
+            <h2>“Legame” <span class="room-type-tag">Chambre Triple</span></h2>
           </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Legame">Demander un Devis</button>
+          <button class="btn btn-primary btn-richiedi" data-camera="Legame" data-crm-booking>Demander un Devis</button>
         </div>
-        <p class="room-desc">1 lit double + 1 lit simple. Grandes fenêtres avec vue sur la vallée, récemment rénovée, salle de bain privée, climatisation, minibar All Inclusive, Smart TV 40", Wi-Fi.</p>
+        <p class="room-desc">La chambre propose un lit double et un lit simple dans un cadre agréable et confortable. La vue panoramique sur la vallée apporte une touche particulière à votre séjour à Saint-Marin.</p>
+        <p class="room-equipment">Équipée d’une salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
         <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bed-double"></i></span> 1 Lit Double + 1 Lit Simple</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="sparkles"></i></span> Récemment Rénovée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Grandes Fenêtres Vue Vallée</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Vue Panoramique</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
         </div>
         <div class="room-carousel">
           <div class="carousel-viewport">
             <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/legame.webp" alt="Legame – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/legame-2.webp" alt="Legame – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/legame-3.webp" alt="Legame – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/legame-4.webp" alt="Legame – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="4"><img src="../content/foto/legame-5.webp" alt="Legame – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="5"><img src="../content/foto/legame-6.webp" alt="Legame – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="6"><img src="../content/foto/legame-7.webp" alt="Legame – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="7"><img src="../content/foto/legame-8.webp" alt="Legame – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="8"><img src="../content/foto/legame-9.webp" alt="Legame – Détail 8" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="9"><img src="../content/foto/legame-10.webp" alt="Legame – Détail 9" loading="lazy" decoding="async" width="1600" height="843"></div>
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/legame-new-1.webp" alt="Chambre Legame – Chambre Triple – Photo 1" loading="lazy" decoding="async" width="1200" height="886"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/legame-new-2.webp" alt="Chambre Legame – Chambre Triple – Photo 2" loading="lazy" decoding="async" width="1200" height="1794"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/legame-new-3.webp" alt="Chambre Legame – Chambre Triple – Photo 3" loading="lazy" decoding="async" width="1200" height="1794"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/legame-new-4.webp" alt="Chambre Legame – Chambre Triple – Photo 4" loading="lazy" decoding="async" width="1200" height="1428"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/legame-new-5.webp" alt="Chambre Legame – Chambre Triple – Photo 5" loading="lazy" decoding="async" width="1200" height="1600"></div>
             </div>
             <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
             <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">10</span>
-            </div>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">5</span></div>
           </div>
           <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/legame.webp" alt="Legame – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/legame-2.webp" alt="Legame – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/legame-3.webp" alt="Legame – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/legame-4.webp" alt="Legame – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/legame-5.webp" alt="Legame – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/legame-6.webp" alt="Legame – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="6" aria-label="Foto 7"><img src="../content/foto/legame-7.webp" alt="Legame – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="7" aria-label="Foto 8"><img src="../content/foto/legame-8.webp" alt="Legame – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="8" aria-label="Foto 9"><img src="../content/foto/legame-9.webp" alt="Legame – Détail 8" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="9" aria-label="Foto 10"><img src="../content/foto/legame-10.webp" alt="Legame – Détail 9" loading="lazy" decoding="async" width="1600" height="843"></button>
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/legame-new-1.webp" alt="Chambre Legame – Chambre Triple – Photo 1" loading="lazy" decoding="async" width="1200" height="886"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/legame-new-2.webp" alt="Chambre Legame – Chambre Triple – Photo 2" loading="lazy" decoding="async" width="1200" height="1794"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/legame-new-3.webp" alt="Chambre Legame – Chambre Triple – Photo 3" loading="lazy" decoding="async" width="1200" height="1794"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/legame-new-4.webp" alt="Chambre Legame – Chambre Triple – Photo 4" loading="lazy" decoding="async" width="1200" height="1428"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/legame-new-5.webp" alt="Chambre Legame – Chambre Triple – Photo 5" loading="lazy" decoding="async" width="1200" height="1600"></button>
           </div>
         </div>
+        <p class="room-quote"><strong>« Il existe des liens que le temps ne change pas et des distances qui ne peuvent les briser. Ce sont les fils invisibles qui unissent les cœurs, gardent les souvenirs et nous rappellent que la vraie richesse de la vie est d’avoir quelqu’un avec qui la partager. »</strong></p>
       </section>
-
-      <!-- ===== ORIGINI ===== -->
-      <section class="room-section reveal" id="origini">
-        <div class="room-header">
-          <div>
-            <p class="overline" style="text-align:left;">Chambre Double</p>
-            <h2>Origini <span class="room-type-tag">Chambre Double</span></h2>
-          </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Origini">Demander un Devis</button>
-        </div>
-        <p class="room-desc">Récemment rénovée. Au cœur de la cité médiévale, salle de bain privée, climatisation, minibar All Inclusive, Smart TV 40", Wi-Fi.</p>
-        <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="sparkles"></i></span> Récemment Rénovée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="map-pin"></i></span> Au Cœur du Bourg Ancien</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
-        </div>
-        <div class="room-carousel">
-          <div class="carousel-viewport">
-            <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/origini.webp" alt="Origini – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/origini-2.webp" alt="Origini – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/origini-3.webp" alt="Origini – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/origini-4.webp" alt="Origini – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="4"><img src="../content/foto/origini-5.webp" alt="Origini – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="5"><img src="../content/foto/origini-6.webp" alt="Origini – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></div>
-            </div>
-            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">6</span>
-            </div>
-          </div>
-          <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/origini.webp" alt="Origini – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/origini-2.webp" alt="Origini – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/origini-3.webp" alt="Origini – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/origini-4.webp" alt="Origini – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/origini-5.webp" alt="Origini – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/origini-6.webp" alt="Origini – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== QUIETE ===== -->
-      <section class="room-section reveal" id="quiete">
-        <div class="room-header">
-          <div>
-            <p class="overline" style="text-align:left;">Chambre Simple</p>
-            <h2>Quiete <span class="room-type-tag">Chambre Simple</span></h2>
-          </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Quiete">Demander un Devis</button>
-        </div>
-        <p class="room-desc">Chambre simple confortable pour voyageur seul, vue sur le centre historique, salle de bain privée, Wi-Fi, TV et minibar All Inclusive.</p>
-        <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="user"></i></span> Idéal Voyageur Seul</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="castle"></i></span> Vue Centre Historique</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> TV</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
-        </div>
-        <div class="room-carousel">
-          <div class="carousel-viewport">
-            <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/quiete.webp" alt="Quiete – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/quiete-2.webp" alt="Quiete – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/quiete-3.webp" alt="Quiete – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/quiete-4.webp" alt="Quiete – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="4"><img src="../content/foto/quiete-5.webp" alt="Quiete – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="5"><img src="../content/foto/quiete-6.webp" alt="Quiete – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="6"><img src="../content/foto/quiete-7.webp" alt="Quiete – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="7"><img src="../content/foto/quiete-8.webp" alt="Quiete – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></div>
-            </div>
-            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">8</span>
-            </div>
-          </div>
-          <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/quiete.webp" alt="Quiete – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/quiete-2.webp" alt="Quiete – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/quiete-3.webp" alt="Quiete – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/quiete-4.webp" alt="Quiete – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/quiete-5.webp" alt="Quiete – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/quiete-6.webp" alt="Quiete – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="6" aria-label="Foto 7"><img src="../content/foto/quiete-7.webp" alt="Quiete – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="7" aria-label="Foto 8"><img src="../content/foto/quiete-8.webp" alt="Quiete – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== RADICI ===== -->
-      <section class="room-section reveal" id="radici">
-        <div class="room-header">
-          <div>
-            <p class="overline" style="text-align:left;">Chambre Double</p>
-            <h2>Radici <span class="room-type-tag">Chambre Double</span></h2>
-          </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Radici">Demander un Devis</button>
-        </div>
-        <p class="room-desc">Récemment rénovée. Vue sur l'artère principale du centre historique, atmosphère authentique. Salle de bain privée, climatisation, minibar All Inclusive, Smart TV 40", Wi-Fi.</p>
-        <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="sparkles"></i></span> Récemment Rénovée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="castle"></i></span> Vue sur le Centre Historique</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="heart"></i></span> Atmosphère Authentique</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
-        </div>
-        <div class="room-carousel">
-          <div class="carousel-viewport">
-            <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/radici.webp" alt="Radici – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/radici-2.webp" alt="Radici – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/radici-3.webp" alt="Radici – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/radici-4.webp" alt="Radici – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="4"><img src="../content/foto/radici-5.webp" alt="Radici – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="5"><img src="../content/foto/radici-6.webp" alt="Radici – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="6"><img src="../content/foto/radici-7.webp" alt="Radici – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="7"><img src="../content/foto/radici-8.webp" alt="Radici – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="8"><img src="../content/foto/radici-9.webp" alt="Radici – Détail 8" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="9"><img src="../content/foto/radici-10.webp" alt="Radici – Détail 9" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="10"><img src="../content/foto/radici-11.webp" alt="Radici – Détail 10" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="11"><img src="../content/foto/radici-12.webp" alt="Radici – Détail 11" loading="lazy" decoding="async" width="1600" height="843"></div>
-            </div>
-            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">12</span>
-            </div>
-          </div>
-          <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/radici.webp" alt="Radici – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/radici-2.webp" alt="Radici – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/radici-3.webp" alt="Radici – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/radici-4.webp" alt="Radici – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/radici-5.webp" alt="Radici – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/radici-6.webp" alt="Radici – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="6" aria-label="Foto 7"><img src="../content/foto/radici-7.webp" alt="Radici – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="7" aria-label="Foto 8"><img src="../content/foto/radici-8.webp" alt="Radici – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="8" aria-label="Foto 9"><img src="../content/foto/radici-9.webp" alt="Radici – Détail 8" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="9" aria-label="Foto 10"><img src="../content/foto/radici-10.webp" alt="Radici – Détail 9" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="10" aria-label="Foto 11"><img src="../content/foto/radici-11.webp" alt="Radici – Détail 10" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="11" aria-label="Foto 12"><img src="../content/foto/radici-12.webp" alt="Radici – Détail 11" loading="lazy" decoding="async" width="1600" height="843"></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== RINASCITA ===== -->
-      <section class="room-section reveal" id="rinascita">
-        <div class="room-header">
-          <div>
-            <p class="overline" style="text-align:left;">Chambre Double</p>
-            <h2>Rinascita <span class="room-type-tag">Chambre Double</span></h2>
-          </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Rinascita">Demander un Devis</button>
-        </div>
-        <p class="room-desc">Récemment rénovée. Vue sur le centre historique, à proximité immédiate des boutiques et curiosités. Salle de bain privée, climatisation, minibar All Inclusive, Smart TV 40", Wi-Fi.</p>
-        <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="sparkles"></i></span> Récemment Rénovée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="castle"></i></span> Vue Centre Historique</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="map-pin"></i></span> Proche des Attractions</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
-        </div>
-        <div class="room-carousel">
-          <div class="carousel-viewport">
-            <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/rinascita.webp" alt="Rinascita – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/rinascita-2.webp" alt="Rinascita – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/rinascita-3.webp" alt="Rinascita – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/rinascita-4.webp" alt="Rinascita – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="4"><img src="../content/foto/rinascita-5.webp" alt="Rinascita – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="5"><img src="../content/foto/rinascita-6.webp" alt="Rinascita – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></div>
-            </div>
-            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">6</span>
-            </div>
-          </div>
-          <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/rinascita.webp" alt="Rinascita – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/rinascita-2.webp" alt="Rinascita – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/rinascita-3.webp" alt="Rinascita – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/rinascita-4.webp" alt="Rinascita – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/rinascita-5.webp" alt="Rinascita – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/rinascita-6.webp" alt="Rinascita – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== SOGNO ===== -->
-      <section class="room-section reveal" id="sogno">
-        <div class="room-header">
-          <div>
-            <p class="overline" style="text-align:left;">Matrimoniale Deluxe</p>
-            <h2>Sogno <span class="room-type-tag">Matrimoniale Deluxe</span></h2>
-          </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Sogno">Demander un Devis</button>
-        </div>
-        <p class="room-desc">Récemment rénovée. Salle de bain privée, sèche-cheveux, climatisation, minibar All Inclusive, Smart TV 40", Wi-Fi. Particularité : élément décoratif inspiré par la lune et balcon panoramique privé sur la vallée.</p>
-        <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="sparkles"></i></span> Récemment Rénovée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="moon"></i></span> Détail Inspiré par la Lune</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Balcon Panoramique Vallée</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain avec Sèche-cheveux</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
-        </div>
-        <div class="room-carousel">
-          <div class="carousel-viewport">
-            <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/sogno.webp" alt="Sogno – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/sogno-2.webp" alt="Sogno – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/sogno-3.webp" alt="Sogno – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/sogno-4.webp" alt="Sogno – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="4"><img src="../content/foto/sogno-5.webp" alt="Sogno – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="5"><img src="../content/foto/sogno-6.webp" alt="Sogno – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="6"><img src="../content/foto/sogno-7.webp" alt="Sogno – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="7"><img src="../content/foto/sogno-8.webp" alt="Sogno – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></div>
-            </div>
-            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">8</span>
-            </div>
-          </div>
-          <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/sogno.webp" alt="Sogno – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/sogno-2.webp" alt="Sogno – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/sogno-3.webp" alt="Sogno – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/sogno-4.webp" alt="Sogno – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/sogno-5.webp" alt="Sogno – Détail 4" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/sogno-6.webp" alt="Sogno – Détail 5" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="6" aria-label="Foto 7"><img src="../content/foto/sogno-7.webp" alt="Sogno – Détail 6" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="7" aria-label="Foto 8"><img src="../content/foto/sogno-8.webp" alt="Sogno – Détail 7" loading="lazy" decoding="async" width="1600" height="843"></button>
-          </div>
-        </div>
-      </section>
-
       <!-- ===== SPERANZA ===== -->
       <section class="room-section reveal" id="speranza">
         <div class="room-header">
           <div>
             <p class="overline" style="text-align:left;">Chambre Triple</p>
-            <h2>Speranza <span class="room-type-tag">Chambre Triple</span></h2>
+            <h2>“Speranza” <span class="room-type-tag">Chambre Triple</span></h2>
           </div>
-          <button class="btn btn-primary btn-richiedi" data-camera="Speranza">Demander un Devis</button>
+          <button class="btn btn-primary btn-richiedi" data-camera="Speranza" data-crm-booking>Demander un Devis</button>
         </div>
-        <p class="room-desc">1 lit double + 1 lit simple. Vue panoramique sur la vallée, salle de bain privée, climatisation, minibar All Inclusive, Smart TV 40", Wi-Fi.</p>
+        <p class="room-desc">Spacieuse et lumineuse, cette chambre dispose d’un lit double et d’un lit simple dans une atmosphère simple et confortable. La vue panoramique sur la vallée offre un paysage enchanteur à admirer et savourer à chaque instant du séjour.</p>
+        <p class="room-equipment">Équipée d’une salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
         <div class="room-amenities">
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bed-double"></i></span> 1 Lit Double + 1 Lit Simple</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Vue Panoramique Vallée</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="mountain"></i></span> Vue Panoramique</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
-          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar All Inclusive</span>
           <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
         </div>
         <div class="room-carousel">
           <div class="carousel-viewport">
             <div class="carousel-slides">
-              <div class="carousel-slide active" data-index="0"><img src="../content/foto/speranza.webp" alt="Speranza – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="1"><img src="../content/foto/speranza-2.webp" alt="Speranza – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="2"><img src="../content/foto/speranza-3.webp" alt="Speranza – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></div>
-              <div class="carousel-slide" data-index="3"><img src="../content/foto/speranza-4.webp" alt="Speranza – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></div>
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/speranza-new-1.webp" alt="Chambre Speranza – Chambre Triple – Photo 1" loading="lazy" decoding="async" width="1200" height="780"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/speranza-new-2.webp" alt="Chambre Speranza – Chambre Triple – Photo 2" loading="lazy" decoding="async" width="1200" height="1708"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/speranza-new-3.webp" alt="Chambre Speranza – Chambre Triple – Photo 3" loading="lazy" decoding="async" width="1068" height="1115"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/speranza-new-4.webp" alt="Chambre Speranza – Chambre Triple – Photo 4" loading="lazy" decoding="async" width="1200" height="1707"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/speranza-new-5.webp" alt="Chambre Speranza – Chambre Triple – Photo 5" loading="lazy" decoding="async" width="1200" height="1600"></div>
+              <div class="carousel-slide" data-index="5"><img src="../content/foto/speranza-new-6.webp" alt="Chambre Speranza – Chambre Triple – Photo 6" loading="lazy" decoding="async" width="903" height="1742"></div>
+              <div class="carousel-slide" data-index="6"><img src="../content/foto/speranza-new-7.webp" alt="Chambre Speranza – Chambre Triple – Photo 7" loading="lazy" decoding="async" width="1200" height="1600"></div>
             </div>
             <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
             <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
-            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">4</span>
-            </div>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">7</span></div>
           </div>
           <div class="carousel-thumbs">
-            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/speranza.webp" alt="Speranza – Vue d'ensemble" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/speranza-2.webp" alt="Speranza – Détail 1" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/speranza-3.webp" alt="Speranza – Détail 2" loading="lazy" decoding="async" width="1600" height="843"></button>
-            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/speranza-4.webp" alt="Speranza – Détail 3" loading="lazy" decoding="async" width="1600" height="843"></button>
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/speranza-new-1.webp" alt="Chambre Speranza – Chambre Triple – Photo 1" loading="lazy" decoding="async" width="1200" height="780"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/speranza-new-2.webp" alt="Chambre Speranza – Chambre Triple – Photo 2" loading="lazy" decoding="async" width="1200" height="1708"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/speranza-new-3.webp" alt="Chambre Speranza – Chambre Triple – Photo 3" loading="lazy" decoding="async" width="1068" height="1115"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/speranza-new-4.webp" alt="Chambre Speranza – Chambre Triple – Photo 4" loading="lazy" decoding="async" width="1200" height="1707"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/speranza-new-5.webp" alt="Chambre Speranza – Chambre Triple – Photo 5" loading="lazy" decoding="async" width="1200" height="1600"></button>
+            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/speranza-new-6.webp" alt="Chambre Speranza – Chambre Triple – Photo 6" loading="lazy" decoding="async" width="903" height="1742"></button>
+            <button type="button" class="carousel-thumb" data-index="6" aria-label="Photo 7"><img src="../content/foto/speranza-new-7.webp" alt="Chambre Speranza – Chambre Triple – Photo 7" loading="lazy" decoding="async" width="1200" height="1600"></button>
           </div>
         </div>
+        <p class="room-quote"><strong>« Tel un pissenlit qui confie ses graines au vent, l’espoir nous apprend lui aussi à lâcher prise et à croire aux nouveaux départs. Chaque graine porte une promesse, chaque souhait la possibilité de devenir réalité. Car même ce qui s’envole au loin peut donner vie à quelque chose de merveilleux. »</strong></p>
       </section>
+      </div>
+
+      <!-- ==================== CATEGORIA 5: MATRIMONIALI ==================== -->
+      <div class="room-category-group" id="matrimoniali">
+        <div class="room-category-banner reveal">
+          <p class="overline">Catégorie</p>
+          <h2>Chambres Doubles</h2>
+          <p>Simple et accueillante, idéale pour un séjour en couple ou pour les voyageurs en solo.</p>
+        </div>
+      <!-- ===== ORIGINI ===== -->
+      <section class="room-section reveal" id="origini">
+        <div class="room-header">
+          <div>
+            <p class="overline" style="text-align:left;">Chambre Double</p>
+            <h2>“Origini” <span class="room-type-tag">Chambre Double</span></h2>
+          </div>
+          <button class="btn btn-primary btn-richiedi" data-camera="Origini" data-crm-booking>Demander un Devis</button>
+        </div>
+        <p class="room-desc">Elle dispose d’un confortable lit double et donne sur la rue principale du centre historique de Saint-Marin, vous permettant de vivre au plus près le charme et l’atmosphère de la ville.</p>
+        <p class="room-equipment">La chambre est équipée d’une salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
+        <div class="room-amenities">
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="map-pin"></i></span> Vue sur la Rue Principale</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
+        </div>
+        <div class="room-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-slides">
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/origini-new-1.webp" alt="Chambre Origini – Chambre Double – Photo 1" loading="lazy" decoding="async" width="1200" height="1507"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/origini-new-2.webp" alt="Chambre Origini – Chambre Double – Photo 2" loading="lazy" decoding="async" width="1200" height="1701"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/origini-new-3.webp" alt="Chambre Origini – Chambre Double – Photo 3" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/origini-new-4.webp" alt="Chambre Origini – Chambre Double – Photo 4" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/origini-new-5.webp" alt="Chambre Origini – Chambre Double – Photo 5" loading="lazy" decoding="async" width="1200" height="635"></div>
+              <div class="carousel-slide" data-index="5"><img src="../content/foto/origini-new-6.webp" alt="Chambre Origini – Chambre Double – Photo 6" loading="lazy" decoding="async" width="1200" height="2570"></div>
+              <div class="carousel-slide" data-index="6"><img src="../content/foto/origini-new-7.webp" alt="Chambre Origini – Chambre Double – Photo 7" loading="lazy" decoding="async" width="1086" height="1448"></div>
+            </div>
+            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">7</span></div>
+          </div>
+          <div class="carousel-thumbs">
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/origini-new-1.webp" alt="Chambre Origini – Chambre Double – Photo 1" loading="lazy" decoding="async" width="1200" height="1507"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/origini-new-2.webp" alt="Chambre Origini – Chambre Double – Photo 2" loading="lazy" decoding="async" width="1200" height="1701"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/origini-new-3.webp" alt="Chambre Origini – Chambre Double – Photo 3" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/origini-new-4.webp" alt="Chambre Origini – Chambre Double – Photo 4" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/origini-new-5.webp" alt="Chambre Origini – Chambre Double – Photo 5" loading="lazy" decoding="async" width="1200" height="635"></button>
+            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/origini-new-6.webp" alt="Chambre Origini – Chambre Double – Photo 6" loading="lazy" decoding="async" width="1200" height="2570"></button>
+            <button type="button" class="carousel-thumb" data-index="6" aria-label="Photo 7"><img src="../content/foto/origini-new-7.webp" alt="Chambre Origini – Chambre Double – Photo 7" loading="lazy" decoding="async" width="1086" height="1448"></button>
+          </div>
+        </div>
+        <p class="room-quote"><strong>« Un nom qui renferme la valeur des souvenirs et de l’histoire qui nous accompagne. Nos origines sont l’essence de notre cœur : nous pouvons aller loin, mais nous n’oublierons jamais d’où nous venons. »</strong></p>
+      </section>
+      <!-- ===== RADICI ===== -->
+      <section class="room-section reveal" id="radici">
+        <div class="room-header">
+          <div>
+            <p class="overline" style="text-align:left;">Chambre Double</p>
+            <h2>“Radici” <span class="room-type-tag">Chambre Double</span></h2>
+          </div>
+          <button class="btn btn-primary btn-richiedi" data-camera="Radici" data-crm-booking>Demander un Devis</button>
+        </div>
+        <p class="room-desc">Accueillante et soignée dans les moindres détails, elle est parfaite aussi bien pour une escapade romantique en couple que pour ceux qui souhaitent profiter d’un séjour paisible en solo. Dotée d’un confortable lit double, elle donne sur la rue principale du centre historique, au cœur de l’atmosphère envoûtante de Saint-Marin.</p>
+        <p class="room-equipment">La chambre est équipée d’une salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
+        <div class="room-amenities">
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="map-pin"></i></span> Vue sur la Rue Principale</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
+        </div>
+        <div class="room-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-slides">
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/radici-new-1.webp" alt="Chambre Radici – Chambre Double – Photo 1" loading="lazy" decoding="async" width="1200" height="827"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/radici-new-2.webp" alt="Chambre Radici – Chambre Double – Photo 2" loading="lazy" decoding="async" width="1200" height="800"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/radici-new-3.webp" alt="Chambre Radici – Chambre Double – Photo 3" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/radici-new-4.webp" alt="Chambre Radici – Chambre Double – Photo 4" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/radici-new-5.webp" alt="Chambre Radici – Chambre Double – Photo 5" loading="lazy" decoding="async" width="1200" height="800"></div>
+              <div class="carousel-slide" data-index="5"><img src="../content/foto/radici-new-6.webp" alt="Chambre Radici – Chambre Double – Photo 6" loading="lazy" decoding="async" width="989" height="1620"></div>
+            </div>
+            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">6</span></div>
+          </div>
+          <div class="carousel-thumbs">
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/radici-new-1.webp" alt="Chambre Radici – Chambre Double – Photo 1" loading="lazy" decoding="async" width="1200" height="827"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/radici-new-2.webp" alt="Chambre Radici – Chambre Double – Photo 2" loading="lazy" decoding="async" width="1200" height="800"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/radici-new-3.webp" alt="Chambre Radici – Chambre Double – Photo 3" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/radici-new-4.webp" alt="Chambre Radici – Chambre Double – Photo 4" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/radici-new-5.webp" alt="Chambre Radici – Chambre Double – Photo 5" loading="lazy" decoding="async" width="1200" height="800"></button>
+            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/radici-new-6.webp" alt="Chambre Radici – Chambre Double – Photo 6" loading="lazy" decoding="async" width="989" height="1620"></button>
+          </div>
+        </div>
+        <p class="room-quote"><strong>« Un hommage à nos racines, aux souvenirs qui nous appartiennent et aux traditions que nous portons dans le cœur. Car où que le voyage nous mène, nos racines restent toujours une part de nous-mêmes. »</strong></p>
+      </section>
+      <!-- ===== RINASCITA ===== -->
+      <section class="room-section reveal" id="rinascita">
+        <div class="room-header">
+          <div>
+            <p class="overline" style="text-align:left;">Chambre Double</p>
+            <h2>“Rinascita” <span class="room-type-tag">Chambre Double</span></h2>
+          </div>
+          <button class="btn btn-primary btn-richiedi" data-camera="Rinascita" data-crm-booking>Demander un Devis</button>
+        </div>
+        <p class="room-desc">Une chambre pensée pour vous accueillir avec simplicité et confort, idéale pour partager des moments précieux en couple ou vous offrir le plaisir d’un séjour rien que pour vous, entre détente et tranquillité. Elle donne sur la rue principale du centre historique de Saint-Marin, vous permettant de vivre au plus près le charme et l’histoire de la ville.</p>
+        <p class="room-equipment">La chambre est équipée d’une salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
+        <div class="room-amenities">
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="map-pin"></i></span> Vue sur la Rue Principale</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
+        </div>
+        <div class="room-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-slides">
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/rinascita-new-1.webp" alt="Chambre Rinascita – Chambre Double – Photo 1" loading="lazy" decoding="async" width="1086" height="1235"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/rinascita-new-2.webp" alt="Chambre Rinascita – Chambre Double – Photo 2" loading="lazy" decoding="async" width="1200" height="560"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/rinascita-new-3.webp" alt="Chambre Rinascita – Chambre Double – Photo 3" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/rinascita-new-4.webp" alt="Chambre Rinascita – Chambre Double – Photo 4" loading="lazy" decoding="async" width="1200" height="1706"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/rinascita-new-5.webp" alt="Chambre Rinascita – Chambre Double – Photo 5" loading="lazy" decoding="async" width="1200" height="1636"></div>
+              <div class="carousel-slide" data-index="5"><img src="../content/foto/rinascita-new-6.webp" alt="Chambre Rinascita – Chambre Double – Photo 6" loading="lazy" decoding="async" width="1200" height="1600"></div>
+            </div>
+            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">6</span></div>
+          </div>
+          <div class="carousel-thumbs">
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/rinascita-new-1.webp" alt="Chambre Rinascita – Chambre Double – Photo 1" loading="lazy" decoding="async" width="1086" height="1235"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/rinascita-new-2.webp" alt="Chambre Rinascita – Chambre Double – Photo 2" loading="lazy" decoding="async" width="1200" height="560"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/rinascita-new-3.webp" alt="Chambre Rinascita – Chambre Double – Photo 3" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/rinascita-new-4.webp" alt="Chambre Rinascita – Chambre Double – Photo 4" loading="lazy" decoding="async" width="1200" height="1706"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/rinascita-new-5.webp" alt="Chambre Rinascita – Chambre Double – Photo 5" loading="lazy" decoding="async" width="1200" height="1636"></button>
+            <button type="button" class="carousel-thumb" data-index="5" aria-label="Photo 6"><img src="../content/foto/rinascita-new-6.webp" alt="Chambre Rinascita – Chambre Double – Photo 6" loading="lazy" decoding="async" width="1200" height="1600"></button>
+          </div>
+        </div>
+        <p class="room-quote"><strong>« Il y a des moments où nous avons besoin de nous arrêter, de nous retrouver et de redécouvrir la beauté de la vie. Car renaître signifie retrouver la lumière en soi et avoir le courage de recommencer. »</strong></p>
+      </section>
+      </div>
+
+      <!-- ==================== CATEGORIA 6: SINGOLE ==================== -->
+      <div class="room-category-group" id="singole">
+        <div class="room-category-banner reveal">
+          <p class="overline">Catégorie</p>
+          <h2>Chambres Simples</h2>
+          <p>Notre chambre simple est pensée pour les voyageurs en solo. Chaleureuse et soignée dans les moindres détails, elle dispose d’un confortable grand lit simple (une place et demie), idéal pour offrir davantage d’espace et de confort durant le repos.</p>
+        </div>
+      <!-- ===== QUIETE ===== -->
+      <section class="room-section reveal" id="quiete">
+        <div class="room-header">
+          <div>
+            <p class="overline" style="text-align:left;">Chambre Simple</p>
+            <h2>“Quiete” <span class="room-type-tag">Chambre Simple</span></h2>
+          </div>
+          <button class="btn btn-primary btn-richiedi" data-camera="Quiete" data-crm-booking>Demander un Devis</button>
+        </div>
+        <p class="room-desc">Intime et confortable, elle est pensée pour ceux qui souhaitent un agréable séjour au cœur du centre historique. Donnant sur la rue principale de Saint-Marin, elle offre la possibilité de vivre l’atmosphère du bourg et d’en découvrir les beautés.</p>
+        <p class="room-equipment">La chambre est équipée d’une salle de bain privée (sans bidet) avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
+        <div class="room-amenities">
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="map-pin"></i></span> Vue sur la Rue Principale</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
+        </div>
+        <div class="room-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-slides">
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/quiete-new-1.webp" alt="Chambre Quiete – Chambre Simple – Photo 1" loading="lazy" decoding="async" width="1200" height="643"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/quiete-new-2.webp" alt="Chambre Quiete – Chambre Simple – Photo 2" loading="lazy" decoding="async" width="1200" height="1706"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/quiete-new-3.webp" alt="Chambre Quiete – Chambre Simple – Photo 3" loading="lazy" decoding="async" width="1024" height="1536"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/quiete-new-4.webp" alt="Chambre Quiete – Chambre Simple – Photo 4" loading="lazy" decoding="async" width="1115" height="1410"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/quiete-new-5.webp" alt="Chambre Quiete – Chambre Simple – Photo 5" loading="lazy" decoding="async" width="1080" height="1620"></div>
+            </div>
+            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">5</span></div>
+          </div>
+          <div class="carousel-thumbs">
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/quiete-new-1.webp" alt="Chambre Quiete – Chambre Simple – Photo 1" loading="lazy" decoding="async" width="1200" height="643"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/quiete-new-2.webp" alt="Chambre Quiete – Chambre Simple – Photo 2" loading="lazy" decoding="async" width="1200" height="1706"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/quiete-new-3.webp" alt="Chambre Quiete – Chambre Simple – Photo 3" loading="lazy" decoding="async" width="1024" height="1536"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/quiete-new-4.webp" alt="Chambre Quiete – Chambre Simple – Photo 4" loading="lazy" decoding="async" width="1115" height="1410"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/quiete-new-5.webp" alt="Chambre Quiete – Chambre Simple – Photo 5" loading="lazy" decoding="async" width="1080" height="1620"></button>
+          </div>
+        </div>
+        <p class="room-quote"><strong>« Après chaque tempête vient le calme. Un lieu où s’arrêter, laisser derrière soi le bruit de la vie et redécouvrir le plaisir de la sérénité. »</strong></p>
+      </section>
+      <!-- ===== ANIMA ===== -->
+      <section class="room-section reveal" id="anima">
+        <div class="room-header">
+          <div>
+            <p class="overline" style="text-align:left;">Chambre Simple</p>
+            <h2>“Anima” <span class="room-type-tag">Chambre Simple</span></h2>
+          </div>
+          <button class="btn btn-primary btn-richiedi" data-camera="Anima" data-crm-booking>Demander un Devis</button>
+        </div>
+        <p class="room-desc">Accueillante et fonctionnelle, elle donne sur la rue principale du centre historique de Saint-Marin, à quelques pas des principaux sites d’intérêt.</p>
+        <p class="room-equipment">La chambre est équipée d’une salle de bain privée (sans bidet) avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
+        <div class="room-amenities">
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="map-pin"></i></span> Vue sur la Rue Principale</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="bath"></i></span> Salle de Bain Privée</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wind"></i></span> Climatisation</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wifi"></i></span> Wi-Fi</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="tv"></i></span> Smart TV 40"</span>
+          <span class="room-amenity-badge"><span class="badge-icon"><i data-lucide="wine"></i></span> Minibar</span>
+        </div>
+        <div class="room-carousel">
+          <div class="carousel-viewport">
+            <div class="carousel-slides">
+              <div class="carousel-slide active" data-index="0"><img src="../content/foto/anima-new-1.webp" alt="Chambre Anima – Chambre Simple – Photo 1" loading="lazy" decoding="async" width="1200" height="810"></div>
+              <div class="carousel-slide" data-index="1"><img src="../content/foto/anima-new-2.webp" alt="Chambre Anima – Chambre Simple – Photo 2" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="2"><img src="../content/foto/anima-new-3.webp" alt="Chambre Anima – Chambre Simple – Photo 3" loading="lazy" decoding="async" width="1200" height="725"></div>
+              <div class="carousel-slide" data-index="3"><img src="../content/foto/anima-new-4.webp" alt="Chambre Anima – Chambre Simple – Photo 4" loading="lazy" decoding="async" width="1080" height="1620"></div>
+              <div class="carousel-slide" data-index="4"><img src="../content/foto/anima-new-5.webp" alt="Chambre Anima – Chambre Simple – Photo 5" loading="lazy" decoding="async" width="1080" height="2316"></div>
+            </div>
+            <button type="button" class="carousel-arrow prev" aria-label="Photo précédente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="carousel-arrow next" aria-label="Photo suivante">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="carousel-counter"><span class="current-slide">1</span> / <span class="total-slides">5</span></div>
+          </div>
+          <div class="carousel-thumbs">
+            <button type="button" class="carousel-thumb active" data-index="0" aria-label="Photo 1"><img src="../content/foto/anima-new-1.webp" alt="Chambre Anima – Chambre Simple – Photo 1" loading="lazy" decoding="async" width="1200" height="810"></button>
+            <button type="button" class="carousel-thumb" data-index="1" aria-label="Photo 2"><img src="../content/foto/anima-new-2.webp" alt="Chambre Anima – Chambre Simple – Photo 2" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="2" aria-label="Photo 3"><img src="../content/foto/anima-new-3.webp" alt="Chambre Anima – Chambre Simple – Photo 3" loading="lazy" decoding="async" width="1200" height="725"></button>
+            <button type="button" class="carousel-thumb" data-index="3" aria-label="Photo 4"><img src="../content/foto/anima-new-4.webp" alt="Chambre Anima – Chambre Simple – Photo 4" loading="lazy" decoding="async" width="1080" height="1620"></button>
+            <button type="button" class="carousel-thumb" data-index="4" aria-label="Photo 5"><img src="../content/foto/anima-new-5.webp" alt="Chambre Anima – Chambre Simple – Photo 5" loading="lazy" decoding="async" width="1080" height="2316"></button>
+          </div>
+        </div>
+        <p class="room-quote"><strong>« Certains voyages nous mènent loin et d’autres nous ramènent au plus profond de nous-mêmes. Anima est une invitation à retrouver ce qui compte vraiment, à écouter le silence du cœur et à redécouvrir cette paix intérieure que la vie nous fait si souvent oublier. »</strong></p>
+      </section>
+      </div>
 
     </div>
   </main>
 
   <!-- LIGHTBOX -->
   <div class="lightbox-overlay" id="lightbox">
-    <button class="lightbox-close" aria-label="Chiudi lightbox">&times;</button>
-    <button class="lightbox-nav lightbox-prev" aria-label="Precedente">&#8249;</button>
+    <button class="lightbox-close" aria-label="Fermer la visionneuse">&times;</button>
+    <button class="lightbox-nav lightbox-prev" aria-label="Précédente">&#8249;</button>
     <img id="lightbox-img" src="" alt="Photo chambre" decoding="async" width=\"1200\" height=\"800\">
-    <button class="lightbox-nav lightbox-next" aria-label="Successiva">&#8250;</button>
-  </div>
-
-  <!-- MODAL PREVENTIVO -->
-  <div class="modal-overlay" id="modal-preventivo">
-    <div class="modal">
-            <div class="modal-header">
-        <div class="modal-pre-title">
-          <img src="../content/logo.png" alt="Hotel La Rocca" loading="lazy" decoding="async" width="500" height="500">
-          <span data-i18n="form_badge">Hôtel La Rocca • Saint-Marin</span>
-        </div>
-        <h2>Demander un <span class="text-gold">Devis</span></h2>
-        <p class="modal-subtitle" data-i18n="form_subtitle">Devis gratuit et sans engagement avec la garantie du meilleur tarif direct.</p>
-        <button class="modal-close" aria-label="Fermer">&times;</button>
-      </div>
-      <form id="form-preventivo" action="../invia-richiesta.php" method="POST">
-        <input type="hidden" name="lang" value="fr">
-        <div class="form-group">
-          <label for="camera_selezionata">Chambre Souhaitée <span class="required">*</span></label>
-          <select id="camera_selezionata" name="camera_selezionata" required>
-            <option value="">Sélectionnez une chambre</option>
-            <option value="Anima">Anima (Singola)</option>
-            <option value="Quiete">Quiete (Singola)</option>
-            <option value="Desiderio">Desiderio (Chambre Double Supérieure)</option>
-            <option value="Sogno">Sogno (Matrimoniale Deluxe)</option>
-            <option value="Radici">Radici (Matrimoniale)</option>
-            <option value="Rinascita">Rinascita (Matrimoniale)</option>
-            <option value="Origini">Origini (Matrimoniale)</option>
-            <option value="Legame">Legame (Tripla)</option>
-            <option value="Speranza">Speranza (Tripla)</option>
-            <option value="Armonia">Armonia (Tripla)</option>
-            <option value="Incanto">Incanto (Quadrupla)</option>
-            <option value="Da definire">Da definire</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="checkin">Arrivée <span class="required">*</span></label>
-            <input type="date" id="checkin" name="checkin" required>
-          </div>
-          <div class="form-group">
-            <label for="checkout">Départ <span class="required">*</span></label>
-            <input type="date" id="checkout" name="checkout" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ospiti_adulti">Numero Ospiti <span class="required">*</span></label>
-            <select id="ospiti_adulti" name="ospiti_adulti" required>
-              <option value="">Sélectionner</option>
-              <option value="1">1 Persona</option>
-              <option value="2" selected>2 Persone</option>
-              <option value="3">3 Persone</option>
-              <option value="4">4 Persone</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="ospiti_bambini">Enfants</label>
-            <select id="ospiti_bambini" name="ospiti_bambini">
-              <option value="0" selected>Aucun enfant</option>
-              <option value="1">1 Enfant</option>
-              <option value="2">2 Enfants</option>
-              <option value="3">3 Enfants</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="nome_cognome">Nom et Prénom <span class="required">*</span></label>
-          <input type="text" id="nome_cognome" name="nome_cognome" placeholder="ex. Jean Dupont" required>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="email">E-mail <span class="required">*</span></label>
-            <input type="email" id="email" name="email" placeholder="nom@exemple.fr" required>
-          </div>
-          <div class="form-group">
-            <label for="telefono"><span class="lbl-text">Téléphone</span> <span class="optional-tag">(facultatif)</span></label>
-            <input type="tel" id="telefono" name="telefono" placeholder="+33 6 12 34 56 78">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="richieste_speciali">Demandes Particulières / Remarques <span class="optional-tag" data-i18n="form_optional">(facultatif)</span></label>
-          <textarea id="richieste_speciali" name="richieste_speciali"
-            placeholder="ex. lit bébé, heure d'arrivée, intolérances alimentaires..."></textarea>
-          <p class="form-disclaimer-note">Remarque : merci de ne communiquer aucune donnée de santé ou médicale sensible sauf si strictement nécessaire à l'organisation de votre séjour.</p>
-        </div>
-        <!-- Honeypot -->
-        <div class="ohnohoney">
-          <label for="website">Si vous êtes un humain, laissez ce champ vide</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-        <!-- reCAPTCHA v2 -->
-        <div class="recaptcha-wrapper">
-          <div class="g-recaptcha" data-sitekey="6LeayI8tAAAAABW8OtaExPvf7Fk1sF-on3CQiWGZ"></div>
-        </div>
-        <!-- Privacy GDPR -->
-        <div class="form-group">
-          <label class="form-checkbox">
-            <input type="checkbox" id="privacy" name="privacy" required>
-            <span>Je déclare avoir pris connaissance de la <a href="privacy" target="_blank">Politique de Confidentialité</a> et j'accepte les <a href="termini" target="_blank">Conditions Générales</a>. <span class="required">*</span></span>
-          </label>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100;">Envoyer la Demande de Devis</button>
-      </form>
-    </div>
+    <button class="lightbox-nav lightbox-next" aria-label="Suivante">&#8250;</button>
   </div>
 
   <!-- FOOTER -->
@@ -957,7 +848,7 @@
           <a href="./" class="footer-logo">
             <img src="../content/logo-stracked.png" alt="Hotel La Rocca San Marino" loading="lazy" decoding="async" width="600" height="235">
           </a>
-          <p class="footer-about" data-i18n="footer_about">Une authentique demeure de charme et d'élégance intemporelle nichée parmi les tours médiévales du Mont Titano, patrimoine mondial de l'UNESCO. Panoramas à couper le souffle et accueil chaleureux.</p>
+          <p class="footer-about" data-i18n="footer_about">Un hôtel à gestion familiale où hospitalité, convivialité et souci du détail vous feront vous sentir comme chez vous. Nous serons ravis de vous accueillir et de vous accompagner à la découverte du charme de Saint-Marin, entre histoire, panoramas enchanteurs et moments de détente.</p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/hotellaroccasm/" target="_blank" rel="noopener noreferrer"
               class="social-icon" aria-label="Instagram Hotel La Rocca">

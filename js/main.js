@@ -2,6 +2,10 @@
    main.js – Hotel la Rocca | Interazioni principali
    ============================================================ */
 
+/* -------- Link CRM Prenotazioni Esterno (punto unico centralizzato) -------- */
+// TODO: CRM LINK — sostituire "#" con l'URL reale del CRM esterno (es. "https://booking.tuocrm.com/...")
+const CRM_BOOKING_URL = "#";
+
 document.addEventListener('DOMContentLoaded', () => {
 
   /* -------- Navbar scroll effect -------- */
@@ -81,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!path) return 'index';
     let slug = path.split('/').pop().split('?')[0].split('#')[0].toLowerCase();
     slug = slug.replace(/\.html$/, '');
-    if (!slug || slug === '.' || slug === 'en' || slug === 'de') return 'index';
+    if (!slug || slug === '.' || slug === 'en' || slug === 'de' || slug === 'fr') return 'index';
     return slug;
   }
 
@@ -106,207 +110,52 @@ document.addEventListener('DOMContentLoaded', () => {
       const messages = {
         it: "Boutique & Gift Card: Il nostro shop online esclusivo sarà presto disponibile. Per informazioni o regali personalizzati, contattaci direttamente alla reception.",
         en: "Boutique & Gift Cards: Our exclusive online store will be available soon. For bespoke inquiries or gift vouchers, please contact reception directly.",
-        de: "Boutique & Gutscheine: Unser exklusiver Online-Shop steht in Kürze zur Verfügung. Für Anfragen oder Geschenkgutscheine wenden Sie sich bitte direkt an die Rezeption."
+        de: "Boutique & Gutscheine: Unser exklusiver Online-Shop steht in Kürze zur Verfügung. Für Anfragen oder Geschenkgutscheine wenden Sie sich bitte direkt an die Rezeption.",
+        fr: "Boutique & Cartes Cadeaux : Notre boutique en ligne exclusive sera bientôt disponible. Pour toute demande ou bon cadeau, contactez directement la réception."
       };
       alert(messages[currentLang] || messages.it);
     });
   });
 
-  /* -------- Modal Preventivo -------- */
-  const modalOverlay = document.getElementById('modal-preventivo');
-  const modalClose = document.querySelector('.modal-close');
-  const inputCamera = document.getElementById('camera_selezionata');
+  /* -------- Prenotazioni / Preventivi → Link CRM Esterno Centralizzato -------- */
+  const initCrmBookingLinks = () => {
+    const bookingButtons = document.querySelectorAll('[data-crm-booking], .btn-richiedi');
+    if (!bookingButtons.length) return;
 
-  /* -------- Lazy Loading Dinamico di Google reCAPTCHA (0 KB al page load) -------- */
-  let recaptchaLoaded = false;
-  const loadRecaptcha = () => {
-    if (recaptchaLoaded) return;
-    recaptchaLoaded = true;
+    const crmUrl = (typeof CRM_BOOKING_URL === 'string' ? CRM_BOOKING_URL.trim() : '#') || '#';
+    const hasLiveCrmUrl = crmUrl !== '#';
 
-    if (document.querySelector('script[src*="google.com/recaptcha"]')) return;
+    bookingButtons.forEach(btn => {
+      if (btn.tagName === 'A') {
+        btn.setAttribute('href', hasLiveCrmUrl ? crmUrl : '#');
+        if (hasLiveCrmUrl) {
+          btn.setAttribute('target', '_blank');
+          btn.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          btn.removeAttribute('target');
+          btn.removeAttribute('rel');
+        }
+      }
 
-    const script = document.createElement('script');
-    script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoaded&render=explicit';
-    script.async = true;
-    script.defer = true;
-    document.head.appendChild(script);
+      btn.addEventListener('click', (e) => {
+        if (typeof closeNavOverlay === 'function') {
+          closeNavOverlay();
+        }
+
+        if (!hasLiveCrmUrl) {
+          e.preventDefault();
+          return;
+        }
+
+        if (btn.tagName !== 'A') {
+          e.preventDefault();
+          window.open(crmUrl, '_blank', 'noopener,noreferrer');
+        }
+      });
+    });
   };
 
-  window.onRecaptchaLoaded = () => {
-    const recaptchaEl = document.querySelector('.g-recaptcha');
-    if (recaptchaEl && window.grecaptcha && typeof grecaptcha.render === 'function') {
-      try {
-        if (recaptchaEl.children.length === 0) {
-          grecaptcha.render(recaptchaEl, {
-            sitekey: recaptchaEl.getAttribute('data-sitekey')
-          });
-        }
-      } catch (err) {}
-    }
-  };
-
-  // Apertura modal dal pulsante "Richiedi Preventivo"
-  const btnPreventivo = document.querySelectorAll('.btn-richiedi');
-  btnPreventivo.forEach(btn => {
-    btn.addEventListener('pointerenter', loadRecaptcha, { once: true });
-    btn.addEventListener('focus', loadRecaptcha, { once: true });
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      loadRecaptcha();
-      const nomeCamera = btn.getAttribute('data-camera');
-
-      if (inputCamera) {
-        inputCamera.value = nomeCamera;
-        if (inputCamera.tagName === 'INPUT') {
-          inputCamera.setAttribute('readonly', 'true');
-        }
-        inputCamera.dispatchEvent(new Event('change'));
-      }
-
-      if (typeof closeNavOverlay === 'function') {
-        closeNavOverlay();
-      }
-
-      if (modalOverlay) {
-        modalOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-
-        // Render reCAPTCHA if already loaded
-        if (window.grecaptcha && typeof grecaptcha.render === 'function') {
-          window.onRecaptchaLoaded();
-        }
-      }
-    });
-  });
-
-  // Chiusura modal
-  const closeModal = () => {
-    if (modalOverlay) {
-      modalOverlay.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  };
-
-  if (modalClose) {
-    modalClose.addEventListener('click', closeModal);
-  }
-
-  if (modalOverlay) {
-    modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) closeModal();
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeModal();
-  });
-
-  /* -------- Date Inputs & Validation (check-out > check-in) -------- */
-  const dateInputs = document.querySelectorAll('input[type="date"]');
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-
-  dateInputs.forEach(inp => {
-    inp.setAttribute('min', today);
-    inp.style.cursor = 'pointer';
-
-    const openCalendar = () => {
-      if (typeof inp.showPicker === 'function') {
-        try {
-          inp.showPicker();
-        } catch (e) {}
-      }
-    };
-    inp.addEventListener('click', openCalendar);
-    inp.addEventListener('focus', openCalendar);
-  });
-
-  const checkinInput = document.getElementById('checkin');
-  const checkoutInput = document.getElementById('checkout');
-
-  if (checkinInput && checkoutInput) {
-    checkinInput.addEventListener('change', () => {
-      if (!checkinInput.value) return;
-      const parts = checkinInput.value.split('-');
-      if (parts.length === 3) {
-        const checkinDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-        const nextDay = new Date(checkinDate);
-        nextDay.setDate(nextDay.getDate() + 1);
-        const nextDayStr = `${nextDay.getFullYear()}-${String(nextDay.getMonth() + 1).padStart(2, '0')}-${String(nextDay.getDate()).padStart(2, '0')}`;
-        checkoutInput.setAttribute('min', nextDayStr);
-
-        if (checkoutInput.value) {
-          const outParts = checkoutInput.value.split('-');
-          const checkoutDate = new Date(parseInt(outParts[0], 10), parseInt(outParts[1], 10) - 1, parseInt(outParts[2], 10));
-          if (checkoutDate <= checkinDate) {
-            checkoutInput.value = nextDayStr;
-          }
-        }
-      }
-    });
-  }
-
-  /* -------- Form Validation & Submission Handler -------- */
-  const form = document.getElementById('form-preventivo');
-  if (form) {
-    // Se siamo su Vercel, imposta l'action su /api/invia-richiesta per evitare l'errore 405 dei file statici
-    if (window.location.hostname.includes('vercel.app')) {
-      form.action = '/api/invia-richiesta';
-    }
-
-    form.addEventListener('submit', async (e) => {
-      const privacy = document.getElementById('privacy');
-      if (privacy && !privacy.checked) {
-        e.preventDefault();
-        const curLang = document.documentElement.lang || 'it';
-        const msgs = {
-          it: "Devi accettare l'Informativa sulla Privacy e i Termini e Condizioni per procedere.",
-          en: "You must accept the Privacy Policy and Terms and Conditions to proceed.",
-          de: "Sie müssen die Datenschutzerklärung und die Allgemeinen Geschäftsbedingungen akzeptieren, um fortzufahren.",
-          fr: "Vous devez accepter la politique de confidentialité et les conditions générales pour continuer."
-        };
-        alert(msgs[curLang] || msgs.it);
-        return false;
-      }
-
-      // Su Vercel gestiamo l'invio via fetch per una UX fluida senza ricaricamento
-      if (window.location.hostname.includes('vercel.app')) {
-        e.preventDefault();
-        const submitBtn = form.querySelector('button[type="submit"]');
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.dataset.originalText = submitBtn.innerHTML;
-          submitBtn.innerHTML = '<span>Invio in corso...</span>';
-        }
-
-        try {
-          const formData = new FormData(form);
-          const params = new URLSearchParams(formData);
-
-          await fetch('/api/invia-richiesta', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/x-www-form-urlencoded',
-              'X-Requested-With': 'fetch'
-            },
-            body: params.toString()
-          });
-
-          const lang = (form.querySelector('input[name="lang"]')?.value || 'it').toLowerCase();
-          const redirectMap = {
-            en: '/en/grazie',
-            de: '/de/grazie',
-            fr: '/fr/grazie',
-            it: '/grazie'
-          };
-          window.location.href = redirectMap[lang] || '/grazie';
-        } catch (err) {
-          console.error("Invio form Vercel:", err);
-          window.location.href = '/grazie';
-        }
-      }
-    });
-  }
+  initCrmBookingLinks();
 
   /* -------- Reveal on Scroll (Intersection Observer) -------- */
   const revealElements = document.querySelectorAll('.reveal');
@@ -467,7 +316,9 @@ document.addEventListener('DOMContentLoaded', () => {
   /* -------- Smooth Scroll for anchor links -------- */
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
-      const target = document.querySelector(anchor.getAttribute('href'));
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -551,6 +402,81 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initRoomAmenitiesMobile();
 
+  /* -------- Navigazione Categorie Camere (Tendina Flottante Mobile + Smooth Scroll) -------- */
+  const initRoomsCategoryNav = () => {
+    const nav = document.querySelector('.rooms-category-nav');
+    if (!nav) return;
+
+    const toggleBtn = nav.querySelector('.rooms-category-toggle');
+    const toggleLabel = nav.querySelector('.rooms-category-toggle-label');
+    const pills = Array.from(nav.querySelectorAll('.rooms-category-pill'));
+
+    const closeDropdown = () => {
+      nav.classList.remove('is-open');
+      if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = nav.classList.toggle('is-open');
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', (e) => {
+        const href = pill.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+
+        const target = document.querySelector(href);
+        if (!target) return;
+
+        e.preventDefault();
+
+        pills.forEach(p => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
+
+        const selectedLabel = pill.getAttribute('data-cat-label')
+          || pill.querySelector('.cat-dd-title')?.textContent.trim()
+          || pill.textContent.trim();
+        if (toggleLabel && selectedLabel) {
+          toggleLabel.textContent = selectedLabel;
+        }
+
+        closeDropdown();
+
+        // Calcola offset reale della navbar fissa così il titolo categoria non resta mai coperto
+        const navbar = document.getElementById('navbar');
+        const navHeight = navbar ? navbar.getBoundingClientRect().height : 72;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
+
+        window.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: 'smooth'
+        });
+
+        if (history.replaceState) {
+          history.replaceState(null, '', href);
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('is-open') && !nav.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        closeDropdown();
+      }
+    });
+  };
+
+  initRoomsCategoryNav();
+
   /* -------- Rooms Grid Horizontal Scroll Controls (Home Page) -------- */
   const initRoomsGridScroll = () => {
     const grid = document.querySelector('.rooms-grid');
@@ -587,6 +513,185 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   initRoomsGridScroll();
+
+  /* -------- Services Grid Horizontal Carousel Controls (Home Page Mobile) -------- */
+  const initServicesGridScroll = () => {
+    const grid = document.querySelector('#servizi-preview .services-grid');
+    const prevBtn = document.getElementById('servicesScrollPrev');
+    const nextBtn = document.getElementById('servicesScrollNext');
+
+    if (!grid || (!prevBtn && !nextBtn)) return;
+
+    const getStep = () => {
+      const card = grid.querySelector('.service-card');
+      const styles = window.getComputedStyle(grid);
+      const gap = parseFloat(styles.columnGap || styles.gap) || 16;
+      return (card ? card.getBoundingClientRect().width : grid.clientWidth) + gap;
+    };
+
+    const updateNavState = () => {
+      const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth - 6);
+      if (prevBtn) prevBtn.disabled = grid.scrollLeft <= 6;
+      if (nextBtn) nextBtn.disabled = grid.scrollLeft >= maxScroll;
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        grid.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        grid.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+    }
+
+    grid.addEventListener('scroll', updateNavState, { passive: true });
+    window.addEventListener('resize', updateNavState);
+    setTimeout(updateNavState, 150);
+  };
+
+  initServicesGridScroll();
+
+  /* -------- Reviews Grid Horizontal Carousel Controls (Home Page Mobile) -------- */
+  const initReviewsGridScroll = () => {
+    const grid = document.querySelector('#recensioni .reviews-grid');
+    const prevBtn = document.getElementById('reviewsScrollPrev');
+    const nextBtn = document.getElementById('reviewsScrollNext');
+
+    if (!grid || (!prevBtn && !nextBtn)) return;
+
+    const getStep = () => {
+      const card = grid.querySelector('.review-card');
+      const styles = window.getComputedStyle(grid);
+      const gap = parseFloat(styles.columnGap || styles.gap) || 16;
+      return (card ? card.getBoundingClientRect().width : grid.clientWidth) + gap;
+    };
+
+    const updateNavState = () => {
+      const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth - 6);
+      if (prevBtn) prevBtn.disabled = grid.scrollLeft <= 6;
+      if (nextBtn) nextBtn.disabled = grid.scrollLeft >= maxScroll;
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        grid.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        grid.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+    }
+
+    grid.addEventListener('scroll', updateNavState, { passive: true });
+    window.addEventListener('resize', updateNavState);
+    setTimeout(updateNavState, 150);
+  };
+
+  initReviewsGridScroll();
+
+  /* -------- Home Showcase Gallery Carousel (FOTO CHE SCORRONO – solo frecce) -------- */
+  const initHomeGalleryCarousel = () => {
+    const carousel = document.getElementById('homeGalleryCarousel');
+    if (!carousel) return;
+
+    const track = carousel.querySelector('.home-gallery-track');
+    const cards = Array.from(carousel.querySelectorAll('.home-gallery-card'));
+    const prevBtn = carousel.querySelector('.home-gallery-arrow.prev');
+    const nextBtn = carousel.querySelector('.home-gallery-arrow.next');
+
+    if (!track || !cards.length) return;
+
+    const getStep = () => {
+      const card = cards[0];
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap) || 20;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const scrollStep = (dir) => {
+      const step = getStep();
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (maxScroll <= 4) return;
+
+      if (dir > 0) {
+        if (track.scrollLeft >= maxScroll - 8) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: step, behavior: 'smooth' });
+        }
+      } else {
+        if (track.scrollLeft <= 8) {
+          track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: -step, behavior: 'smooth' });
+        }
+      }
+    };
+
+    // Auto-scroll fluido (rispetta prefers-reduced-motion e pausa su hover/touch/lightbox)
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let autoplayTimer = null;
+    let isPaused = false;
+
+    const startAutoplay = () => {
+      if (prefersReduced || autoplayTimer) return;
+      autoplayTimer = setInterval(() => {
+        const lb = document.getElementById('lightbox');
+        if (isPaused || document.hidden || (lb && lb.classList.contains('active'))) return;
+        scrollStep(1);
+      }, 4200);
+    };
+
+    const stopAutoplay = () => {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    };
+
+    const restartAutoplay = () => {
+      stopAutoplay();
+      if (!isPaused) startAutoplay();
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollStep(-1);
+        restartAutoplay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        scrollStep(1);
+        restartAutoplay();
+      });
+    }
+
+    carousel.addEventListener('mouseenter', () => { isPaused = true; });
+    carousel.addEventListener('mouseleave', () => { isPaused = false; });
+    carousel.addEventListener('focusin', () => { isPaused = true; });
+    carousel.addEventListener('focusout', () => { isPaused = false; });
+    track.addEventListener('touchstart', () => { isPaused = true; }, { passive: true });
+    track.addEventListener('touchend', () => {
+      setTimeout(() => { isPaused = false; }, 3500);
+    }, { passive: true });
+
+    startAutoplay();
+  };
+
+  initHomeGalleryCarousel();
 
   /* -------- Practical Info Cards "Leggi di più" Toggle -------- */
   document.querySelectorAll('.btn-toggle-more').forEach(btn => {
@@ -626,8 +731,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const path = window.location.pathname.toLowerCase();
     if (path.includes('/en/') || path.endsWith('/en')) lang = 'en';
     else if (path.includes('/de/') || path.endsWith('/de')) lang = 'de';
+    else if (path.includes('/fr/') || path.endsWith('/fr')) lang = 'fr';
 
-    const privacyLink = (lang === 'en' || lang === 'de') ? 'privacy' : 'privacy';
+    const privacyLink = 'privacy';
 
     const translations = {
       it: {
@@ -653,6 +759,14 @@ document.addEventListener('DOMContentLoaded', () => {
         mapBlocked: "Die interaktive Google Maps Karte erfordert die Annahme von Drittanbieter-Cookies.",
         mapEnable: "Karte jetzt aktivieren",
         mapExternal: "In Google Maps öffnen &rarr;"
+      },
+      fr: {
+        text: "Nous utilisons des cookies techniques nécessaires au fonctionnement du site et, avec votre consentement, des cookies tiers (Google Maps) pour afficher notre carte interactive. Vous pouvez accepter tous les cookies ou continuer uniquement avec les cookies techniques. Consultez notre <a href='" + privacyLink + "'>Politique de Confidentialité</a>.",
+        btnReject: "Refuser",
+        btnAccept: "Accepter",
+        mapBlocked: "La carte interactive Google Maps nécessite l'acceptation des cookies tiers.",
+        mapEnable: "Activer la Carte",
+        mapExternal: "Ouvrir dans Google Maps &rarr;"
       }
     };
 

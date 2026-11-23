@@ -1,7 +1,23 @@
 {
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/invia-richiesta.php", "destination": "/api/invia-richiesta" },
-    { "source": "/:lang(en|de|fr)/invia-richiesta.php", "destination": "/api/invia-richiesta" }
+  "headers": [
+    {
+      "source": "/content/(.*)\\.(webp|png|jpg|jpeg|svg|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    }
   ]
 }

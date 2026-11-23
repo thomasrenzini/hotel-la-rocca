@@ -39,7 +39,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hotel La Rocca San Marino – Centro Storico">
+  <meta property="og:image:alt" content="Hôtel La Rocca Saint-Marin – Centre Historique">
   <meta property="og:site_name" content="Hotel La Rocca San Marino">
   <meta property="og:locale" content="fr_FR">
 
@@ -49,7 +49,7 @@
   <meta name="twitter:title" content="Hôtel La Rocca | Saint-Marin – Centre Historique">
   <meta name="twitter:description" content="Hôtel La Rocca, au cœur du Centre Historique de Saint-Marin. Chambres exclusives avec vue panoramique sur le Mont Titano. Réservez directement et économisez.">
   <meta name="twitter:image" content="https://sitodavide-ivory.vercel.app/content/og-image.jpg">
-  <link rel="preload" as="image" href="../content/foto/hero-poster.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="../content/foto/home-hero.webp" fetchpriority="high">
 </head>
 
 <body>
@@ -67,7 +67,7 @@
           </span>
           <span class="nav-menu-label" data-i18n="nav_menu">MENU</span>
         </button>
-        <a href="#" class="nav-block-action btn-richiedi" data-camera="À définir" data-i18n="nav_book_short">RÉSERVER</a>
+        <a href="#" class="nav-block-action btn-richiedi" data-camera="À définir" data-i18n="nav_book_short" data-crm-booking>RÉSERVER</a>
       </div>
 
       <!-- A DESTRA: Social Ufficiali e Lingua -->
@@ -144,7 +144,7 @@
             <li><a href="dove-siamo" data-i18n="nav_location">Nous trouver</a></li>
           </ul>
           <div class="nav-overlay-actions">
-            <a href="#" class="btn btn-primary btn-richiedi" data-camera="À définir" data-i18n="nav_book">Réserver</a>
+            <a href="#" class="btn btn-primary btn-richiedi" data-camera="À définir" data-i18n="nav_book" data-crm-booking>Réserver</a>
           </div>
         </div>
         <div class="nav-overlay-col nav-overlay-info">
@@ -177,55 +177,61 @@
     </div>
   </div>
 
-  <!-- ==================== HERO ==================== -->
-  <section class="hero" id="hero">
-    <div class="hero-video-wrapper">
-      <video id="heroVideo" src="../content/video/video_mod1.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="../content/foto/hero-poster.webp">
-        <source src="../content/video/video_mod1.mp4" type="video/mp4">
-      </video>
-      <script>
-        (function() {
-          var v = document.getElementById('heroVideo');
-          if (v) {
-            v.muted = true;
-            v.defaultMuted = true;
-            var p = v.play();
-            if (p !== undefined) {
-              p.catch(function() {
-                var unlock = function() {
-                  v.muted = true;
-                  v.play();
-                  ['touchstart', 'touchend', 'pointerdown', 'scroll'].forEach(function(e) {
-                    window.removeEventListener(e, unlock, true);
-                  });
-                };
-                ['touchstart', 'touchend', 'pointerdown', 'scroll'].forEach(function(e) {
-                  window.addEventListener(e, unlock, { capture: true, passive: true, once: true });
-                });
-              });
-            }
-          }
-        })();
-      </script>
-    </div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <div class="hero-brand-logo">
-        <a href="./" title="Hotel La Rocca San Marino">
-          <img src="../content/logo.png" alt="Hotel La Rocca San Marino" decoding="async" width="500" height="500">
-        </a>
-      </div>
-<p class="subtitle">Saint-Marin · Centre Historique</p>
-      <h1>Hôtel La Rocca</h1>
-      <p class="tagline">Une expérience unique au cœur de la plus ancienne République du monde. Élégance, confort et une vue à couper le souffle sur les collines et vallées de Saint-Marin.</p>
-      <div class="hero-cta">
-        <a href="camere" class="btn btn-primary">Découvrir les Chambres</a>
-        <a href="#about" class="btn btn-outline">Notre Histoire</a>
-      </div>
-    </div>
-    <div class="hero-scroll-indicator">
-      <span>Défiler</span>
+  <!-- ==================== HERO STATICA ==================== -->
+  <section class="hero-static" id="hero">
+    <img src="../content/foto/home-hero.webp"
+      alt="Hôtel La Rocca – Rêvez, détendez-vous, vivez Saint-Marin au cœur du centre historique"
+      class="hero-static-img" loading="eager" fetchpriority="high" decoding="async" width="1603" height="912">
+    <div class="hero-static-scrim" aria-hidden="true"></div>
+    <a href="#home-showcase" class="hero-scroll-indicator hero-static-scroll" aria-label="Défiler vers la section suivante">
+      <span data-i18n="hero_scroll">Défiler</span>
       <div class="scroll-line"></div>
+    </a>
+  </section>
+
+  <!-- ==================== FRASE 1 & GALERIE PHOTOS ==================== -->
+  <section class="section-padding home-showcase-section" id="home-showcase">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="overline" data-i18n="hero_subtitle">Saint-Marin · Centre Historique</p>
+        <h1 data-i18n="hero_title">Hôtel La Rocca</h1>
+        <div class="section-divider"></div>
+        <p data-i18n="hero_tagline">Une expérience unique dans la plus ancienne République du monde.</p>
+      </div>
+
+      <div class="home-gallery-carousel reveal" id="homeGalleryCarousel" aria-label="Galerie photos Hôtel La Rocca et Saint-Marin">
+        <div class="home-gallery-stage">
+          <div class="home-gallery-track">
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-1.webp" alt="Vue panoramique de Saint-Marin au coucher du soleil" loading="lazy" decoding="async" width="1365" height="2048">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-2.webp" alt="Palazzo Pubblico dans le centre historique de Saint-Marin" loading="lazy" decoding="async" width="1638" height="2048">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-3.webp" alt="Réception Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1200" height="1600">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-4.webp" alt="Balcon avec vue panoramique sur les collines de Saint-Marin" loading="lazy" decoding="async" width="1377" height="1142">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-5.webp" alt="Chambre Sogno avec décor Lune illuminée – Hôtel La Rocca" loading="lazy" decoding="async" width="1744" height="2495">
+            </div>
+            <div class="home-gallery-card">
+              <img src="../content/foto/home-gallery-6.webp" alt="Chambre Desiderio avec balcon panoramique – Hôtel La Rocca" loading="lazy" decoding="async" width="1116" height="1409">
+            </div>
+          </div>
+
+          <div class="home-gallery-nav-bar">
+            <button type="button" class="home-gallery-arrow side-arrow prev" aria-label="Photo précédente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="home-gallery-arrow side-arrow next" aria-label="Photo suivante">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -234,26 +240,29 @@
     <div class="container">
       <div class="section-header reveal">
         <p class="overline">Notre Histoire</p>
-        <h2>Un Havre d'Élégance au Cœur du Centre Historique</h2>
+        <h2>La chaleur d'un chez-soi, le charme de Saint-Marin.</h2>
         <div class="section-divider"></div>
-        <p>Niché au cœur de la République de Saint-Marin, l'Hôtel La Rocca est le point de départ idéal pour explorer le patrimoine mondial de l'UNESCO de la plus ancienne cité d'Europe.</p>
+        <p>Dans le charmant centre historique de Saint-Marin, entre ruelles chargées d'histoire, monuments fascinants et panoramas à couper le souffle, vivez une expérience unique placée sous le signe de la détente et de l'hospitalité.</p>
       </div>
 
-      <div class="about-grid">
-        <div class="about-image reveal">
-          <img src="../content/foto/radici-6.webp" alt="Vue panoramique Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1600" height="843">
+      <div class="about-grid about-grid-portrait">
+        <div class="about-image about-image-portrait reveal">
+          <img src="../content/foto/home-about-desiderio.webp" alt="Chambre Desiderio avec ciel étoilé – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1354" height="1830">
         </div>
         <div class="about-text reveal">
           <h3>Là où l'Histoire Rencontre le <span class="text-gold">Confort</span></h3>
-          <p>À l'Hôtel La Rocca, niché au cœur historique de Saint-Marin, nous vous offrons une expérience unique et inoubliable. Notre équipe s'attache à vous réserver un accueil chaleureux et bienveillant, avec un service attentionné qui vous fera vous sentir comme chez vous. Grâce à notre situation privilégiée au sommet du Mont Titano, vous profiterez d'une vue à couper le souffle sur la vieille ville et les panoramas environnants.</p>
-          <p>Nos chambres, dotées de tout le confort contemporain, sont pensées pour assurer une détente absolue. Elles disposent de la climatisation, d'une salle de bain privée avec sèche-cheveux, du Wi-Fi gratuit, d'un minibar All Inclusive et d'une TV à écran plat. Nous sommes engagés dans une démarche éco-responsable : la désinfection des chambres s'effectue avec des systèmes professionnels à l'ozone. Notre équipe est constamment à votre disposition pour vous conseiller et organiser vos activités. Contactez-nous directement par e-mail ou par téléphone pour toute information.</p>
+          <p>La situation privilégiée de l'hôtel vous permet de vous immerger dans l'atmosphère intemporelle du centre historique, classé au patrimoine mondial de l'UNESCO, et de découvrir facilement les merveilles de la plus ancienne République du monde.</p>
+          <p>Nos chambres sont pensées pour vous offrir un séjour agréable et reposant, dans un cadre où l'on se sent véritablement chez soi. Certaines chambres disposent également d'un balcon avec vue panoramique, pour savourer des instants privilégiés face aux superbes paysages de Saint-Marin et de ses environs.</p>
+          <p>Vous y trouverez tout le confort nécessaire : salle de bain privée avec cabine de douche, sèche-cheveux, climatisation, minibar, Smart TV 40” et Wi-Fi gratuit.</p>
+          <p>Davide et Donatella seront à votre disposition pour rendre votre séjour encore plus agréable et se feront un plaisir de vous conseiller pour organiser visites, excursions et activités à la découverte de Saint-Marin et de ses environs.</p>
+          <p>Contactez-nous directement par e-mail ou par téléphone : nous serons ravis de répondre à chacune de vos demandes et de vous aider à organiser un séjour parfait.</p>
 
           <div class="about-features">
             <div class="about-feature">
               <span class="icon"><i data-lucide="castle"></i></span>
               <div>
                 <h4>Centre Historique UNESCO</h4>
-                <p>À quelques pas des Trois Tours</p>
+                <p>À quelques pas des Trois Tours et des principaux sites d'intérêt</p>
               </div>
             </div>
             <div class="about-feature">
@@ -264,17 +273,17 @@
               </div>
             </div>
             <div class="about-feature">
-              <span class="icon"><i data-lucide="concierge-bell"></i></span>
+              <span class="icon"><i data-lucide="parking-circle"></i></span>
               <div>
-                <h4>Hospitalité Personnalisée</h4>
-                <p>Un service attentif et sur mesure</p>
+                <h4>Parking</h4>
+                <p>Parkings publics à proximité immédiate</p>
               </div>
             </div>
             <div class="about-feature">
-              <span class="icon"><i data-lucide="parking-circle"></i></span>
+              <span class="icon"><i data-lucide="concierge-bell"></i></span>
               <div>
-                <h4>Parkings à Proximité</h4>
-                <p>Parkings publics à 3 min à pied</p>
+                <h4>Hospitalité Personnalisée</h4>
+                <p>Un service attentif aux moindres détails</p>
               </div>
             </div>
           </div>
@@ -288,125 +297,107 @@
     <div class="container">
       <div class="section-header reveal">
         <p class="overline">Nos Chambres</p>
-        <h2>Une Expérience Unique pour Chaque Hôte</h2>
+        <h2>Onze chambres, onze façons de se sentir chez soi</h2>
         <div class="section-divider"></div>
-        <p>Onze chambres uniques, chacune avec son propre caractère et son âme singulière. Découvrez celle qui vous correspond.</p>
+        <p>L'Hôtel La Rocca dispose de onze chambres, toutes différentes les unes des autres, chacune avec son propre style et sa propre personnalité. Des espaces chaleureux et confortables conçus pour vous offrir un séjour agréable au cœur de Saint-Marin. Découvrez la chambre la plus adaptée à vos envies et laissez-vous accueillir par l'Hôtel La Rocca !</p>
       </div>
 
-      <div class="rooms-grid">
-        <!-- Camera Anima -->
-        <div class="room-card reveal">
+      <div class="rooms-grid rooms-grid-categories">
+        <!-- Catégorie 1 : Double Deluxe – Sogno -->
+        <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/anima.webp" alt="Camera Anima – Hotel la Rocca San Marino" loading="lazy" decoding="async" width="1200" height="632">
+            <img src="../content/foto/cat-deluxe-sogno.webp" alt="Chambre Double Deluxe Sogno – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="713" height="1135">
+            <span class="room-badge">Double Deluxe</span>
+          </div>
+          <div class="room-card-body">
+            <h3>“Sogno”</h3>
+            <p class="room-desc">Une chambre au charme exclusif, où élégance et romantisme se rencontrent. La Lune, véritable protagoniste des lieux, crée une atmosphère enveloppante et envoûtante qui rend votre séjour unique et mémorable.</p>
+          </div>
+          <div class="room-card-footer">
+            <a href="camere#deluxe" class="btn btn-secondary">Découvrir</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Sogno" data-crm-booking>Demander un Devis</button>
+          </div>
+        </div>
+
+        <!-- Catégorie 2 : Double Superior – Desiderio -->
+        <div class="room-card room-card-category reveal">
+          <div class="room-card-image">
+            <img src="../content/foto/cat-superior-desiderio.webp" alt="Chambre Double Superior Desiderio – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1354" height="1830">
+            <span class="room-badge">Double Superior</span>
+          </div>
+          <div class="room-card-body">
+            <h3>“Desiderio”</h3>
+            <p class="room-desc">Idéale pour les couples, cette chambre se distingue par son superbe plafond au ciel étoilé au-dessus du lit, qui crée une atmosphère intime et privilégiée.</p>
+          </div>
+          <div class="room-card-footer">
+            <a href="camere#superior" class="btn btn-secondary">Découvrir</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Desiderio" data-crm-booking>Demander un Devis</button>
+          </div>
+        </div>
+
+        <!-- Catégorie 3 : Quadruple – Incanto -->
+        <div class="room-card room-card-category reveal">
+          <div class="room-card-image">
+            <img src="../content/foto/cat-quadrupla-incanto.webp" alt="Chambre Quadruple Incanto – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1536" height="1024">
+            <span class="room-badge">Quadruple</span>
+          </div>
+          <div class="room-card-body">
+            <h3>“Incanto”</h3>
+            <p class="room-desc">Spacieuse et accueillante, idéale pour les familles ou les petits groupes.</p>
+          </div>
+          <div class="room-card-footer">
+            <a href="camere#quadrupla" class="btn btn-secondary">Découvrir</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Incanto" data-crm-booking>Demander un Devis</button>
+          </div>
+        </div>
+
+        <!-- Catégorie 4 : Triple – Armonia, Legame, Speranza -->
+        <div class="room-card room-card-category reveal">
+          <div class="room-card-image">
+            <img src="../content/foto/cat-tripla.webp" alt="Chambres Triples Armonia, Legame, Speranza – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1920" height="1163">
+            <span class="room-badge">Triple</span>
+          </div>
+          <div class="room-card-body">
+            <h3>“Armonia” · “Legame” · “Speranza”</h3>
+            <p class="room-desc">Une solution chaleureuse et confortable, parfaite pour les couples, les familles ou les petits groupes.</p>
+          </div>
+          <div class="room-card-footer">
+            <a href="camere#triple" class="btn btn-secondary">Découvrir</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Triple (Armonia / Legame / Speranza)" data-crm-booking>Demander un Devis</button>
+          </div>
+        </div>
+
+        <!-- Catégorie 5 : Double – Origini, Radici, Rinascita -->
+        <div class="room-card room-card-category reveal">
+          <div class="room-card-image">
+            <img src="../content/foto/cat-matrimoniale.webp" alt="Chambres Doubles Origini, Radici, Rinascita – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1080" height="1620">
+            <span class="room-badge">Double</span>
+          </div>
+          <div class="room-card-body">
+            <h3>“Origini” · “Radici” · “Rinascita”</h3>
+            <p class="room-desc">Simple et accueillante, idéale pour un séjour en couple ou pour les voyageurs en solo.</p>
+          </div>
+          <div class="room-card-footer">
+            <a href="camere#matrimoniali" class="btn btn-secondary">Découvrir</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Double (Origini / Radici / Rinascita)" data-crm-booking>Demander un Devis</button>
+          </div>
+        </div>
+
+        <!-- Catégorie 6 : Simple – Quiete, Anima -->
+        <div class="room-card room-card-category reveal">
+          <div class="room-card-image">
+            <img src="../content/foto/cat-singola.webp" alt="Chambres Simples Quiete, Anima – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1620" height="1080">
             <span class="room-badge">Simple</span>
           </div>
           <div class="room-card-body">
-            <h3>Anima</h3>
-            <p class="room-desc">Chambre simple chaleureuse avec vue sur le centre historique, salle de bain privée, climatisation, Wi-Fi, TV écran plat et minibar All Inclusive.</p>
+            <h3>“Quiete” · “Anima”</h3>
+            <p class="room-desc">Notre chambre simple est pensée pour les voyageurs en solo. Chaleureuse et soignée dans les moindres détails, elle dispose d'un confortable lit une place et demie, idéal pour offrir plus d'espace et de confort.</p>
           </div>
           <div class="room-card-footer">
-            <a href="camere#anima" class="btn btn-secondary">Découvrir</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Anima">Demander un Devis</button>
+            <a href="camere#singole" class="btn btn-secondary">Découvrir</a>
+            <button class="btn btn-primary btn-richiedi" data-camera="Simple (Quiete / Anima)" data-crm-booking>Demander un Devis</button>
           </div>
         </div>
-
-        <!-- Camera Armonia -->
-        <div class="room-card reveal">
-          <div class="room-card-image">
-            <img src="../content/foto/armonia.webp" alt="Camera Armonia – Hotel la Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Armonia</span>
-          </div>
-          <div class="room-card-body">
-            <h3>Armonia</h3>
-            <p class="room-desc">Une chambre pensée pour ceux qui recherchent équilibre et sérénité. Mobilier chaleureux et teintes naturelles pour un séjour ressourçant au cœur de Saint-Marin.</p>
-          </div>
-          <div class="room-card-footer">
-            <a href="camere#armonia" class="btn btn-secondary">Découvrir</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Armonia">Demander un Devis</button>
-          </div>
-        </div>
-
-        <!-- Camera Desiderio -->
-        <div class="room-card reveal">
-          <div class="room-card-image">
-            <img src="../content/foto/desiderio.webp" alt="Camera Desiderio – Hotel la Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Desiderio</span>
-          </div>
-          <div class="room-card-body">
-            <h3>Desiderio</h3>
-            <p class="room-desc">Un espace intime et raffiné où chaque détail invite à la détente. Le cadre idéal pour couronner un séjour d'exception.</p>
-          </div>
-          <div class="room-card-footer">
-            <a href="camere#desiderio" class="btn btn-secondary">Découvrir</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Desiderio">Demander un Devis</button>
-          </div>
-        </div>
-
-        <!-- Camera Incanto -->
-        <div class="room-card reveal">
-          <div class="room-card-image">
-            <img src="../content/foto/incanto.webp" alt="Camera Incanto – Hotel la Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Incanto</span>
-          </div>
-          <div class="room-card-body">
-            <h3>Incanto</h3>
-            <p class="room-desc">Une chambre qui enchante dès le premier regard. Finitions élégantes et lumière douce qui enveloppe chaque instant du séjour.</p>
-          </div>
-          <div class="room-card-footer">
-            <a href="camere#incanto" class="btn btn-secondary">Découvrir</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Incanto">Demander un Devis</button>
-          </div>
-        </div>
-
-        <!-- Camera Sogno -->
-        <div class="room-card reveal">
-          <div class="room-card-image">
-            <img src="../content/foto/sogno.webp" alt="Camera Sogno – Hotel la Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Sogno</span>
-          </div>
-          <div class="room-card-body">
-            <h3>Sogno</h3>
-            <p class="room-desc">Une oasis de rêve où confort et design se marient pour vous offrir des nuits inoubliables avec vue sur les tours médiévales.</p>
-          </div>
-          <div class="room-card-footer">
-            <a href="camere#sogno" class="btn btn-secondary">Découvrir</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Sogno">Demander un Devis</button>
-          </div>
-        </div>
-
-        <!-- Camera Radici -->
-        <div class="room-card reveal">
-          <div class="room-card-image">
-            <img src="../content/foto/radici.webp" alt="Camera Radici – Hotel la Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Radici</span>
-          </div>
-          <div class="room-card-body">
-            <h3>Radici</h3>
-            <p class="room-desc">Inspirée des traditions de Saint-Marin, cette chambre célèbre l'authenticité avec des matières naturelles et une atmosphère enveloppante.</p>
-          </div>
-          <div class="room-card-footer">
-            <a href="camere#radici" class="btn btn-secondary">Découvrir</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Radici">Demander un Devis</button>
-          </div>
-        </div>
-
-        <!-- Camera Quiete (nascosta per preview 6 camere)
-        <div class="room-card reveal">
-          <div class="room-card-image">
-            <img src="../content/foto/quiete.webp" alt="Camera Quiete – Hotel la Rocca San Marino" loading="lazy" decoding="async" width="1600" height="843">
-            <span class="room-badge">Quiete</span>
-          </div>
-          <div class="room-card-body">
-            <h3>Quiete</h3>
-            <p class="room-desc">Un rifugio silenzioso pensato per chi desidera staccare dalla routine. Luce soffusa e
-              comfort assoluto per un relax totale.</p>
-          </div>
-          <div class="room-card-footer">
-            <a href="camere#quiete" class="btn btn-secondary">Découvrir</a>
-            <button class="btn btn-primary btn-richiedi" data-camera="Quiete">Demander un Devis</button>
-          </div>
-        </div>
-        -->
       </div>
 
       <!-- Navigazione / Frecce e indicatore scorrimento camere su mobile -->
@@ -437,37 +428,47 @@
       <div class="services-grid">
         <div class="service-card reveal">
           <span class="service-icon"><i data-lucide="coffee"></i></span>
-          <h3>Petit-Déjeuner au Bar</h3>
-          <p>Le petit-déjeuner est disponible en supplément au bar de notre hôtel. Un service optionnel composé de produits locaux et internationaux pour commencer la journée dans les meilleures conditions.</p>
+          <h3>Bar de l'Hôtel</h3>
+          <p>Notre établissement dispose d'un bar intérieur chaleureux, à la disposition de nos hôtes. Le service est facultatif, payant et non inclus dans le tarif de la chambre.</p>
         </div>
         <div class="service-card reveal">
           <span class="service-icon"><i data-lucide="wifi"></i></span>
           <h3>Wi-Fi Gratuit</h3>
-          <p>Connexion Internet haut débit disponible dans tous les espaces de l'hôtel et dans les chambres.</p>
+          <p>Connexion disponible dans tous les espaces de l'hôtel et dans toutes les chambres.</p>
         </div>
         <div class="service-card reveal">
           <span class="service-icon"><i data-lucide="parking-circle"></i></span>
           <h3>Stationnement</h3>
-          <p>Informations détaillées sur les parkings conventionnés à proximité et l'accès à la ZTL du Centre Historique.</p>
+          <p>L'hôtel se situe dans la zone ZTL du Centre Historique, à quelques pas des parkings publics n° 6 et n° 7 au tarif de 6 € pour 24 h.</p>
         </div>
         <div class="service-card reveal">
-          <span class="service-icon"><i data-lucide="map"></i></span>
-          <h3>Situation Privilégiée</h3>
-          <p>Au cœur même de la vieille ville piétonne, à quelques pas des Trois Tours, des musées et des restaurants réputés.</p>
+          <span class="service-icon"><i data-lucide="concierge-bell"></i></span>
+          <h3>Réception</h3>
+          <p>Nous serons ravis de vous accueillir et de vous accompagner à la découverte de Saint-Marin, avec des conseils sur les restaurants, attractions, itinéraires panoramiques et expériences pour rendre votre séjour spécial. Check-in de 14h00 à 19h00 · Check-out avant 10h00.</p>
         </div>
         <div class="service-card reveal">
-          <span class="service-icon"><i data-lucide="luggage"></i></span>
-          <h3>Consigne à Bagages</h3>
-          <p>Service gracieux de consigne à bagages pour profiter de Saint-Marin en toute liberté après votre départ.</p>
+          <span class="service-icon"><i data-lucide="cigarette-off"></i></span>
+          <h3>Chambres non-fumeurs</h3>
+          <p>Toutes les chambres sont réservées aux non-fumeurs.</p>
         </div>
         <div class="service-card reveal">
-          <span class="service-icon"><i data-lucide="mountain"></i></span>
-          <h3>Vues Panoramiques</h3>
-          <p>Plusieurs de nos chambres offrent des vues splendides sur les collines et vallées de Saint-Marin.</p>
+          <span class="service-icon"><i data-lucide="ban"></i></span>
+          <h3>Animaux</h3>
+          <p>Les animaux de compagnie ne sont pas admis au sein de l'établissement.</p>
         </div>
       </div>
 
-      <div class="text-center reveal" style="margin-top: var(--space-2xl);">
+      <!-- Navigazione frecce carosello servizi su mobile (niente dots) -->
+      <div class="services-scroll-nav">
+        <button type="button" class="services-scroll-arrow prev" id="servicesScrollPrev" aria-label="Service précédent" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="services-scroll-arrow next" id="servicesScrollNext" aria-label="Service suivant">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="text-center reveal services-cta-wrap" style="margin-top: var(--space-2xl);">
         <a href="servizi" class="btn btn-outline">Tous les Services →</a>
       </div>
     </div>
@@ -524,6 +525,16 @@
         </div>
       </div>
 
+      <!-- Navigazione frecce carosello recensioni su mobile (niente dots) -->
+      <div class="reviews-scroll-nav">
+        <button type="button" class="reviews-scroll-arrow prev" id="reviewsScrollPrev" aria-label="Avis précédent" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="reviews-scroll-arrow next" id="reviewsScrollNext" aria-label="Avis suivant">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
       <!-- Scatola CTA per lasciare una recensione -->
       <div class="reviews-cta-box reveal">
         <div class="reviews-cta-text">
@@ -562,125 +573,12 @@
         <p class="overline" data-i18n="quote_overline">Réservation Directe</p>
         <h2 data-i18n="quote_title">Demandez votre Offre Personnalisée</h2>
         <p class="quote-card-lead" data-i18n="quote_lead">Remplissez le formulaire ci-dessous pour recevoir le meilleur tarif direct garanti et la disponibilité des chambres.</p>
-        <button class="btn btn-primary btn-richiedi" data-camera="À définir" data-i18n="form_submit">Envoyer la Demande de Devis</button>
+        <button class="btn btn-primary btn-richiedi" data-camera="À définir" data-i18n="form_submit" data-crm-booking>Envoyer la Demande de Devis</button>
       </div>
     </div>
   </section>
 
   <!-- ==================== MODAL PREVENTIVO ==================== -->
-  <div class="modal-overlay" id="modal-preventivo">
-    <div class="modal">
-            <div class="modal-header">
-        <div class="modal-pre-title">
-          <img src="../content/logo.png" alt="Hotel La Rocca" loading="lazy" decoding="async" width="500" height="500">
-          <span data-i18n="form_badge">Hôtel La Rocca • Saint-Marin</span>
-        </div>
-        <h2>Demander un <span class="text-gold">Devis</span></h2>
-        <p class="modal-subtitle" data-i18n="form_subtitle">Devis gratuit et sans engagement avec la garantie du meilleur tarif direct.</p>
-        <button class="modal-close" aria-label="Fermer">&times;</button>
-      </div>
-
-      <form id="form-preventivo" action="../invia-richiesta.php" method="POST">
-        <input type="hidden" name="lang" value="fr">
-
-        <!-- Camera selezionata (readonly) -->
-        <div class="form-group">
-          <label for="camera_selezionata" data-i18n="form_room_label">Chambre Souhaitée</span></label>
-          <input type="text" id="camera_selezionata" name="camera_selezionata" readonly required>
-        </div>
-
-        <!-- Date -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="checkin" data-i18n="form_checkin">Check-in <span class="required">*</span></label>
-            <input type="date" id="checkin" name="checkin" required>
-          </div>
-          <div class="form-group">
-            <label for="checkout" data-i18n="form_checkout">Check-out <span class="required">*</span></label>
-            <input type="date" id="checkout" name="checkout" required>
-          </div>
-        </div>
-
-        <!-- Ospiti -->
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ospiti_adulti" data-i18n="form_adults">Adultes</span></label>
-            <select id="ospiti_adulti" name="ospiti_adulti" required>
-              <option value="">Sélectionner</option>
-              <option value="1">1 Adulte</option>
-              <option value="2" selected>2 Adultes</option>
-              <option value="3">3 Adultes</option>
-              <option value="4">4 Adultes</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="ospiti_bambini" data-i18n="form_children">Enfants</label>
-            <select id="ospiti_bambini" name="ospiti_bambini">
-              <option value="0" selected>Aucun enfant</option>
-              <option value="1">1 Enfant</option>
-              <option value="2">2 Enfants</option>
-              <option value="3">3 Enfants</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Dati personali -->
-        <div class="form-group">
-          <label for="nome_cognome" data-i18n="form_name">Nom et Prénom</span></label>
-          <input type="text" id="nome_cognome" name="nome_cognome" placeholder="ex. Jean Dupont"
-            data-i18n-placeholder="form_name_ph" required>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="email" data-i18n="form_email">Adresse E-mail</span></label>
-            <input type="email" id="email" name="email" placeholder="nom@exemple.fr"
-              data-i18n-placeholder="form_email_ph" required>
-          </div>
-          <div class="form-group">
-            <label for="telefono"><span class="lbl-text">Téléphone</span> <span class="optional-tag">(facultatif)</span></label>
-            <input type="tel" id="telefono" name="telefono" placeholder="+33 6 12 34 56 78"
-              data-i18n-placeholder="form_phone_ph">
-          </div>
-        </div>
-
-        <!-- Note -->
-        <div class="form-group">
-          <label for="richieste_speciali"><span data-i18n="form_notes">Demandes Particulières / Remarques</span> <span
-              class="text-gold" style="font-size:0.7rem;">(facultatif)</span></label>
-          <textarea id="richieste_speciali" name="richieste_speciali"
-            placeholder="ex. lit bébé, heure d'arrivée, intolérances alimentaires..."
-            data-i18n-placeholder="ex. lit bébé, heure d'arrivée, intolérances alimentaires..."></textarea>
-          <p class="form-disclaimer-note">Remarque : merci de ne communiquer aucune donnée de santé ou médicale sensible sauf si strictement nécessaire à l'organisation de votre séjour.</p>
-        </div>
-
-        <!-- Honeypot Anti-spam -->
-        <div class="ohnohoney">
-          <label for="website">Si vous êtes un humain, laissez ce champ vide</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-
-        <!-- reCAPTCHA v2 -->
-        <div class="recaptcha-wrapper">
-          <div class="g-recaptcha" data-sitekey="6LeayI8tAAAAABW8OtaExPvf7Fk1sF-on3CQiWGZ"></div>
-        </div>
-
-        <!-- Privacy GDPR -->
-        <div class="form-group">
-          <label class="form-checkbox">
-            <input type="checkbox" id="privacy" name="privacy" required>
-            <span>Je déclare avoir pris connaissance de la <a href="privacy" target="_blank">Politique de Confidentialité</a> et j'accepte les <a href="termini" target="_blank">Conditions Générales</a>. <span class="required">*</span></span>
-          </label>
-        </div>
-
-        <!-- Submit -->
-        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.95rem;"
-          data-i18n="form_submit">Envoyer la Demande de Devis</button>
-
-      </form>
-    </div>
-  </div>
-
   <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
     <div class="container footer-container">
@@ -691,7 +589,7 @@
           <a href="./" class="footer-logo">
             <img src="../content/logo-stracked.png" alt="Hotel La Rocca San Marino" loading="lazy" decoding="async" width="600" height="235">
           </a>
-          <p class="footer-about" data-i18n="footer_about">Une authentique demeure de charme et d'élégance intemporelle nichée parmi les tours médiévales du Mont Titano, patrimoine mondial de l'UNESCO. Panoramas à couper le souffle et accueil chaleureux.</p>
+          <p class="footer-about" data-i18n="footer_about">Un hôtel à gestion familiale où hospitalité, convivialité et souci du détail vous feront vous sentir comme chez vous. Nous serons ravis de vous accueillir et de vous accompagner à la découverte du charme de Saint-Marin, entre histoire, panoramas enchanteurs et moments de détente.</p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/hotellaroccasm/" target="_blank" rel="noopener noreferrer"
               class="social-icon" aria-label="Instagram Hotel La Rocca">

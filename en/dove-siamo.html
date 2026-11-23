@@ -25,7 +25,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hotel La Rocca San Marino – Centro Storico">
+  <meta property="og:image:alt" content="Hotel La Rocca San Marino – Historic Center">
   <meta property="og:site_name" content="Hotel La Rocca San Marino">
   <meta property="og:locale" content="en_US">
 
@@ -61,7 +61,7 @@
           </span>
           <span class="nav-menu-label" data-i18n="nav_menu">MENU</span>
         </button>
-        <a href="#" class="nav-block-action btn-richiedi" data-camera="To be defined" data-i18n="nav_book_short">BOOK</a>
+        <a href="#" class="nav-block-action btn-richiedi" data-camera="To be defined" data-i18n="nav_book_short" data-crm-booking>BOOK</a>
       </div>
 
       <!-- A DESTRA: Social Ufficiali e Lingua -->
@@ -138,7 +138,7 @@
             <li><a href="dove-siamo" class="active" data-i18n="nav_location">LOCATION</a></li>
           </ul>
           <div class="nav-overlay-actions">
-            <a href="#" class="btn btn-primary btn-richiedi" data-camera="To be defined" data-i18n="nav_book">BOOK NOW</a>
+            <a href="#" class="btn btn-primary btn-richiedi" data-camera="To be defined" data-i18n="nav_book" data-crm-booking>BOOK NOW</a>
           </div>
         </div>
         <div class="nav-overlay-col nav-overlay-info">
@@ -184,7 +184,7 @@
       </div>
 <p class="overline">Location</p>
       <h1>In the Heart of San Marino</h1>
-      <p>Via Salita alla Rocca, 39 – Historic Center of the Republic of San Marino, UNESCO Heritage.</p>
+      <p>Via Salita alla Rocca n° 33/35 – Historic Center of the Republic of San Marino, UNESCO Heritage.</p>
     </div>
   </section>
 
@@ -390,96 +390,10 @@
         <p class="overline">Direct Booking</p>
         <h2>Ready to Discover San Marino?</h2>
         <p class="quote-card-lead">Contact us for any questions or request a personalized quote. We will be delighted to welcome you to our hotel.</p>
-        <button class="btn btn-primary btn-richiedi" data-camera="To be defined">Request a Quote</button>
+        <button class="btn btn-primary btn-richiedi" data-camera="To be defined" data-crm-booking>Request a Quote</button>
       </div>
     </div>
   </section>
-
-  <!-- MODAL PREVENTIVO -->
-  <div class="modal-overlay" id="modal-preventivo">
-    <div class="modal">
-            <div class="modal-header">
-        <div class="modal-pre-title">
-          <img src="../content/logo.png" alt="Hotel La Rocca" loading="lazy" decoding="async" width="500" height="500">
-          <span data-i18n="form_badge">Hotel La Rocca &bull; San Marino</span>
-        </div>
-        <h2>Richiedi <span class="text-gold">Preventivo</span></h2>
-        <p class="modal-subtitle" data-i18n="form_subtitle">Preventivo gratuito e senza impegno con la miglior tariffa garantita.</p>
-        <button class="modal-close" aria-label="Chiudi">&times;</button>
-      </div>
-      <form id="form-preventivo" action="../invia-richiesta.php" method="POST">
-        <input type="hidden" name="lang" value="en">
-        <input type="hidden" name="lang" value="it">
-        <div class="form-group">
-          <label for="camera_selezionata">Selected Room <span class="required">*</span></label>
-          <input type="text" id="camera_selezionata" name="camera_selezionata" readonly required>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="checkin">Check-in <span class="required">*</span></label>
-            <input type="date" id="checkin" name="checkin" required>
-          </div>
-          <div class="form-group">
-            <label for="checkout">Check-out <span class="required">*</span></label>
-            <input type="date" id="checkout" name="checkout" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ospiti_adulti">Adults <span class="required">*</span></label>
-            <select id="ospiti_adulti" name="ospiti_adulti" required>
-              <option value="">Select</option>
-              <option value="1">1 Adult</option>
-              <option value="2" selected>2 Adults</option>
-              <option value="3">3 Adults</option>
-              <option value="4">4 Adults</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="ospiti_bambini">Children</label>
-            <select id="ospiti_bambini" name="ospiti_bambini">
-              <option value="0" selected>No children</option>
-              <option value="1">1 Child</option>
-              <option value="2">2 Children</option>
-              <option value="3">3 Children</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="nome_cognome">Full Name <span class="required">*</span></label>
-          <input type="text" id="nome_cognome" name="nome_cognome" placeholder="e.g. John Smith" required>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="email">Email <span class="required">*</span></label>
-            <input type="email" id="email" name="email" placeholder="name@example.com" required>
-          </div>
-          <div class="form-group">
-            <label for="telefono"><span class="lbl-text">Phone</span> <span class="optional-tag">(optional)</span></label>
-            <input type="tel" id="telefono" name="telefono" placeholder="+44 7123 456789">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="richieste_speciali">Special Requests / Notes <span class="optional-tag" data-i18n="form_optional">(optional)</span></label>
-          <textarea id="richieste_speciali" name="richieste_speciali" placeholder="e.g. late arrival, baby cot, twin bed preference..."></textarea>
-          <p class="form-disclaimer-note">Note: please do not enter health, sensitive or medical/allergy-related data unless strictly necessary for managing your stay.</p>
-        </div>
-        <div class="ohnohoney">
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-        <div class="recaptcha-wrapper">
-          <div class="g-recaptcha" data-sitekey="6LeayI8tAAAAABW8OtaExPvf7Fk1sF-on3CQiWGZ"></div>
-        </div>
-        <div class="form-group">
-          <label class="form-checkbox">
-            <input type="checkbox" id="privacy" name="privacy" required>
-            <span>I declare that I have read the <a href="privacy" target="_blank">Privacy Policy</a> and accept the <a href="termini" target="_blank">Terms and Conditions</a>. <span class="required">*</span></span>
-          </label>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Quote Request</button>
-      </form>
-    </div>
-  </div>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -491,9 +405,7 @@
           <a href="./" class="footer-logo">
             <img src="../content/logo-stracked.png" alt="Hotel La Rocca San Marino" loading="lazy" decoding="async" width="600" height="235">
           </a>
-          <p class="footer-about" data-i18n="footer_about">
-            An authentic sanctuary of charm and timeless beauty nestled within the medieval towers of Mount Titano, a UNESCO World Heritage site. Breathtaking panoramas and warm hospitality.
-          </p>
+          <p class="footer-about" data-i18n="footer_about">A family-run hotel where hospitality, warmth, and attention to detail will make you feel right at home. We will be delighted to welcome you and guide you in discovering the charm of San Marino, amidst history, breathtaking views, and moments of relaxation.</p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/hotellaroccasm/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram Hotel La Rocca">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -506,21 +418,21 @@
 
         <!-- Colonna 2: Navigazione -->
         <div class="footer-col">
-          <h4 data-i18n="footer_col_explore">Navigazione</h4>
+          <h4 data-i18n="footer_col_explore">Navigation</h4>
           <ul>
             <li><a href="./" data-i18n="nav_home">Home</a></li>
-            <li><a href="camere" data-i18n="nav_rooms">Le Camere</a></li>
-            <li><a href="servizi" data-i18n="nav_services">Servizi</a></li>
-        <li><a href="bar">Il nostro bar</a></li>
-        <li><a href="attivita">Attività</a></li>
-            <li><a href="dove-siamo" data-i18n="nav_location">Dove Siamo &amp; Info ZTL</a></li>
+            <li><a href="camere" data-i18n="nav_rooms">Rooms</a></li>
+            <li><a href="servizi" data-i18n="nav_services">Services</a></li>
+        <li><a href="bar" data-i18n="nav_bar">Our Bar</a></li>
+        <li><a href="attivita" data-i18n="nav_activities">Activities</a></li>
+            <li><a href="dove-siamo" data-i18n="nav_location">Location &amp; ZTL Info</a></li>
 
           </ul>
         </div>
 
         <!-- Colonna 3: Contatti Diretti -->
         <div class="footer-col">
-          <h4 data-i18n="footer_col_contacts">Contatti Diretti</h4>
+          <h4 data-i18n="footer_col_contacts">Direct Contacts</h4>
           <ul class="footer-contact-list">
             <li>
               <i data-lucide="map-pin"></i>

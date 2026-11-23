@@ -19,7 +19,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Hotel La Rocca San Marino – Centro Storico">
+  <meta property="og:image:alt" content="Hotel La Rocca San Marino – Historisches Zentrum">
   <meta property="og:site_name" content="Hotel La Rocca San Marino">
   <meta property="og:locale" content="de_DE">
 
@@ -54,7 +54,7 @@
           </span>
           <span class="nav-menu-label" data-i18n="nav_menu">MENU</span>
         </button>
-        <a href="#" class="nav-block-action btn-richiedi" data-camera="Da definire" data-i18n="nav_book_short">BUCHEN</a>
+        <a href="#" class="nav-block-action btn-richiedi" data-camera="Da definire" data-i18n="nav_book_short" data-crm-booking>BUCHEN</a>
       </div>
 
       <div class="nav-block-right">
@@ -68,7 +68,7 @@
         </div>
 
         <div class="lang-dropdown" id="lang-dropdown">
-          <button type="button" class="lang-dropdown-trigger" id="langDropdownBtn" aria-expanded="false" aria-haspopup="true" aria-label="Seleziona lingua">
+          <button type="button" class="lang-dropdown-trigger" id="langDropdownBtn" aria-expanded="false" aria-haspopup="true" aria-label="Sprache wählen">
             <span class="lang-flag" id="activeLangFlag">🇩🇪</span>
             <span class="lang-code" id="activeLangCode">DE</span>
             <svg class="lang-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -105,7 +105,7 @@
     <div class="nav-overlay-backdrop" id="navOverlayBackdrop"></div>
     <div class="nav-overlay-panel">
       <div class="nav-overlay-header">
-        <button type="button" class="nav-overlay-close" id="navOverlayClose" aria-label="Chiudi menu">
+        <button type="button" class="nav-overlay-close" id="navOverlayClose" aria-label="Menü schließen">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           <span data-i18n="nav_close">SCHLIESSEN</span>
         </button>
@@ -126,7 +126,7 @@
             <li><a href="dove-siamo" data-i18n="nav_location">DOVE SIAMO</a></li>
           </ul>
           <div class="nav-overlay-actions">
-            <a href="#" class="btn btn-primary btn-richiedi" data-camera="Da definire" data-i18n="nav_book">BUCHEN</a>
+            <a href="#" class="btn btn-primary btn-richiedi" data-camera="Da definire" data-i18n="nav_book" data-crm-booking>BUCHEN</a>
           </div>
         </div>
         <div class="nav-overlay-col nav-overlay-info">
@@ -183,13 +183,13 @@
         </ul>
 
         <h2>2. Art der Datenerhebung, Hosting und Ausschluss einer Speicherung in Webdatenbanken</h2>
-        <p>Diese Website dient rein informativen Zwecken. Die von Nutzern in Angebots- oder Kontaktformularen eingegebenen personenbezogenen Daten werden <strong>auf keinerlei Datenbank der Website gespeichert</strong>. Sie werden ausschließlich in Echtzeit per E-Mail-Protokoll an das offizielle Hotel-Postfach übermittelt (verwaltet über E-Mail-Anwendungen wie Microsoft Outlook und Google Gmail unter <a href="mailto:hotellarocca@omniway.sm">hotellarocca@omniway.sm</a>), einzig zur Bearbeitung und Beantwortung der gestellten Anfrage.</p>
+        <p>Diese Website dient rein informativen Zwecken und <strong>erhebt oder speichert keinerlei personenbezogene Daten auf eigenen Webdatenbanken</strong>. Personenbezogene Daten werden ausschließlich dann verarbeitet, wenn Nutzer direkt per E-Mail (<a href="mailto:hotellarocca@omniway.sm">hotellarocca@omniway.sm</a>) oder Telefon (<a href="tel:+3780549991166">+378 0549 991166</a>) mit der Unterkunft Kontakt aufnehmen oder freiwillig über die Schaltflächen <em>„Buchen“</em> bzw. <em>„Angebot Anfragen“</em> das externe Buchungs-/CRM-Portal aufrufen. Auf diesem externen Portal richtet sich die Datenverarbeitung nach der jeweiligen Datenschutzerklärung des Plattformbetreibers.</p>
         <p>Die Webhosting-, Server- und Netzwerkinfrastrukturdienste werden von <strong>Aruba S.p.A.</strong> (mit Rechenzentren und Servern innerhalb der Europäischen Union) als technischer Dienstleister und Auftragsverarbeiter bereitgestellt, gemeinsam mit den autorisierten E-Mail-Dienstanbietern.</p>
 
         <h2>3. Kategorien verarbeiteter Daten &amp; Schutz besonderer Datenkategorien</h2>
         <ul>
-          <li><strong>Identifikations- und Kontaktdaten:</strong> Vor- und Nachname, E-Mail-Adresse, Telefonnummer.</li>
-          <li><strong>Aufenthalts- und Buchungsanfragedaten:</strong> Anreise- und Abreisedaten, gewählte Zimmerkategorie, Anzahl der Gäste sowie allgemeine Anmerkungen. Nutzer werden gebeten, keine Gesundheitsdaten oder besonderen Daten (Art. 9 DSGVO) bezüglich medizinischer Erfordernisse oder Allergien einzugeben, sofern diese nicht für die Organisation des Aufenthalts zwingend nötig sind.</li>
+          <li><strong>Identifikations- und Kontaktdaten:</strong> Vor- und Nachname, E-Mail-Adresse und Telefonnummer, die vom Nutzer in direkt per E-Mail oder Telefon gesendeten Anfragen angegeben werden.</li>
+          <li><strong>Aufenthalts- und Buchungsanfragedaten:</strong> Anreise- und Abreisedaten, gewünschte Zimmerkategorie, Anzahl der Gäste sowie allgemeine organisatorische Hinweise, die direkt per E-Mail oder Telefon übermittelt werden. Nutzer werden gebeten, keine Gesundheitsdaten oder besonderen Daten (Art. 9 DSGVO) bezüglich medizinischer Erfordernisse oder Allergien mitzuteilen, sofern diese nicht für die Organisation des Aufenthalts zwingend nötig sind.</li>
           <li><strong>Nutzungsdaten &amp; Cookies:</strong> IP-Adressen und technische Geräteparameter. Die Website verwendet ausschließlich technisch notwendige Cookies (z.B. Sprachwahl und Cookie-Banner-Status), die keiner Einwilligung bedürfen. Nur nach ausdrücklicher und freiwilliger Einwilligung über das Cookie-Banner wird auf der Seite 'Lage' die interaktive Karte <strong>Google Maps</strong> (bereitgestellt von <strong>Google Ireland Limited</strong>) geladen. Dies kann das Setzen von Drittanbieter-Cookies sowie eine Datenübermittlung in Drittstaaten (einschließlich der USA) umfassen, geregelt durch die Standardvertragsklauseln der EU-Kommission und die Datenschutzbestimmungen von Google unter <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</li>
         </ul>
 
@@ -208,7 +208,7 @@
         </ul>
 
         <h2>6. Weitergabe an Dritte und Empfänger</h2>
-        <p>Daten werden niemals zu Werbe- oder Marketingzwecken weitergegeben oder veräußert. Eine Weitergabe erfolgt nur an: autorisiertes Hotelpersonal, Sicherheitsbehörden San Marinos, Bankinstitute, Aruba S.p.A. (Hosting), E-Mail-Provider, steuerliche/rechtliche Berater sowie lokale Ausflugspartner (nur auf ausdrücklichen Gästewunsch).</p>
+        <p>Daten werden niemals zu Werbe- oder Marketingzwecken weitergegeben oder veräußert. Eine Weitergabe erfolgt nur an: autorisiertes Hotelpersonal, Sicherheitsbehörden San Marinos, Bankinstitute, Aruba S.p.A. (Hosting), den Anbieter der externen Buchungsplattform (CRM) zur Verwaltung von Aufenthaltsanfragen, E-Mail-Provider, steuerliche/rechtliche Berater sowie lokale Ausflugspartner (nur auf ausdrücklichen Gästewunsch).</p>
 
         <h2>7. Rechte der betroffenen Person</h2>
         <p>Betroffene Personen haben gemäß Art. 15-22 des Gesetzes RSM Nr. 171/2018 und der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch per E-Mail an <a href="mailto:hotellarocca@omniway.sm">hotellarocca@omniway.sm</a> sowie das Recht auf Beschwerde bei der Datenschutzbehörde San Marinos (<a href="https://www.garanteprivacy.sm" target="_blank" rel="noopener noreferrer">www.garanteprivacy.sm</a>).</p>
@@ -224,104 +224,6 @@
   </main>
 
   <!-- ==================== MODAL PREVENTIVO ==================== -->
-  <div class="modal-overlay" id="modal-preventivo">
-    <div class="modal">
-      <div class="modal-header">
-        <div class="modal-pre-title">
-          <img src="../content/logo.png" alt="Hotel La Rocca" loading="lazy" decoding="async" width="500" height="500">
-          <span>HOTEL LA ROCCA &bull; SAN MARINO</span>
-        </div>
-        <h2>Angebot <span class="text-gold">Anfordern</span></h2>
-        <p class="modal-subtitle">Kostenloses und unverbindliches Angebot mit Bestpreisgarantie.</p>
-        <button class="modal-close" aria-label="Chiudi">&times;</button>
-      </div>
-
-      <form id="form-preventivo" action="../invia-richiesta.php" method="POST">
-        <input type="hidden" name="lang" value="de">
-
-        <div class="form-group">
-          <label for="camera_selezionata"><span class="lbl-text">Gewünschtes Zimmer</span> <span class="required">*</span></label>
-          <input type="text" id="camera_selezionata" name="camera_selezionata" readonly required>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="checkin"><span class="lbl-text">Anreisedatum</span> <span class="required">*</span></label>
-            <input type="date" id="checkin" name="checkin" required>
-          </div>
-          <div class="form-group">
-            <label for="checkout"><span class="lbl-text">Abreisedatum</span> <span class="required">*</span></label>
-            <input type="date" id="checkout" name="checkout" required>
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="ospiti_adulti"><span class="lbl-text">Erwachsene</span> <span class="required">*</span></label>
-            <select id="ospiti_adulti" name="ospiti_adulti" required>
-              <option value="">Seleziona</option>
-              <option value="1">1 Adulto</option>
-              <option value="2" selected>2 Adulti</option>
-              <option value="3">3 Adulti</option>
-              <option value="4">4 Adulti</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="ospiti_bambini"><span class="lbl-text">Kinder</span></label>
-            <select id="ospiti_bambini" name="ospiti_bambini">
-              <option value="0" selected>0</option>
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3">3</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="nome_cognome"><span class="lbl-text">Vor- und Nachname</span> <span class="required">*</span></label>
-          <input type="text" id="nome_cognome" name="nome_cognome" placeholder="z.B. Max Mustermann" required>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="email"><span class="lbl-text">E-Mail</span> <span class="required">*</span></label>
-            <input type="email" id="email" name="email" placeholder="name@beispiel.de" required>
-          </div>
-          <div class="form-group">
-            <label for="telefono"><span class="lbl-text">Telefon</span> <span class="optional-tag">(optional)</span></label>
-            <input type="tel" id="telefono" name="telefono" placeholder="+39 ___________">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="richieste_speciali"><span class="lbl-text">Besondere Wünsche / Notizen</span> <span class="optional-tag">(optional)</span></label>
-          <textarea id="richieste_speciali" name="richieste_speciali" placeholder="z.B. späte Anreise, Babybett, getrennte Betten..."></textarea>
-          <p class="form-disclaimer-note">Hinweis: Bitte übermitteln Sie keine Gesundheitsdaten, sensiblen Daten oder medizinischen Angaben/Allergiehinweise, es sei denn, diese sind für die Abwicklung Ihres Aufenthalts zwingend erforderlich.</p>
-        </div>
-
-        <div class="ohnohoney">
-          <label for="website">Se sei umano, lascia vuoto questo campo</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-
-        <div class="recaptcha-wrapper">
-          <div class="g-recaptcha" data-sitekey="6LeayI8tAAAAABW8OtaExPvf7Fk1sF-on3CQiWGZ"></div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-checkbox">
-            <input type="checkbox" id="privacy" name="privacy" required>
-            <span>Ich erkläre, dass ich die <a href="privacy" target="_blank">Datenschutzerklärung</a> zur Kenntnis genommen habe und die <a href="termini" target="_blank">Allgemeinen Geschäftsbedingungen</a> akzeptiere. <span class="required">*</span></span>
-          </label>
-        </div>
-
-        <button type="submit" class="btn-form-submit">
-          <span>Anfrage Absenden</span>
-        </button>
-      </form>
-    </div>
-  </div>
-
   <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
     <div class="container footer-container">
@@ -330,9 +232,7 @@
           <a href="./" class="footer-logo">
             <img src="../content/logo-stracked.png" alt="Hotel La Rocca San Marino" loading="lazy" decoding="async" width="600" height="235">
           </a>
-          <p class="footer-about">
-            Eine historische Oase voller Charme inmitten der mittelalterlichen Festungsmauern des Monte Titano, UNESCO-Weltkulturerbe.
-          </p>
+          <p class="footer-about">Ein familiengeführtes Hotel, in dem Sie sich dank Gastfreundschaft, Herzlichkeit und Liebe zum Detail wie zu Hause fühlen. Wir freuen uns darauf, Sie willkommen zu heißen und Ihnen den Zauber von San Marino zwischen Geschichte, eindrucksvollen Ausblicken und entspannten Momenten näherzubringen.</p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/hotellaroccasm/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram Hotel La Rocca">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -347,11 +247,11 @@
           <h4>Navigation</h4>
           <ul>
             <li><a href="./">Home</a></li>
-            <li><a href="camere">Camere</a></li>
-            <li><a href="servizi">Servizi</a></li>
-            <li><a href="bar">Il nostro bar</a></li>
-            <li><a href="attivita">Attività</a></li>
-            <li><a href="dove-siamo">Dove Siamo</a></li>
+            <li><a href="camere">Zimmer</a></li>
+            <li><a href="servizi">Leistungen</a></li>
+            <li><a href="bar" data-i18n="nav_bar">Unsere Bar</a></li>
+            <li><a href="attivita" data-i18n="nav_activities">Aktivitäten</a></li>
+            <li><a href="dove-siamo">Lage &amp; Anfahrt</a></li>
           </ul>
         </div>
 

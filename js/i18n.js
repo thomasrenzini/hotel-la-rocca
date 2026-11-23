@@ -21,32 +21,32 @@ const translations = {
     
     // Hero Index
     hero_subtitle: "San Marino · Centro Storico",
-    hero_title: "Hotel La Rocca",
-    hero_tagline: "Un'esperienza unica nel cuore della Repubblica più antica del mondo. Eleganza, comfort e una vista che toglie il fiato sulla colline e valli di San Marino.",
+    hero_title: "Hotel la Rocca",
+    hero_tagline: "Un'esperienza unica nella Repubblica più antica del mondo.",
     hero_btn_rooms: "Scopri le Camere",
     hero_btn_story: "La Nostra Storia",
     hero_scroll: "Scorri",
     
     // About
     about_overline: "La Nostra Storia",
-    about_title: "Un Rifugio di Eleganza nel Centro Storico",
-    about_lead: "Situato nel cuore della Repubblica di San Marino, l'Hotel La Rocca è il punto di partenza perfetto per esplorare il patrimonio UNESCO della città più antica d'Europa.",
+    about_title: "Il calore di casa, il fascino di San Marino.",
+    about_lead: "Nel suggestivo centro storico di San Marino, tra vicoli ricchi di storia, monumenti affascinanti e panorami mozzafiato, potrai vivere un'esperienza unica, all'insegna del relax e dell'ospitalità.",
     about_story_h3: "Dove la Storia Incontra il Comfort",
-    about_p1: "Incastonato tra le antiche mura del Monte Titano e le torri simbolo della Repubblica, l'Hotel La Rocca offre un'ospitalità raffinata in un contesto unico al mondo. Ogni camera è stata progettata per offrire un'esperienza indimenticabile, con arredi curati nei minimi dettagli e viste spettacolari.",
-    about_p2: "A pochi passi dalle Tre Torri, dai musei e dalle boutique del centro, siamo il luogo ideale per chi desidera vivere San Marino nella sua essenza più autentica.",
+    about_p1: "La posizione privilegiata dell'hotel ti permette di immergerti nell'atmosfera senza tempo del centro storico, patrimonio UNESCO, e di scoprire comodamente le bellezze della Repubblica più antica del mondo.",
+    about_p2: "Le nostre camere sono pensate per offrirti un soggiorno piacevole e rilassante, in un ambiente dove sentirsi davvero a casa. Alcune camere sono inoltre dotate di balcone con vista panoramica, per goderti momenti speciali ammirando gli splendidi paesaggi di San Marino e dei suoi dintorni.",
     feat_unesco_title: "Centro Storico UNESCO",
-    feat_unesco_desc: "A pochi passi dalle Tre Torri",
+    feat_unesco_desc: "A pochi passi dalle Tre Torri e dai principali luoghi di interesse",
     feat_view_title: "Vista Panoramica",
     feat_view_desc: "Sulle colline e valli di San Marino",
     feat_hospitality_title: "Ospitalità Personalizzata",
     feat_hospitality_desc: "Servizio attento ai dettagli",
-    feat_parking_title: "Parcheggio Convenzionato",
-    feat_parking_desc: "Comodo accesso al centro storico",
+    feat_parking_title: "Parcheggio",
+    feat_parking_desc: "Parcheggi pubblici nelle immediate vicinanze",
 
     // Rooms Preview Index
-    rooms_overline: "Le Camere",
-    rooms_title: "Il Tuo Rifugio a San Marino",
-    rooms_lead: "Dieci camere dal carattere unico, pensate per regalarti momenti di puro relax. Scegli quella perfetta per il tuo soggiorno.",
+    rooms_overline: "Le Nostre Camere",
+    rooms_title: "Undici camere, undici modi di sentirsi a casa",
+    rooms_lead: "Hotel La Rocca dispone di undici camere, ognuna diversa dall'altra, con il proprio stile e la propria personalità. Ambienti accoglienti e confortevoli, pensati per offrirti un piacevole soggiorno nel cuore di San Marino. Scopri la camera più adatta a te e lasciati accogliere da Hotel La Rocca!",
     room_all_btn: "Tutte le Camere",
     room_detail_btn: "Dettagli Camera",
     room_request_btn: "Richiedi Preventivo",
@@ -55,14 +55,14 @@ const translations = {
     services_overline: "I Nostri Servizi",
     services_title: "Esperienza di Soggiorno Impeccabile",
     services_lead: "Ogni dettaglio è pensato per offrirti il massimo comfort durante la tua permanenza.",
-    srv_breakfast_title: "Colazione Panoramica",
-    srv_breakfast_desc: "Prodotti freschi del territorio, pasticceria artigianale e una vista mozzafiato per iniziare la giornata.",
-    srv_wifi_title: "Wi-Fi Ultraveloce Gratuito",
-    srv_wifi_desc: "Connessione in fibra ad alta velocità disponibile in tutte le camere e negli spazi comuni.",
-    srv_parking_title: "Accesso ZTL & Parcheggio",
-    srv_parking_desc: "Assistenza per il transito nel centro storico e convenzioni con parcheggi custoditi limitrofi.",
-    srv_concierge_title: "Concierge & Assistenza",
-    srv_concierge_desc: "Consigli personalizzati su ristoranti tipici, itinerari storici ed esperienze sul Monte Titano.",
+    srv_breakfast_title: "Bar dell'Hotel",
+    srv_breakfast_desc: "La nostra struttura dispone di un accogliente bar interno, a disposizione degli ospiti. Il servizio è facoltativo, a pagamento e non incluso nella tariffa della camera.",
+    srv_wifi_title: "Wi-Fi Gratuito",
+    srv_wifi_desc: "Connessione disponibile in tutte le aree dell'hotel e nelle camere.",
+    srv_parking_title: "Parcheggio",
+    srv_parking_desc: "L'hotel è in ZTL del Centro Storico, a pochi passi dai parcheggi n° 6 e n° 7 al costo di € 6 per 24 h.",
+    srv_concierge_title: "Reception",
+    srv_concierge_desc: "Saremo felici di accogliervi e accompagnarvi alla scoperta di San Marino. Check-in dalle 14:00 alle 19:00 · Check-out entro le 10:00.",
 
     // Reviews Section
     reviews_overline: "Esperienze e Recensioni",
@@ -133,7 +133,7 @@ const translations = {
     att_card6_desc: "Disciplina e divertimento immersi nella cornice naturale del Titano.",
 
     // Footer
-    footer_about: "Un'autentica dimora di fascino ed eleganza incastonata tra le mura medievali del Monte Titano, patrimonio mondiale UNESCO. Panorami mozzafiato e calda accoglienza romagnola.",
+    footer_about: "Un hotel a gestione familiare dove ospitalità, cordialità e attenzione ai dettagli vi faranno sentire come a casa. Saremo felici di accogliervi e accompagnarvi alla scoperta del fascino di San Marino, tra storia, panorami suggestivi e momenti di relax.",
     footer_col_explore: "Navigazione",
     footer_col_contacts: "Contatti Diretti",
     footer_col_reviews: "Ospiti & Recensioni",
@@ -171,31 +171,31 @@ const translations = {
     // Hero Index
     hero_subtitle: "San Marino · Historic Old Town",
     hero_title: "Hotel La Rocca",
-    hero_tagline: "A unique experience in the heart of the world's oldest Republic. Elegance, comfort, and breathtaking views over the hills and valleys of San Marino.",
+    hero_tagline: "A unique experience in the world's oldest Republic.",
     hero_btn_rooms: "Discover Rooms",
-    hero_btn_story: "Our Heritage",
+    hero_btn_story: "Our Story",
     hero_scroll: "Scroll",
 
     // About
-    about_overline: "Our Heritage",
-    about_title: "A Haven of Elegance in the Historic Center",
-    about_lead: "Located in the very heart of the Republic of San Marino, Hotel La Rocca is the ideal starting point to explore this UNESCO World Heritage town.",
-    about_story_h3: "Where History Meets Contemporary Comfort",
-    about_p1: "Nestled between the ancient ramparts of Mount Titano and the iconic medieval towers, Hotel La Rocca provides refined hospitality in a truly incomparable setting. Every room has been carefully crafted for an unforgettable stay, featuring fine details and scenic panoramas.",
-    about_p2: "Just steps away from the Three Towers, museums, and historic boutiques, our hotel is the perfect choice for those who wish to experience the authentic soul of San Marino.",
+    about_overline: "Our Story",
+    about_title: "The warmth of home, the charm of San Marino.",
+    about_lead: "In the enchanting historic center of San Marino, among alleys steeped in history, fascinating monuments, and breathtaking views, you can enjoy a unique experience dedicated to relaxation and hospitality.",
+    about_story_h3: "Where History Meets Comfort",
+    about_p1: "The hotel's privileged location lets you immerse yourself in the timeless atmosphere of the UNESCO World Heritage historic center and comfortably explore the wonders of the world's oldest Republic.",
+    about_p2: "Our rooms are designed to offer you a pleasant and relaxing stay in a setting where you can truly feel at home. Some rooms also feature a balcony with panoramic views, allowing you to enjoy special moments admiring the stunning landscapes of San Marino and its surroundings.",
     feat_unesco_title: "UNESCO Historic Center",
-    feat_unesco_desc: "A few steps from the Three Towers",
-    feat_view_title: "Panoramic View",
+    feat_unesco_desc: "A few steps from the Three Towers and main landmarks",
+    feat_view_title: "Panoramic Views",
     feat_view_desc: "Over the hills and valleys of San Marino",
-    feat_hospitality_title: "Boutique Hospitality",
-    feat_hospitality_desc: "Attentive, personalized care",
-    feat_parking_title: "Affiliated Parking",
-    feat_parking_desc: "Convenient access to the center",
+    feat_hospitality_title: "Personalized Hospitality",
+    feat_hospitality_desc: "Attentive care for every detail",
+    feat_parking_title: "Parking",
+    feat_parking_desc: "Public car parks in the immediate vicinity",
 
     // Rooms Preview Index
-    rooms_overline: "The Rooms",
-    rooms_title: "Your Sanctuary in San Marino",
-    rooms_lead: "Ten uniquely designed boutique rooms, created to offer serene tranquility. Choose the perfect haven for your holiday.",
+    rooms_overline: "Our Rooms",
+    rooms_title: "Eleven rooms, eleven ways to feel at home",
+    rooms_lead: "Hotel La Rocca features eleven rooms, each one different from the next, with its own style and personality. Cozy and comfortable spaces designed to offer you a pleasant stay in the heart of San Marino. Discover the room that suits you best and let Hotel La Rocca welcome you!",
     room_all_btn: "All Rooms",
     room_detail_btn: "Room Details",
     room_request_btn: "Request a Quote",
@@ -204,14 +204,14 @@ const translations = {
     services_overline: "Our Services",
     services_title: "An Impeccable Stay Experience",
     services_lead: "Every amenity is thoughtfully designed to ensure your maximum comfort throughout your stay.",
-    srv_breakfast_title: "Panoramic Breakfast",
-    srv_breakfast_desc: "Fresh local delicacies, handmade pastries, and panoramic vistas to begin your day.",
-    srv_wifi_title: "Complimentary High-Speed Wi-Fi",
-    srv_wifi_desc: "Reliable fiber-optic internet connection across all rooms and common areas.",
-    srv_parking_title: "ZTL Access & Parking",
-    srv_parking_desc: "Driving authorization inside the restricted historic area and parking arrangements.",
-    srv_concierge_title: "Concierge & Guidance",
-    srv_concierge_desc: "Tailored recommendations for fine dining, cultural landmarks, and scenic strolls.",
+    srv_breakfast_title: "Hotel Bar",
+    srv_breakfast_desc: "Our hotel features a welcoming indoor bar available to our guests. The service is optional, paid separately, and not included in the room rate.",
+    srv_wifi_title: "Free Wi-Fi",
+    srv_wifi_desc: "Internet connection available in all areas of the hotel and in all rooms.",
+    srv_parking_title: "Parking",
+    srv_parking_desc: "The hotel is located in the Historic Center ZTL, just a few steps from public car parks No. 6 and No. 7 at a rate of € 6 per 24 h.",
+    srv_concierge_title: "Reception",
+    srv_concierge_desc: "We will be delighted to welcome you and help you discover San Marino. Check-in from 14:00 to 19:00 · Check-out by 10:00.",
 
     // Reviews Section
     reviews_overline: "Guest Experiences",
@@ -282,7 +282,7 @@ const translations = {
     att_card6_desc: "Focus, balance, and outdoor recreational fun immersed in the peaceful natural environment of Mount Titano.",
 
     // Footer
-    footer_about: "An authentic sanctuary of charm and timeless beauty nestled within the medieval towers of Mount Titano, a UNESCO World Heritage site. Breathtaking panoramas and warm hospitality.",
+    footer_about: "A family-run hotel where hospitality, warmth, and attention to detail will make you feel right at home. We will be delighted to welcome you and guide you in discovering the charm of San Marino, amidst history, breathtaking views, and moments of relaxation.",
     footer_col_explore: "Navigation",
     footer_col_contacts: "Direct Contacts",
     footer_col_reviews: "Guests & Reviews",
@@ -320,31 +320,31 @@ const translations = {
     // Hero Index
     hero_subtitle: "San Marino · Historisches Zentrum",
     hero_title: "Hotel La Rocca",
-    hero_tagline: "Ein einzigartiges Erlebnis im Herzen der ältesten Republik der Welt. Eleganz, Komfort und ein atemberaubender Blick auf die sanften Hügel und Täler von San Marino.",
+    hero_tagline: "Ein einzigartiges Erlebnis in der ältesten Republik der Welt.",
     hero_btn_rooms: "Zimmer Entdecken",
     hero_btn_story: "Unsere Geschichte",
     hero_scroll: "Scrollen",
 
     // About
     about_overline: "Unsere Geschichte",
-    about_title: "Ein Ort der Eleganz im historischen Zentrum",
-    about_lead: "Im Herzen der Republik San Marino gelegen, ist das Hotel La Rocca der perfekte Ausgangspunkt, um das UNESCO-Welterbe der Stadt zu erkunden.",
-    about_story_h3: "Wo Geschichte auf modernen Komfort trifft",
-    about_p1: "Eingebettet zwischen den alten Mauern des Monte Titano und den drei Türmen der Republik, bietet das Hotel La Rocca erlesene Gastfreundschaft. Jedes Zimmer wurde mit viel Liebe zum Detail gestaltet.",
-    about_p2: "Nur wenige Schritte von den Festungstürmen, Museen und Boutiquen entfernt – ideal, um das echte San Marino in vollen Zügen zu genießen.",
-    feat_unesco_title: "UNESCO Welterbe",
-    feat_unesco_desc: "Nur wenige Schritte zu den drei Türmen",
+    about_title: "Die Wärme eines Zuhauses, der Charme von San Marino.",
+    about_lead: "In der bezaubernden Altstadt von San Marino, zwischen geschichtsträchtigen Gassen, faszinierenden Denkmälern und atemberaubenden Ausblicken, erwartet Sie ein einzigartiges Erlebnis im Zeichen von Entspannung und Gastfreundschaft.",
+    about_story_h3: "Wo Geschichte auf Komfort trifft",
+    about_p1: "Die privilegierte Lage des Hotels ermöglicht es Ihnen, in die zeitlose Atmosphäre der zum UNESCO-Weltkulturerbe gehörenden Altstadt einzutauchen und die Schönheiten der ältesten Republik der Welt bequem zu entdecken.",
+    about_p2: "Unsere Zimmer sind darauf ausgelegt, Ihnen einen angenehmen und erholsamen Aufenthalt in einer Atmosphäre zu bieten, in der Sie sich wirklich wie zu Hause fühlen. Einige Zimmer verfügen zudem über einen Balkon mit Panoramablick, von dem aus Sie besondere Momente mit Blick auf die herrliche Landschaft von San Marino und seiner Umgebung genießen können.",
+    feat_unesco_title: "UNESCO-Altstadt",
+    feat_unesco_desc: "Nur wenige Schritte zu den Drei Türmen und den wichtigsten Sehenswürdigkeiten",
     feat_view_title: "Panoramablick",
-    feat_view_desc: "Über die sanften Hügel und Täler San Marinos",
-    feat_hospitality_title: "Herzliche Gastfreundschaft",
-    feat_hospitality_desc: "Aufmerksamer, persönlicher Service",
-    feat_parking_title: "Parkplatz-Service",
-    feat_parking_desc: "Bequeme Zufahrt in die Altstadt",
+    feat_view_desc: "Über die Hügel und Täler von San Marino",
+    feat_hospitality_title: "Persönliche Gastfreundschaft",
+    feat_hospitality_desc: "Aufmerksamer Service bis ins Detail",
+    feat_parking_title: "Parkplätze",
+    feat_parking_desc: "Öffentliche Parkplätze in unmittelbarer Nähe",
 
     // Rooms Preview Index
-    rooms_overline: "Die Zimmer",
-    rooms_title: "Ihr Rückzugsort in San Marino",
-    rooms_lead: "Zehn individuelle Zimmer mit stilvollem Charakter für vollkommene Entspannung. Finden Sie das perfekte Zimmer für Ihre Auszeit.",
+    rooms_overline: "Unsere Zimmer",
+    rooms_title: "Elf Zimmer, elf Arten, sich wie zu Hause zu fühlen",
+    rooms_lead: "Das Hotel La Rocca verfügt über elf Zimmer, jedes anders als das andere, mit eigenem Stil und eigener Persönlichkeit. Einladende und komfortable Räume für einen angenehmen Aufenthalt im Herzen von San Marino. Entdecken Sie das Zimmer, das am besten zu Ihnen passt, und lassen Sie sich im Hotel La Rocca willkommen heißen!",
     room_all_btn: "Alle Zimmer",
     room_detail_btn: "Zimmerdetails",
     room_request_btn: "Angebot Anfragen",
@@ -353,14 +353,14 @@ const translations = {
     services_overline: "Unser Service",
     services_title: "Ein unvergesslicher Aufenthalt",
     services_lead: "Jedes Detail wurde sorgfältig ausgewählt, um Ihnen höchsten Komfort zu bieten.",
-    srv_breakfast_title: "Panoramisches Frühstück",
-    srv_breakfast_desc: "Regionale Spezialitäten, hausgemachtes Gebäck und ein herrlicher Ausblick für einen perfekten Morgen.",
-    srv_wifi_title: "Kostenfreies Highspeed-WLAN",
-    srv_wifi_desc: "Schnelles Glasfaser-Internet in allen Zimmern und Gemeinschaftsbereichen.",
-    srv_parking_title: "ZTL-Zufahrt & Parken",
-    srv_parking_desc: "Fahrerlaubnis für das historische Zentrum und Parkmöglichkeiten in unmittelbarer Nähe.",
-    srv_concierge_title: "Concierge & Beratung",
-    srv_concierge_desc: "Persönliche Empfehlungen für Restaurants, Kultur und Wanderwege auf dem Monte Titano.",
+    srv_breakfast_title: "Hotelbar",
+    srv_breakfast_desc: "Unser Haus verfügt über eine gemütliche interne Bar, die unseren Gästen zur Verfügung steht. Der Service ist optional, kostenpflichtig und nicht im Zimmerpreis inbegriffen.",
+    srv_wifi_title: "Kostenloses WLAN",
+    srv_wifi_desc: "WLAN-Verbindung in allen Bereichen des Hotels und in allen Zimmern verfügbar.",
+    srv_parking_title: "Parken",
+    srv_parking_desc: "Das Hotel liegt in der ZTL-Zone der Altstadt, nur wenige Schritte von den Parkplätzen Nr. 6 und Nr. 7 entfernt (€ 6 pro 24 Std.).",
+    srv_concierge_title: "Rezeption",
+    srv_concierge_desc: "Wir heißen Sie herzlich willkommen und begleiten Sie gerne bei der Entdeckung von San Marino. Check-in von 14:00 bis 19:00 Uhr · Check-out bis 10:00 Uhr.",
 
     // Reviews Section
     reviews_overline: "Gästeerfahrungen",
@@ -431,7 +431,7 @@ const translations = {
     att_card6_desc: "Konzentration, Geschicklichkeit und Freizeitspaß inmitten der erholsamen Naturkulisse des Monte Titano.",
 
     // Footer
-    footer_about: "Ein historischer Ort voller Charme und zeitloser Schönheit an den mittelalterlichen Festungsmauern des Monte Titano, UNESCO-Welterbe. Traumhafte Aussichten und herzliche Gastfreundschaft.",
+    footer_about: "Ein familiengeführtes Hotel, in dem Sie sich dank Gastfreundschaft, Herzlichkeit und Liebe zum Detail wie zu Hause fühlen. Wir freuen uns darauf, Sie willkommen zu heißen und Ihnen den Zauber von San Marino zwischen Geschichte, eindrucksvollen Ausblicken und entspannten Momenten näherzubringen.",
     footer_col_explore: "Navigation",
     footer_col_contacts: "Direktkontakt",
     footer_col_reviews: "Gäste & Bewertungen",
@@ -469,31 +469,31 @@ const translations = {
     // Hero Index
     hero_subtitle: "Saint-Marin · Centre Historique",
     hero_title: "Hôtel La Rocca",
-    hero_tagline: "Une expérience unique au cœur de la plus ancienne République du monde. Élégance, confort et une vue à couper le souffle sur les collines et les vallées de Saint-Marin.",
+    hero_tagline: "Une expérience unique dans la plus ancienne République du monde.",
     hero_btn_rooms: "Découvrir les Chambres",
     hero_btn_story: "Notre Histoire",
     hero_scroll: "Défiler",
 
     // About
     about_overline: "Notre Histoire",
-    about_title: "Un Havre d'Élégance au Cœur du Centre Historique",
-    about_lead: "Situé au cœur même de la République de Saint-Marin, l'Hôtel La Rocca est le point de départ idéal pour explorer cette ville inscrite au patrimoine mondial de l'UNESCO.",
-    about_story_h3: "Là où l'Histoire Rencontre le Confort Contemporain",
-    about_p1: "Niché entre les anciens remparts du Mont Titano et les célèbres tours médiévales, l'Hôtel La Rocca offre une hospitalité raffinée dans un cadre véritablement incomparable. Chaque chambre a été soigneusement conçue pour un séjour inoubliable, avec des détails raffinés et des panoramas exceptionnels.",
-    about_p2: "À quelques pas des Trois Tours, des musées et des boutiques historiques, notre hôtel est le choix idéal pour ceux qui souhaitent découvrir l'âme authentique de Saint-Marin.",
+    about_title: "La chaleur d'un chez-soi, le charme de Saint-Marin.",
+    about_lead: "Dans le charmant centre historique de Saint-Marin, entre ruelles chargées d'histoire, monuments fascinants et panoramas à couper le souffle, vivez une expérience unique placée sous le signe de la détente et de l'hospitalité.",
+    about_story_h3: "Là où l'Histoire Rencontre le Confort",
+    about_p1: "La situation privilégiée de l'hôtel vous permet de vous immerger dans l'atmosphère intemporelle du centre historique, classé au patrimoine mondial de l'UNESCO, et de découvrir facilement les merveilles de la plus ancienne République du monde.",
+    about_p2: "Nos chambres sont pensées pour vous offrir un séjour agréable et reposant, dans un cadre où l'on se sent véritablement chez soi. Certaines chambres disposent également d'un balcon avec vue panoramique, pour savourer des instants privilégiés face aux superbes paysages de Saint-Marin et de ses environs.",
     feat_unesco_title: "Centre Historique UNESCO",
-    feat_unesco_desc: "À quelques pas des Trois Tours",
+    feat_unesco_desc: "À quelques pas des Trois Tours et des principaux sites d'intérêt",
     feat_view_title: "Vue Panoramique",
     feat_view_desc: "Sur les collines et vallées de Saint-Marin",
     feat_hospitality_title: "Hospitalité Personnalisée",
-    feat_hospitality_desc: "Un service attentif et sur mesure",
-    feat_parking_title: "Parking Conventionné",
-    feat_parking_desc: "Accès facilité au centre",
+    feat_hospitality_desc: "Un service attentif aux moindres détails",
+    feat_parking_title: "Parking",
+    feat_parking_desc: "Parkings publics à proximité immédiate",
 
     // Rooms Preview Index
-    rooms_overline: "Les Chambres",
-    rooms_title: "Votre Refuge à Saint-Marin",
-    rooms_lead: "Dix chambres boutique au design unique, pensées pour offrir calme et sérénité. Choisissez le refuge idéal pour vos vacances.",
+    rooms_overline: "Nos Chambres",
+    rooms_title: "Onze chambres, onze façons de se sentir chez soi",
+    rooms_lead: "L'Hôtel La Rocca dispose de onze chambres, toutes différentes les unes des autres, chacune avec son propre style et sa propre personnalité. Des espaces chaleureux et confortables conçus pour vous offrir un séjour agréable au cœur de Saint-Marin. Découvrez la chambre la plus adaptée à vos envies et laissez-vous accueillir par l'Hôtel La Rocca !",
     room_all_btn: "Toutes les Chambres",
     room_detail_btn: "Détails de la Chambre",
     room_request_btn: "Demander un Devis",
@@ -502,14 +502,14 @@ const translations = {
     services_overline: "Nos Services",
     services_title: "Une Expérience de Séjour Impeccable",
     services_lead: "Chaque prestation est pensée avec soin pour garantir votre confort maximal tout au long de votre séjour.",
-    srv_breakfast_title: "Petit-déjeuner Panoramique",
-    srv_breakfast_desc: "Délices locaux frais, viennoiseries artisanales et vues panoramiques pour bien commencer la journée.",
-    srv_wifi_title: "Wi-Fi Haut Débit Gratuit",
-    srv_wifi_desc: "Connexion internet fiable par fibre optique dans toutes les chambres et les espaces communs.",
-    srv_parking_title: "Accès ZTL & Parking",
-    srv_parking_desc: "Autorisation de circulation dans la zone historique à accès limité et solutions de stationnement.",
-    srv_concierge_title: "Conciergerie & Conseils",
-    srv_concierge_desc: "Recommandations sur mesure pour la gastronomie, les sites culturels et les promenades panoramiques.",
+    srv_breakfast_title: "Bar de l'Hôtel",
+    srv_breakfast_desc: "Notre établissement dispose d'un bar intérieur chaleureux, à la disposition de nos hôtes. Le service est facultatif, payant et non inclus dans le tarif de la chambre.",
+    srv_wifi_title: "Wi-Fi Gratuit",
+    srv_wifi_desc: "Connexion disponible dans tous les espaces de l'hôtel et dans toutes les chambres.",
+    srv_parking_title: "Stationnement",
+    srv_parking_desc: "L'hôtel se situe dans la zone ZTL du Centre Historique, à quelques pas des parkings publics n° 6 et n° 7 au tarif de 6 € pour 24 h.",
+    srv_concierge_title: "Réception",
+    srv_concierge_desc: "Nous serons ravis de vous accueillir et de vous accompagner à la découverte de Saint-Marin. Check-in de 14h00 à 19h00 · Check-out avant 10h00.",
 
     // Reviews Section
     reviews_overline: "Expériences de nos Hôtes",
@@ -580,7 +580,7 @@ const translations = {
     att_card6_desc: "Concentration, équilibre et loisirs en plein air, au cœur de la nature paisible du Mont Titano.",
 
     // Footer
-    footer_about: "Une authentique demeure de charme et d'élégance intemporelle nichée parmi les tours médiévales du Mont Titano, patrimoine mondial de l'UNESCO. Panoramas à couper le souffle et accueil chaleureux.",
+    footer_about: "Un hôtel à gestion familiale où hospitalité, convivialité et souci du détail vous feront vous sentir comme chez vous. Nous serons ravis de vous accueillir et de vous accompagner à la découverte du charme de Saint-Marin, entre histoire, panoramas enchanteurs et moments de détente.",
     footer_col_explore: "Navigation",
     footer_col_contacts: "Contacts Directs",
     footer_col_reviews: "Hôtes & Avis",
@@ -713,16 +713,10 @@ class I18nManager {
             }
           }
 
-          // Lingua corrente dedotta dal percorso (cartelle /en/, /de/, /fr/)
-          const inSubfolder = ['en', 'de', 'fr'].some(l => path.includes('/' + l + '/') || path.endsWith('/' + l));
-          const prefix = inSubfolder ? '../' : '';
-          let targetUrl = '';
-          if (selectedLang === 'it') {
-            targetUrl = prefix + (page ? page : (inSubfolder ? '' : './'));
-          } else {
-            targetUrl = prefix + selectedLang + '/' + page;
-          }
-          if (!targetUrl) targetUrl = './';
+          // Destinazione root-relative pulita (funziona con e senza trailing slash su Vercel e in locale)
+          const targetUrl = selectedLang === 'it'
+            ? '/' + page
+            : '/' + selectedLang + '/' + page;
 
           const hash = window.location.hash || '';
           const search = window.location.search || '';
