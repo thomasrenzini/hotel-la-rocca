@@ -3842,16 +3842,10 @@ h6 {
     transition: all var(--transition-base);
   }
 
-  .rooms-scroll-arrow:hover:not(:disabled) {
+  .rooms-scroll-arrow:hover,
+  .rooms-scroll-arrow:active {
     background: var(--color-gold);
     color: #fff;
-  }
-
-  .rooms-scroll-arrow:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-    border-color: rgba(197, 160, 89, 0.3);
-    color: rgba(197, 160, 89, 0.4);
   }
 
   .rooms-scroll-indicator {
@@ -5948,17 +5942,10 @@ body::-webkit-scrollbar {
     transition: all var(--transition-base);
   }
 
-  .services-scroll-arrow:hover:not(:disabled),
-  .services-scroll-arrow:active:not(:disabled) {
+  .services-scroll-arrow:hover,
+  .services-scroll-arrow:active {
     background: var(--color-gold);
     color: #fff;
-  }
-
-  .services-scroll-arrow:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-    border-color: rgba(197, 160, 89, 0.3);
-    color: rgba(197, 160, 89, 0.4);
   }
 
   #servizi-preview .services-cta-wrap {
@@ -6264,16 +6251,9 @@ body::-webkit-scrollbar {
     transition: all var(--transition-base);
   }
 
-  .reviews-scroll-arrow:hover:not(:disabled),
-  .reviews-scroll-arrow:active:not(:disabled) {
+  .reviews-scroll-arrow:hover,
+  .reviews-scroll-arrow:active {
     background: var(--color-gold);
     color: #fff;
-  }
-
-  .reviews-scroll-arrow:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-    border-color: rgba(197, 160, 89, 0.3);
-    color: rgba(197, 160, 89, 0.4);
   }
 }

@@ -492,35 +492,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initRoomsCategoryNav();
 
-  /* -------- Horizontal Carousel Controls (rAF-throttled, zero forced reflow) -------- */
-  const initHorizontalScrollNav = ({ gridSelector, prevId, nextId, cardSelector, edgeThreshold = 6 }) => {
+  /* -------- Horizontal Carousel Controls (Infinite Loop + rAF, zero forced reflow) -------- */
+  const initHorizontalScrollNav = ({ gridSelector, prevId, nextId, cardSelector, edgeThreshold = 16 }) => {
     const grid = document.querySelector(gridSelector);
     const prevBtn = document.getElementById(prevId);
     const nextBtn = document.getElementById(nextId);
 
     if (!grid || (!prevBtn && !nextBtn)) return;
 
-    let rafPending = false;
+    // Frecce sempre attive e cliccabili (loop infinito)
+    if (prevBtn) prevBtn.disabled = false;
+    if (nextBtn) nextBtn.disabled = false;
+
     let cachedStep = 0;
-
-    const updateNavState = () => {
-      rafPending = false;
-      // READ phase
-      const scrollLeft = grid.scrollLeft;
-      const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth - edgeThreshold);
-      const prevDisabled = scrollLeft <= edgeThreshold;
-      const nextDisabled = scrollLeft >= maxScroll;
-      // WRITE phase (solo se cambiato)
-      if (prevBtn && prevBtn.disabled !== prevDisabled) prevBtn.disabled = prevDisabled;
-      if (nextBtn && nextBtn.disabled !== nextDisabled) nextBtn.disabled = nextDisabled;
-    };
-
-    const scheduleUpdate = () => {
-      if (!rafPending) {
-        rafPending = true;
-        window.requestAnimationFrame(updateNavState);
-      }
-    };
 
     const scrollByStep = (dir) => {
       window.requestAnimationFrame(() => {
@@ -530,7 +514,23 @@ document.addEventListener('DOMContentLoaded', () => {
           const gap = parseFloat(styles.columnGap || styles.gap) || 16;
           cachedStep = (card ? card.getBoundingClientRect().width : grid.clientWidth) + gap;
         }
-        grid.scrollBy({ left: dir * cachedStep, behavior: 'smooth' });
+        const scrollLeft = grid.scrollLeft;
+        const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth);
+        if (maxScroll <= 4) return;
+
+        if (dir > 0) {
+          if (scrollLeft >= maxScroll - edgeThreshold) {
+            grid.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            grid.scrollBy({ left: cachedStep, behavior: 'smooth' });
+          }
+        } else {
+          if (scrollLeft <= edgeThreshold) {
+            grid.scrollTo({ left: maxScroll, behavior: 'smooth' });
+          } else {
+            grid.scrollBy({ left: -cachedStep, behavior: 'smooth' });
+          }
+        }
       });
     };
 
@@ -548,12 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    grid.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', () => {
-      cachedStep = 0;
-      scheduleUpdate();
-    }, { passive: true });
-    scheduleUpdate();
+    window.addEventListener('resize', () => { cachedStep = 0; }, { passive: true });
   };
 
   initHorizontalScrollNav({
@@ -561,7 +556,7 @@ document.addEventListener('DOMContentLoaded', () => {
     prevId: 'roomsScrollPrev',
     nextId: 'roomsScrollNext',
     cardSelector: '.room-card',
-    edgeThreshold: 5
+    edgeThreshold: 16
   });
 
   initHorizontalScrollNav({
@@ -569,7 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
     prevId: 'servicesScrollPrev',
     nextId: 'servicesScrollNext',
     cardSelector: '.service-card',
-    edgeThreshold: 6
+    edgeThreshold: 16
   });
 
   initHorizontalScrollNav({
@@ -577,10 +572,10 @@ document.addEventListener('DOMContentLoaded', () => {
     prevId: 'reviewsScrollPrev',
     nextId: 'reviewsScrollNext',
     cardSelector: '.review-card',
-    edgeThreshold: 6
+    edgeThreshold: 16
   });
 
-  /* -------- Home Showcase Gallery Carousel (FOTO CHE SCORRONO – solo frecce, rAF) -------- */
+  /* -------- Home Showcase Gallery Carousel (FOTO CHE SCORRONO – loop infinito, solo frecce, rAF) -------- */
   const initHomeGalleryCarousel = () => {
     const carousel = document.getElementById('homeGalleryCarousel');
     if (!carousel) return;
@@ -591,6 +586,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextBtn = carousel.querySelector('.home-gallery-arrow.next');
 
     if (!track || !cards.length) return;
+
+    if (prevBtn) prevBtn.disabled = false;
+    if (nextBtn) nextBtn.disabled = false;
 
     let cachedStep = 0;
     window.addEventListener('resize', () => { cachedStep = 0; }, { passive: true });
@@ -607,13 +605,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (maxScroll <= 4) return;
 
         if (dir > 0) {
-          if (scrollLeft >= maxScroll - 8) {
+          if (scrollLeft >= maxScroll - 14) {
             track.scrollTo({ left: 0, behavior: 'smooth' });
           } else {
             track.scrollBy({ left: cachedStep, behavior: 'smooth' });
           }
         } else {
-          if (scrollLeft <= 8) {
+          if (scrollLeft <= 14) {
             track.scrollTo({ left: maxScroll, behavior: 'smooth' });
           } else {
             track.scrollBy({ left: -cachedStep, behavior: 'smooth' });
