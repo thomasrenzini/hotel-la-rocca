@@ -5015,12 +5015,12 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
-/* Hero statica full-screen (calc(100vh - 2px) evita che Chrome la scarti come sfondo full-viewport per LCP) */
+/* Hero statica full-screen (99vh evita che Chromium la scarti come sfondo full-viewport per LCP) */
 .hero-static {
   position: relative;
   width: 100%;
-  height: calc(100vh - 2px);
-  height: calc(100svh - 2px);
+  height: 99vh;
+  height: 99svh;
   overflow: hidden;
   background: #1c1914;
 }

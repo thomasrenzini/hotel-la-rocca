@@ -636,10 +636,10 @@ class I18nManager {
     document.querySelectorAll('#activeLangFlag').forEach(el => el.textContent = flagMap[lang] || '🇮🇹');
     document.querySelectorAll('#activeLangCode').forEach(el => el.textContent = lang.toUpperCase());
 
-    // Aggiorna tutti gli elementi con data-i18n
+    // Aggiorna tutti gli elementi con data-i18n (solo se il testo cambia, evitando mutazioni DOM inutili su LCP)
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
-      if (dict[key]) {
+      if (dict[key] && el.innerHTML !== dict[key]) {
         el.innerHTML = dict[key];
       }
     });
