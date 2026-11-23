@@ -881,6 +881,68 @@ document.addEventListener('DOMContentLoaded', () => {
   initCookieConsent();
 
   /* -------- Inizializzazione icone Lucide (se differite) -------- */
+  /* -------- Video Panoramico Dove Siamo (autoplay loop lazy-loaded, non interattivo) -------- */
+  const ambientVideos = document.querySelectorAll('.dove-video-player[data-src]');
+  if (ambientVideos.length > 0) {
+    const startAmbientVideo = (video) => {
+      if (video.dataset.loaded === 'true') {
+        if (video.paused) video.play().catch(() => {});
+        return;
+      }
+      video.dataset.loaded = 'true';
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.src = video.dataset.src;
+      video.load();
+
+      const attemptPlay = () => {
+        const p = video.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            const unlock = () => {
+              video.muted = true;
+              video.play().catch(() => {});
+            };
+            window.addEventListener('touchstart', unlock, { passive: true, once: true });
+            window.addEventListener('click', unlock, { passive: true, once: true });
+          });
+        }
+      };
+
+      attemptPlay();
+      video.addEventListener('canplay', () => {
+        if (video.paused) attemptPlay();
+      }, { once: true });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const videoObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            startAmbientVideo(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '350px 0px' });
+
+      ambientVideos.forEach((video) => videoObserver.observe(video));
+    } else {
+      ambientVideos.forEach(startAmbientVideo);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        ambientVideos.forEach((video) => {
+          if (video.dataset.loaded === 'true' && video.paused) {
+            video.play().catch(() => {});
+          }
+        });
+      }
+    });
+  }
+
   if (window.lucide && typeof lucide.createIcons === 'function') {
     lucide.createIcons();
   }

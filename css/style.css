@@ -2048,6 +2048,58 @@ h6 {
   color: var(--color-gold);
 }
 
+/* Video Panoramico Dove Siamo (loop ambientale, non interattivo, cornice dorata) */
+.dove-video-section {
+  background: #232920;
+  border-top: 1px solid rgba(197, 160, 89, 0.22);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+  padding: var(--space-2xl) 0;
+}
+
+.dove-video-wrapper {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.dove-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 658;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2.5px solid var(--color-gold);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(197, 160, 89, 0.22);
+  background: #141812;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.dove-video-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #141812;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+@media (max-width: 768px) {
+  .dove-video-section {
+    padding: var(--space-xl) 0;
+  }
+
+  .dove-video-frame {
+    border-radius: 12px;
+    border-width: 2px;
+  }
+}
+
 /* Il Centro Storico Cards */
 .centro-grid {
   display: grid;
