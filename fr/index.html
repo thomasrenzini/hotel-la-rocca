@@ -49,7 +49,7 @@
   <meta name="twitter:title" content="Hôtel La Rocca | Saint-Marin – Centre Historique">
   <meta name="twitter:description" content="Hôtel La Rocca, au cœur du Centre Historique de Saint-Marin. Chambres exclusives avec vue panoramique sur le Mont Titano. Réservez directement et économisez.">
   <meta name="twitter:image" content="https://sitodavide-ivory.vercel.app/content/og-image.jpg">
-  <link rel="preload" as="image" href="../content/foto/home-hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="../content/foto/home-hero-mobile.webp 800w, ../content/foto/home-hero.webp 1603w" imagesizes="100vw" fetchpriority="high">
 </head>
 
 <body>
@@ -129,7 +129,7 @@
         </button>
         <div class="nav-overlay-brand">
           <a href="./" title="Hotel La Rocca San Marino">
-            <img src="../content/logo.png" alt="Hotel La Rocca San Marino" decoding="async" width="500" height="500">
+            <img src="../content/logo.png" alt="Hotel La Rocca San Marino" loading="lazy" decoding="async" width="500" height="500">
           </a>
         </div>
       </div>
@@ -180,8 +180,10 @@
   <!-- ==================== HERO STATICA ==================== -->
   <section class="hero-static" id="hero">
     <img src="../content/foto/home-hero.webp"
+      srcset="../content/foto/home-hero-mobile.webp 800w, ../content/foto/home-hero.webp 1603w"
+      sizes="100vw"
       alt="Hôtel La Rocca – Rêvez, détendez-vous, vivez Saint-Marin au cœur du centre historique"
-      class="hero-static-img" loading="eager" fetchpriority="high" decoding="async" width="1603" height="912">
+      class="hero-static-img" loading="eager" fetchpriority="high" decoding="sync" width="1603" height="912">
     <div class="hero-static-scrim" aria-hidden="true"></div>
     <a href="#home-showcase" class="hero-scroll-indicator hero-static-scroll" aria-label="Défiler vers la section suivante">
       <span data-i18n="hero_scroll">Défiler</span>
@@ -192,7 +194,7 @@
   <!-- ==================== FRASE 1 & GALERIE PHOTOS ==================== -->
   <section class="section-padding home-showcase-section" id="home-showcase">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <p class="overline" data-i18n="hero_subtitle">Saint-Marin · Centre Historique</p>
         <h1 data-i18n="hero_title">Hôtel La Rocca</h1>
         <div class="section-divider"></div>
@@ -203,22 +205,22 @@
         <div class="home-gallery-stage">
           <div class="home-gallery-track">
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-1.webp" alt="Vue panoramique de Saint-Marin au coucher du soleil" loading="lazy" decoding="async" width="1365" height="2048">
+              <img src="../content/foto/home-gallery-1.webp" alt="Vue panoramique de Saint-Marin au coucher du soleil" loading="lazy" decoding="async" width="800" height="1200">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-2.webp" alt="Palazzo Pubblico dans le centre historique de Saint-Marin" loading="lazy" decoding="async" width="1638" height="2048">
+              <img src="../content/foto/home-gallery-2.webp" alt="Palazzo Pubblico dans le centre historique de Saint-Marin" loading="lazy" decoding="async" width="800" height="1000">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-3.webp" alt="Réception Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1200" height="1600">
+              <img src="../content/foto/home-gallery-3.webp" alt="Réception Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="800" height="1067">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-4.webp" alt="Balcon avec vue panoramique sur les collines de Saint-Marin" loading="lazy" decoding="async" width="1377" height="1142">
+              <img src="../content/foto/home-gallery-4.webp" alt="Balcon avec vue panoramique sur les collines de Saint-Marin" loading="lazy" decoding="async" width="800" height="663">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-5.webp" alt="Chambre Sogno avec décor Lune illuminée – Hôtel La Rocca" loading="lazy" decoding="async" width="1744" height="2495">
+              <img src="../content/foto/home-gallery-5.webp" alt="Chambre Sogno avec décor Lune illuminée – Hôtel La Rocca" loading="lazy" decoding="async" width="800" height="1144">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-6.webp" alt="Chambre Desiderio avec balcon panoramique – Hôtel La Rocca" loading="lazy" decoding="async" width="1116" height="1409">
+              <img src="../content/foto/home-gallery-6.webp" alt="Chambre Desiderio avec balcon panoramique – Hôtel La Rocca" loading="lazy" decoding="async" width="800" height="1010">
             </div>
           </div>
 
@@ -247,7 +249,7 @@
 
       <div class="about-grid about-grid-portrait">
         <div class="about-image about-image-portrait reveal">
-          <img src="../content/foto/home-about-desiderio.webp" alt="Chambre Desiderio avec ciel étoilé – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1354" height="1830">
+          <img src="../content/foto/home-about-desiderio.webp" alt="Chambre Desiderio avec ciel étoilé – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="800" height="1081">
         </div>
         <div class="about-text reveal">
           <h3>Là où l'Histoire Rencontre le <span class="text-gold">Confort</span></h3>
@@ -322,7 +324,7 @@
         <!-- Catégorie 2 : Double Superior – Desiderio -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-superior-desiderio.webp" alt="Chambre Double Superior Desiderio – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1354" height="1830">
+            <img src="../content/foto/cat-superior-desiderio.webp" alt="Chambre Double Superior Desiderio – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="800" height="1081">
             <span class="room-badge">Double Superior</span>
           </div>
           <div class="room-card-body">
@@ -338,7 +340,7 @@
         <!-- Catégorie 3 : Quadruple – Incanto -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-quadrupla-incanto.webp" alt="Chambre Quadruple Incanto – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1536" height="1024">
+            <img src="../content/foto/cat-quadrupla-incanto.webp" alt="Chambre Quadruple Incanto – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="800" height="533">
             <span class="room-badge">Quadruple</span>
           </div>
           <div class="room-card-body">
@@ -354,7 +356,7 @@
         <!-- Catégorie 4 : Triple – Armonia, Legame, Speranza -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-tripla.webp" alt="Chambres Triples Armonia, Legame, Speranza – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1920" height="1163">
+            <img src="../content/foto/cat-tripla.webp" alt="Chambres Triples Armonia, Legame, Speranza – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="800" height="485">
             <span class="room-badge">Triple</span>
           </div>
           <div class="room-card-body">
@@ -370,7 +372,7 @@
         <!-- Catégorie 5 : Double – Origini, Radici, Rinascita -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-matrimoniale.webp" alt="Chambres Doubles Origini, Radici, Rinascita – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1080" height="1620">
+            <img src="../content/foto/cat-matrimoniale.webp" alt="Chambres Doubles Origini, Radici, Rinascita – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="800" height="1200">
             <span class="room-badge">Double</span>
           </div>
           <div class="room-card-body">
@@ -386,7 +388,7 @@
         <!-- Catégorie 6 : Simple – Quiete, Anima -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-singola.webp" alt="Chambres Simples Quiete, Anima – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="1620" height="1080">
+            <img src="../content/foto/cat-singola.webp" alt="Chambres Simples Quiete, Anima – Hôtel La Rocca Saint-Marin" loading="lazy" decoding="async" width="800" height="533">
             <span class="room-badge">Simple</span>
           </div>
           <div class="room-card-body">

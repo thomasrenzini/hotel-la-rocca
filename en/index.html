@@ -46,7 +46,7 @@
   </noscript>
   <link rel="stylesheet" href="../css/style.css">
   <script src="https://unpkg.com/lucide@latest" defer></script>
-  <link rel="preload" as="image" href="../content/foto/home-hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="../content/foto/home-hero-mobile.webp 800w, ../content/foto/home-hero.webp 1603w" imagesizes="100vw" fetchpriority="high">
 </head>
 <body>
 
@@ -125,7 +125,7 @@
         </button>
         <div class="nav-overlay-brand">
           <a href="./" title="Hotel La Rocca San Marino">
-            <img src="../content/logo.png" alt="Hotel La Rocca San Marino" decoding="async" width="500" height="500">
+            <img src="../content/logo.png" alt="Hotel La Rocca San Marino" loading="lazy" decoding="async" width="500" height="500">
           </a>
         </div>
       </div>
@@ -176,8 +176,10 @@
   <!-- ==================== HERO STATICA ==================== -->
   <section class="hero-static" id="hero">
     <img src="../content/foto/home-hero.webp"
+      srcset="../content/foto/home-hero-mobile.webp 800w, ../content/foto/home-hero.webp 1603w"
+      sizes="100vw"
       alt="Hotel La Rocca – Dream, relax, experience San Marino in the heart of the historic center"
-      class="hero-static-img" loading="eager" fetchpriority="high" decoding="async" width="1603" height="912">
+      class="hero-static-img" loading="eager" fetchpriority="high" decoding="sync" width="1603" height="912">
     <div class="hero-static-scrim" aria-hidden="true"></div>
     <a href="#home-showcase" class="hero-scroll-indicator hero-static-scroll" aria-label="Scroll to next section">
       <span data-i18n="hero_scroll">Scroll</span>
@@ -188,7 +190,7 @@
   <!-- ==================== FRASE 1 & PHOTO CAROUSEL ==================== -->
   <section class="section-padding home-showcase-section" id="home-showcase">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-header">
         <p class="overline" data-i18n="hero_subtitle">San Marino · Historic Old Town</p>
         <h1 data-i18n="hero_title">Hotel La Rocca</h1>
         <div class="section-divider"></div>
@@ -199,22 +201,22 @@
         <div class="home-gallery-stage">
           <div class="home-gallery-track">
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-1.webp" alt="Scenic sunset view of San Marino" loading="lazy" decoding="async" width="1365" height="2048">
+              <img src="../content/foto/home-gallery-1.webp" alt="Scenic sunset view of San Marino" loading="lazy" decoding="async" width="800" height="1200">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-2.webp" alt="Palazzo Pubblico in San Marino historic center" loading="lazy" decoding="async" width="1638" height="2048">
+              <img src="../content/foto/home-gallery-2.webp" alt="Palazzo Pubblico in San Marino historic center" loading="lazy" decoding="async" width="800" height="1000">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-3.webp" alt="Hotel La Rocca San Marino Reception" loading="lazy" decoding="async" width="1200" height="1600">
+              <img src="../content/foto/home-gallery-3.webp" alt="Hotel La Rocca San Marino Reception" loading="lazy" decoding="async" width="800" height="1067">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-4.webp" alt="Panoramic balcony overlooking the hills of San Marino" loading="lazy" decoding="async" width="1377" height="1142">
+              <img src="../content/foto/home-gallery-4.webp" alt="Panoramic balcony overlooking the hills of San Marino" loading="lazy" decoding="async" width="800" height="663">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-5.webp" alt="Sogno Room with illuminated Moon decor – Hotel La Rocca" loading="lazy" decoding="async" width="1744" height="2495">
+              <img src="../content/foto/home-gallery-5.webp" alt="Sogno Room with illuminated Moon decor – Hotel La Rocca" loading="lazy" decoding="async" width="800" height="1144">
             </div>
             <div class="home-gallery-card">
-              <img src="../content/foto/home-gallery-6.webp" alt="Desiderio Room with panoramic balcony – Hotel La Rocca" loading="lazy" decoding="async" width="1116" height="1409">
+              <img src="../content/foto/home-gallery-6.webp" alt="Desiderio Room with panoramic balcony – Hotel La Rocca" loading="lazy" decoding="async" width="800" height="1010">
             </div>
           </div>
 
@@ -243,7 +245,7 @@
 
       <div class="about-grid about-grid-portrait">
         <div class="about-image about-image-portrait reveal">
-          <img src="../content/foto/home-about-desiderio.webp" alt="Desiderio Room with starry ceiling – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1354" height="1830">
+          <img src="../content/foto/home-about-desiderio.webp" alt="Desiderio Room with starry ceiling – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="800" height="1081">
         </div>
         <div class="about-text reveal">
           <h3>Where History Meets <span class="text-gold">Comfort</span></h3>
@@ -318,7 +320,7 @@
         <!-- Category 2: Superior Double – Desiderio -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-superior-desiderio.webp" alt="Superior Double Room Desiderio – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1354" height="1830">
+            <img src="../content/foto/cat-superior-desiderio.webp" alt="Superior Double Room Desiderio – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="800" height="1081">
             <span class="room-badge">Superior Double</span>
           </div>
           <div class="room-card-body">
@@ -334,7 +336,7 @@
         <!-- Category 3: Quadruple Room – Incanto -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-quadrupla-incanto.webp" alt="Quadruple Room Incanto – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1536" height="1024">
+            <img src="../content/foto/cat-quadrupla-incanto.webp" alt="Quadruple Room Incanto – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="800" height="533">
             <span class="room-badge">Quadruple Room</span>
           </div>
           <div class="room-card-body">
@@ -350,7 +352,7 @@
         <!-- Category 4: Triple Room – Armonia, Legame, Speranza -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-tripla.webp" alt="Triple Rooms Armonia, Legame, Speranza – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1920" height="1163">
+            <img src="../content/foto/cat-tripla.webp" alt="Triple Rooms Armonia, Legame, Speranza – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="800" height="485">
             <span class="room-badge">Triple Room</span>
           </div>
           <div class="room-card-body">
@@ -366,7 +368,7 @@
         <!-- Category 5: Double Room – Origini, Radici, Rinascita -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-matrimoniale.webp" alt="Double Rooms Origini, Radici, Rinascita – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1080" height="1620">
+            <img src="../content/foto/cat-matrimoniale.webp" alt="Double Rooms Origini, Radici, Rinascita – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="800" height="1200">
             <span class="room-badge">Double Room</span>
           </div>
           <div class="room-card-body">
@@ -382,7 +384,7 @@
         <!-- Category 6: Single Room – Quiete, Anima -->
         <div class="room-card room-card-category reveal">
           <div class="room-card-image">
-            <img src="../content/foto/cat-singola.webp" alt="Single Rooms Quiete, Anima – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="1620" height="1080">
+            <img src="../content/foto/cat-singola.webp" alt="Single Rooms Quiete, Anima – Hotel La Rocca San Marino" loading="lazy" decoding="async" width="800" height="533">
             <span class="room-badge">Single Room</span>
           </div>
           <div class="room-card-body">

@@ -8,14 +8,30 @@ const CRM_BOOKING_URL = "#";
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  /* -------- Navbar scroll effect -------- */
+  /* -------- Navbar scroll effect (rAF-throttled, zero forced reflow) -------- */
   const navbar = document.querySelector('.navbar');
   if (navbar) {
-    const onScroll = () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    let navTicking = false;
+    let lastScrolled = null;
+
+    const updateNavbarScroll = () => {
+      navTicking = false;
+      const isScrolled = window.scrollY > 50;
+      if (isScrolled !== lastScrolled) {
+        lastScrolled = isScrolled;
+        navbar.classList.toggle('scrolled', isScrolled);
+      }
     };
+
+    const onScroll = () => {
+      if (!navTicking) {
+        navTicking = true;
+        window.requestAnimationFrame(updateNavbarScroll);
+      }
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.requestAnimationFrame(updateNavbarScroll);
   }
 
   /* -------- Grand Header: Hamburger & Overlay Drawer -------- */
@@ -434,22 +450,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
         e.preventDefault();
 
-        pills.forEach(p => p.classList.remove('is-active'));
-        pill.classList.add('is-active');
-
+        // FASE READ prima di ogni mutazione DOM (evita forced reflow)
+        const navEl = document.getElementById('navbar');
+        const navHeight = navEl ? navEl.getBoundingClientRect().height : 72;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
         const selectedLabel = pill.getAttribute('data-cat-label')
           || pill.querySelector('.cat-dd-title')?.textContent.trim()
           || pill.textContent.trim();
+
+        // FASE WRITE raggruppata
+        pills.forEach(p => p.classList.remove('is-active'));
+        pill.classList.add('is-active');
         if (toggleLabel && selectedLabel) {
           toggleLabel.textContent = selectedLabel;
         }
-
         closeDropdown();
-
-        // Calcola offset reale della navbar fissa così il titolo categoria non resta mai coperto
-        const navbar = document.getElementById('navbar');
-        const navHeight = navbar ? navbar.getBoundingClientRect().height : 72;
-        const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
 
         window.scrollTo({
           top: Math.max(0, targetTop),
@@ -477,128 +492,95 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initRoomsCategoryNav();
 
-  /* -------- Rooms Grid Horizontal Scroll Controls (Home Page) -------- */
-  const initRoomsGridScroll = () => {
-    const grid = document.querySelector('.rooms-grid');
-    const prevBtn = document.getElementById('roomsScrollPrev');
-    const nextBtn = document.getElementById('roomsScrollNext');
-
-    if (!grid) return;
-
-    const updateNavState = () => {
-      const maxScroll = grid.scrollWidth - grid.clientWidth - 5;
-      if (prevBtn) prevBtn.disabled = grid.scrollLeft <= 5;
-      if (nextBtn) nextBtn.disabled = grid.scrollLeft >= maxScroll;
-    };
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const cardWidth = grid.querySelector('.room-card')?.offsetWidth || 300;
-        grid.scrollBy({ left: -(cardWidth + 16), behavior: 'smooth' });
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const cardWidth = grid.querySelector('.room-card')?.offsetWidth || 300;
-        grid.scrollBy({ left: (cardWidth + 16), behavior: 'smooth' });
-      });
-    }
-
-    grid.addEventListener('scroll', updateNavState, { passive: true });
-    window.addEventListener('resize', updateNavState);
-    setTimeout(updateNavState, 150);
-  };
-
-  initRoomsGridScroll();
-
-  /* -------- Services Grid Horizontal Carousel Controls (Home Page Mobile) -------- */
-  const initServicesGridScroll = () => {
-    const grid = document.querySelector('#servizi-preview .services-grid');
-    const prevBtn = document.getElementById('servicesScrollPrev');
-    const nextBtn = document.getElementById('servicesScrollNext');
+  /* -------- Horizontal Carousel Controls (rAF-throttled, zero forced reflow) -------- */
+  const initHorizontalScrollNav = ({ gridSelector, prevId, nextId, cardSelector, edgeThreshold = 6 }) => {
+    const grid = document.querySelector(gridSelector);
+    const prevBtn = document.getElementById(prevId);
+    const nextBtn = document.getElementById(nextId);
 
     if (!grid || (!prevBtn && !nextBtn)) return;
 
-    const getStep = () => {
-      const card = grid.querySelector('.service-card');
-      const styles = window.getComputedStyle(grid);
-      const gap = parseFloat(styles.columnGap || styles.gap) || 16;
-      return (card ? card.getBoundingClientRect().width : grid.clientWidth) + gap;
-    };
+    let rafPending = false;
+    let cachedStep = 0;
 
     const updateNavState = () => {
-      const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth - 6);
-      if (prevBtn) prevBtn.disabled = grid.scrollLeft <= 6;
-      if (nextBtn) nextBtn.disabled = grid.scrollLeft >= maxScroll;
+      rafPending = false;
+      // READ phase
+      const scrollLeft = grid.scrollLeft;
+      const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth - edgeThreshold);
+      const prevDisabled = scrollLeft <= edgeThreshold;
+      const nextDisabled = scrollLeft >= maxScroll;
+      // WRITE phase (solo se cambiato)
+      if (prevBtn && prevBtn.disabled !== prevDisabled) prevBtn.disabled = prevDisabled;
+      if (nextBtn && nextBtn.disabled !== nextDisabled) nextBtn.disabled = nextDisabled;
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(updateNavState);
+      }
+    };
+
+    const scrollByStep = (dir) => {
+      window.requestAnimationFrame(() => {
+        if (!cachedStep) {
+          const card = grid.querySelector(cardSelector);
+          const styles = window.getComputedStyle(grid);
+          const gap = parseFloat(styles.columnGap || styles.gap) || 16;
+          cachedStep = (card ? card.getBoundingClientRect().width : grid.clientWidth) + gap;
+        }
+        grid.scrollBy({ left: dir * cachedStep, behavior: 'smooth' });
+      });
     };
 
     if (prevBtn) {
       prevBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        grid.scrollBy({ left: -getStep(), behavior: 'smooth' });
+        scrollByStep(-1);
       });
     }
 
     if (nextBtn) {
       nextBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        grid.scrollBy({ left: getStep(), behavior: 'smooth' });
+        scrollByStep(1);
       });
     }
 
-    grid.addEventListener('scroll', updateNavState, { passive: true });
-    window.addEventListener('resize', updateNavState);
-    setTimeout(updateNavState, 150);
+    grid.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+      cachedStep = 0;
+      scheduleUpdate();
+    }, { passive: true });
+    scheduleUpdate();
   };
 
-  initServicesGridScroll();
+  initHorizontalScrollNav({
+    gridSelector: '.rooms-grid',
+    prevId: 'roomsScrollPrev',
+    nextId: 'roomsScrollNext',
+    cardSelector: '.room-card',
+    edgeThreshold: 5
+  });
 
-  /* -------- Reviews Grid Horizontal Carousel Controls (Home Page Mobile) -------- */
-  const initReviewsGridScroll = () => {
-    const grid = document.querySelector('#recensioni .reviews-grid');
-    const prevBtn = document.getElementById('reviewsScrollPrev');
-    const nextBtn = document.getElementById('reviewsScrollNext');
+  initHorizontalScrollNav({
+    gridSelector: '#servizi-preview .services-grid',
+    prevId: 'servicesScrollPrev',
+    nextId: 'servicesScrollNext',
+    cardSelector: '.service-card',
+    edgeThreshold: 6
+  });
 
-    if (!grid || (!prevBtn && !nextBtn)) return;
+  initHorizontalScrollNav({
+    gridSelector: '#recensioni .reviews-grid',
+    prevId: 'reviewsScrollPrev',
+    nextId: 'reviewsScrollNext',
+    cardSelector: '.review-card',
+    edgeThreshold: 6
+  });
 
-    const getStep = () => {
-      const card = grid.querySelector('.review-card');
-      const styles = window.getComputedStyle(grid);
-      const gap = parseFloat(styles.columnGap || styles.gap) || 16;
-      return (card ? card.getBoundingClientRect().width : grid.clientWidth) + gap;
-    };
-
-    const updateNavState = () => {
-      const maxScroll = Math.max(0, grid.scrollWidth - grid.clientWidth - 6);
-      if (prevBtn) prevBtn.disabled = grid.scrollLeft <= 6;
-      if (nextBtn) nextBtn.disabled = grid.scrollLeft >= maxScroll;
-    };
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        grid.scrollBy({ left: -getStep(), behavior: 'smooth' });
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        grid.scrollBy({ left: getStep(), behavior: 'smooth' });
-      });
-    }
-
-    grid.addEventListener('scroll', updateNavState, { passive: true });
-    window.addEventListener('resize', updateNavState);
-    setTimeout(updateNavState, 150);
-  };
-
-  initReviewsGridScroll();
-
-  /* -------- Home Showcase Gallery Carousel (FOTO CHE SCORRONO – solo frecce) -------- */
+  /* -------- Home Showcase Gallery Carousel (FOTO CHE SCORRONO – solo frecce, rAF) -------- */
   const initHomeGalleryCarousel = () => {
     const carousel = document.getElementById('homeGalleryCarousel');
     if (!carousel) return;
@@ -610,31 +592,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!track || !cards.length) return;
 
-    const getStep = () => {
-      const card = cards[0];
-      const styles = window.getComputedStyle(track);
-      const gap = parseFloat(styles.columnGap || styles.gap) || 20;
-      return card.getBoundingClientRect().width + gap;
-    };
+    let cachedStep = 0;
+    window.addEventListener('resize', () => { cachedStep = 0; }, { passive: true });
 
     const scrollStep = (dir) => {
-      const step = getStep();
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      if (maxScroll <= 4) return;
+      window.requestAnimationFrame(() => {
+        if (!cachedStep) {
+          const styles = window.getComputedStyle(track);
+          const gap = parseFloat(styles.columnGap || styles.gap) || 20;
+          cachedStep = cards[0].getBoundingClientRect().width + gap;
+        }
+        const scrollLeft = track.scrollLeft;
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (maxScroll <= 4) return;
 
-      if (dir > 0) {
-        if (track.scrollLeft >= maxScroll - 8) {
-          track.scrollTo({ left: 0, behavior: 'smooth' });
+        if (dir > 0) {
+          if (scrollLeft >= maxScroll - 8) {
+            track.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            track.scrollBy({ left: cachedStep, behavior: 'smooth' });
+          }
         } else {
-          track.scrollBy({ left: step, behavior: 'smooth' });
+          if (scrollLeft <= 8) {
+            track.scrollTo({ left: maxScroll, behavior: 'smooth' });
+          } else {
+            track.scrollBy({ left: -cachedStep, behavior: 'smooth' });
+          }
         }
-      } else {
-        if (track.scrollLeft <= 8) {
-          track.scrollTo({ left: maxScroll, behavior: 'smooth' });
-        } else {
-          track.scrollBy({ left: -step, behavior: 'smooth' });
-        }
-      }
+      });
     };
 
     // Auto-scroll fluido (rispetta prefers-reduced-motion e pausa su hover/touch/lightbox)
