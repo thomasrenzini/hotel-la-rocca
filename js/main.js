@@ -2,9 +2,29 @@
    main.js – Hotel la Rocca | Interazioni principali
    ============================================================ */
 
-/* -------- Link CRM Prenotazioni Esterno (punto unico centralizzato) -------- */
-// TODO: CRM LINK — sostituire "#" con l'URL reale del CRM esterno (es. "https://booking.tuocrm.com/...")
-const CRM_BOOKING_URL = "#";
+/* -------- Configurazione Passepartout Cloud (Booking Engine + Preventivi) -------- */
+const PASSEPARTOUT_PORTAL_ID = '26361';
+const PASSEPARTOUT_SUPPORTED_LANGS = ['it', 'en', 'de', 'fr'];
+
+function getCurrentPageLang() {
+  const htmlLang = (document.documentElement.lang || '').toLowerCase().slice(0, 2);
+  if (PASSEPARTOUT_SUPPORTED_LANGS.includes(htmlLang)) return htmlLang;
+  const pathMatch = window.location.pathname.match(/^\/(en|de|fr)(?:\/|$)/i);
+  if (pathMatch) return pathMatch[1].toLowerCase();
+  return 'it';
+}
+
+function getPassepartoutBookingUrl(lang = getCurrentPageLang()) {
+  const safeLang = PASSEPARTOUT_SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+  return `https://booking.passepartout.cloud/booking?oidPortale=${PASSEPARTOUT_PORTAL_ID}&lingua=${safeLang}`;
+}
+
+function getPassepartoutQuoteUrl(lang = getCurrentPageLang()) {
+  const safeLang = PASSEPARTOUT_SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+  return `https://booking.passepartout.cloud/booking/formv1?oidPortale=${PASSEPARTOUT_PORTAL_ID}&lingua=${safeLang}`;
+}
+
+const CRM_BOOKING_URL = getPassepartoutBookingUrl();
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -133,39 +153,205 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* -------- Prenotazioni / Preventivi → Link CRM Esterno Centralizzato -------- */
+  /* -------- Passepartout Booking Engine (<a>) & Modulo Preventivi formv1 (<button>) -------- */
   const initCrmBookingLinks = () => {
     const bookingButtons = document.querySelectorAll('[data-crm-booking], .btn-richiedi');
     if (!bookingButtons.length) return;
 
-    const crmUrl = (typeof CRM_BOOKING_URL === 'string' ? CRM_BOOKING_URL.trim() : '#') || '#';
-    const hasLiveCrmUrl = crmUrl !== '#';
+    const currentLang = getCurrentPageLang();
+    const bookingUrl = getPassepartoutBookingUrl(currentLang);
+    const quoteUrl = getPassepartoutQuoteUrl(currentLang);
+
+    const modalCopyByLang = {
+      it: {
+        overline: 'Hotel La Rocca • San Marino',
+        title: 'Richiedi un Preventivo',
+        roomLabel: 'Camera selezionata:',
+        bookOnline: 'Prenota subito online',
+        closeLabel: 'Chiudi finestra preventivo',
+        iframeTitle: 'Modulo richiesta preventivo Passepartout – Hotel La Rocca',
+        loading: 'Caricamento modulo preventivo…'
+      },
+      en: {
+        overline: 'Hotel La Rocca • San Marino',
+        title: 'Request a Quote',
+        roomLabel: 'Selected room:',
+        bookOnline: 'Book online now',
+        closeLabel: 'Close quote window',
+        iframeTitle: 'Passepartout quote request form – Hotel La Rocca',
+        loading: 'Loading quote form…'
+      },
+      de: {
+        overline: 'Hotel La Rocca • San Marino',
+        title: 'Unverbindliches Angebot',
+        roomLabel: 'Gewähltes Zimmer:',
+        bookOnline: 'Direkt online buchen',
+        closeLabel: 'Angebotsfenster schließen',
+        iframeTitle: 'Passepartout Angebotsformular – Hotel La Rocca',
+        loading: 'Angebotsformular wird geladen…'
+      },
+      fr: {
+        overline: 'Hôtel La Rocca • Saint-Marin',
+        title: 'Demander un Devis',
+        roomLabel: 'Chambre sélectionnée :',
+        bookOnline: 'Réserver en ligne',
+        closeLabel: 'Fermer la fenêtre de devis',
+        iframeTitle: 'Formulaire de demande de devis Passepartout – Hôtel La Rocca',
+        loading: 'Chargement du formulaire…'
+      }
+    };
+
+    const genericRoomValues = new Set([
+      '',
+      'da definire',
+      'to be defined',
+      'noch festzulegen',
+      'à définir'
+    ]);
+
+    const mobileQuoteMq = window.matchMedia('(max-width: 768px)');
+    let quoteModalEl = null;
+    let quoteIframeEl = null;
+    let quoteLoaderEl = null;
+    let quoteRoomBadgeEl = null;
+    let quoteCloseBtnEl = null;
+    let lastTriggerEl = null;
+
+    const closeQuoteModal = () => {
+      if (!quoteModalEl || !quoteModalEl.classList.contains('active')) return;
+      quoteModalEl.classList.remove('active');
+      quoteModalEl.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+      }
+    };
+
+    const ensureQuoteModal = () => {
+      if (quoteModalEl) return quoteModalEl;
+      const copy = modalCopyByLang[currentLang] || modalCopyByLang.it;
+
+      const overlay = document.createElement('div');
+      overlay.className = 'pp-quote-modal-overlay';
+      overlay.id = 'ppQuoteModal';
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.innerHTML = `
+        <div class="pp-quote-modal" role="dialog" aria-modal="true" aria-labelledby="ppQuoteModalTitle">
+          <div class="pp-quote-modal-header">
+            <div class="pp-quote-modal-heading">
+              <span class="pp-quote-modal-overline">${copy.overline}</span>
+              <h2 class="pp-quote-modal-title" id="ppQuoteModalTitle">${copy.title}</h2>
+              <p class="pp-quote-modal-room" hidden></p>
+            </div>
+            <div class="pp-quote-modal-actions">
+              <a href="${bookingUrl}" target="_blank" rel="noopener noreferrer" class="pp-quote-booking-link">
+                <span>${copy.bookOnline}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <button type="button" class="pp-quote-modal-close" aria-label="${copy.closeLabel}">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="pp-quote-modal-body">
+            <div class="pp-quote-loader" aria-live="polite">
+              <span class="pp-quote-spinner" aria-hidden="true"></span>
+              <span>${copy.loading}</span>
+            </div>
+            <iframe class="pp-quote-iframe" frameborder="0" width="100%" height="740" referrerpolicy="unsafe-url" title="${copy.iframeTitle}"></iframe>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(overlay);
+      quoteModalEl = overlay;
+      quoteIframeEl = overlay.querySelector('.pp-quote-iframe');
+      quoteLoaderEl = overlay.querySelector('.pp-quote-loader');
+      quoteRoomBadgeEl = overlay.querySelector('.pp-quote-modal-room');
+      quoteCloseBtnEl = overlay.querySelector('.pp-quote-modal-close');
+
+      quoteIframeEl.addEventListener('load', () => {
+        if (quoteIframeEl.getAttribute('src')) {
+          quoteLoaderEl.classList.add('is-hidden');
+        }
+      });
+
+      quoteCloseBtnEl.addEventListener('click', closeQuoteModal);
+      overlay.addEventListener('click', (evt) => {
+        if (evt.target === overlay) closeQuoteModal();
+      });
+      document.addEventListener('keydown', (evt) => {
+        if (evt.key === 'Escape' && quoteModalEl.classList.contains('active')) {
+          closeQuoteModal();
+        }
+      });
+
+      return overlay;
+    };
+
+    const openQuoteModal = (cameraName, triggerEl) => {
+      const copy = modalCopyByLang[currentLang] || modalCopyByLang.it;
+      lastTriggerEl = triggerEl || null;
+      ensureQuoteModal();
+
+      const cleanedRoom = (cameraName || '').trim();
+      if (cleanedRoom && !genericRoomValues.has(cleanedRoom.toLowerCase())) {
+        quoteRoomBadgeEl.textContent = `${copy.roomLabel} ${cleanedRoom}`;
+        quoteRoomBadgeEl.hidden = false;
+      } else {
+        quoteRoomBadgeEl.textContent = '';
+        quoteRoomBadgeEl.hidden = true;
+      }
+
+      if (quoteIframeEl.getAttribute('src') !== quoteUrl) {
+        quoteLoaderEl.classList.remove('is-hidden');
+        quoteIframeEl.setAttribute('src', quoteUrl);
+      }
+
+      quoteModalEl.classList.add('active');
+      quoteModalEl.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      window.requestAnimationFrame(() => {
+        if (quoteCloseBtnEl) quoteCloseBtnEl.focus();
+      });
+    };
+
+    const openQuoteInNewTab = () => {
+      const tempLink = document.createElement('a');
+      tempLink.href = quoteUrl;
+      tempLink.target = '_blank';
+      tempLink.rel = 'noopener';
+      tempLink.setAttribute('referrerpolicy', 'unsafe-url');
+      tempLink.style.display = 'none';
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+    };
 
     bookingButtons.forEach(btn => {
       if (btn.tagName === 'A') {
-        btn.setAttribute('href', hasLiveCrmUrl ? crmUrl : '#');
-        if (hasLiveCrmUrl) {
-          btn.setAttribute('target', '_blank');
-          btn.setAttribute('rel', 'noopener noreferrer');
-        } else {
-          btn.removeAttribute('target');
-          btn.removeAttribute('rel');
-        }
+        btn.setAttribute('href', bookingUrl);
+        btn.setAttribute('target', '_blank');
+        btn.setAttribute('rel', 'noopener noreferrer');
+
+        btn.addEventListener('click', () => {
+          if (typeof closeNavOverlay === 'function') {
+            closeNavOverlay();
+          }
+        });
+        return;
       }
 
       btn.addEventListener('click', (e) => {
+        e.preventDefault();
         if (typeof closeNavOverlay === 'function') {
           closeNavOverlay();
         }
 
-        if (!hasLiveCrmUrl) {
-          e.preventDefault();
-          return;
-        }
-
-        if (btn.tagName !== 'A') {
-          e.preventDefault();
-          window.open(crmUrl, '_blank', 'noopener,noreferrer');
+        if (mobileQuoteMq.matches) {
+          openQuoteInNewTab();
+        } else {
+          openQuoteModal(btn.getAttribute('data-camera'), btn);
         }
       });
     });

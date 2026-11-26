@@ -2307,6 +2307,205 @@ h6 {
   box-shadow: 0 4px 20px rgba(197, 160, 89, 0.3);
 }
 
+/* ---------- MODAL PREVENTIVO PASSEPARTOUT (DESKTOP) ---------- */
+.pp-quote-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 26, 20, 0.82);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.pp-quote-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pp-quote-modal {
+  position: relative;
+  width: min(820px, calc(100vw - 2.5rem));
+  max-height: calc(100vh - 2.5rem);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1.5px solid rgba(197, 160, 89, 0.6);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(197, 160, 89, 0.18);
+  transform: translateY(18px) scale(0.98);
+  transition: transform 0.32s var(--ease-out-expo);
+}
+
+.pp-quote-modal-overlay.active .pp-quote-modal {
+  transform: translateY(0) scale(1);
+}
+
+.pp-quote-modal-header {
+  background: #232920;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+  padding: 1.15rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.pp-quote-modal-heading {
+  min-width: 0;
+}
+
+.pp-quote-modal-overline {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.15rem;
+}
+
+.pp-quote-modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-text-light);
+  margin: 0;
+}
+
+.pp-quote-modal-room {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(197, 160, 89, 0.15);
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #E7D2A2;
+  line-height: 1.3;
+}
+
+.pp-quote-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.pp-quote-booking-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 160, 89, 0.5);
+  background: rgba(197, 160, 89, 0.1);
+  color: #E7D2A2;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.pp-quote-booking-link:hover,
+.pp-quote-booking-link:focus-visible {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: #1D221B;
+  outline: none;
+}
+
+.pp-quote-modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 248, 245, 0.25);
+  background: rgba(250, 248, 245, 0.06);
+  color: var(--color-text-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.pp-quote-modal-close:hover,
+.pp-quote-modal-close:focus-visible {
+  background: rgba(197, 160, 89, 0.2);
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+  outline: none;
+}
+
+.pp-quote-modal-body {
+  position: relative;
+  flex: 1 1 auto;
+  background: #ffffff;
+  overflow: hidden;
+  min-height: 480px;
+}
+
+.pp-quote-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  background: #ffffff;
+  color: #232920;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  z-index: 2;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.pp-quote-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pp-quote-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(197, 160, 89, 0.25);
+  border-top-color: var(--color-gold);
+  animation: ppQuoteSpin 0.8s linear infinite;
+}
+
+@keyframes ppQuoteSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pp-quote-iframe {
+  display: block;
+  width: 100%;
+  height: min(740px, calc(100vh - 150px));
+  min-height: 480px;
+  border: 0;
+  background: #ffffff;
+}
+
 /* ---------- MODAL PREVENTIVO ---------- */
 .modal-overlay {
   position: fixed;
