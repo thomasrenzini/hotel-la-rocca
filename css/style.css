@@ -6508,3 +6508,1415 @@ body::-webkit-scrollbar {
     color: #fff;
   }
 }
+
+/* ============================================================
+   MENU DEL BAR – DODA' CAFFÈ (HOTEL LA ROCCA DESIGN SYSTEM)
+   ============================================================ */
+html:has(body.menu-bar-page),
+body.menu-bar-page {
+  overflow-x: clip;
+}
+
+body.menu-bar-page {
+  background-color: #F2EFE9;
+  color: #1D221B;
+}
+
+body.menu-bar-page.has-menu-table-bar .footer {
+  padding-bottom: 6.25rem;
+}
+
+/* Hero compatto Menu Bar */
+.page-hero.page-hero-menu-bar {
+  min-height: 360px;
+  padding: calc(var(--nav-height) + 2.5rem) 0 3rem;
+}
+
+.page-hero.page-hero-menu-bar .page-hero-brand-logo img {
+  height: 112px;
+  width: auto;
+}
+
+.menu-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(191, 161, 99, 0.55);
+  background: rgba(35, 41, 32, 0.72);
+  color: #FAF8F5;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.menu-back-link:hover,
+.menu-back-link:focus-visible {
+  background: #BFA163;
+  border-color: #BFA163;
+  color: #1D221B;
+  outline: none;
+}
+
+/* Barra Sticky Ricerca + Categorie */
+.menu-controls-sticky {
+  position: sticky;
+  top: var(--menu-sticky-top, 74px);
+  z-index: 900;
+  background: rgba(250, 248, 245, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(191, 161, 99, 0.28);
+  border-bottom: 1px solid rgba(191, 161, 99, 0.35);
+  box-shadow: 0 8px 26px rgba(29, 34, 27, 0.08);
+  padding: 0.9rem 0 0.75rem;
+}
+
+.menu-controls-inner {
+  max-width: 980px;
+}
+
+.menu-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.menu-search-box {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+
+.menu-search-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: #5C6450;
+  pointer-events: none;
+}
+
+.menu-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 2.5rem 0 2.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(35, 41, 32, 0.18);
+  background: #FFFFFF;
+  color: #1D221B;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-appearance: none;
+}
+
+.menu-search-input::placeholder {
+  color: #6B7361;
+  font-weight: 400;
+}
+
+.menu-search-input:focus {
+  border-color: #BFA163;
+  box-shadow: 0 0 0 3px rgba(191, 161, 99, 0.2);
+}
+
+.menu-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.menu-search-clear {
+  position: absolute;
+  right: 0.6rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(35, 41, 32, 0.08);
+  color: #232920;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.menu-search-clear[hidden] {
+  display: none;
+}
+
+.menu-search-clear:hover {
+  background: rgba(191, 161, 99, 0.28);
+}
+
+.menu-allergens-btn {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 1rem 0 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(191, 161, 99, 0.65);
+  background: #232920;
+  color: #FAF8F5;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.menu-allergens-btn:hover,
+.menu-allergens-btn:focus-visible {
+  background: #BFA163;
+  border-color: #BFA163;
+  color: #1D221B;
+  outline: none;
+}
+
+.menu-info-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #BFA163;
+  color: #BFA163;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-allergens-btn:hover .menu-info-dot,
+.menu-allergens-btn:focus-visible .menu-info-dot {
+  border-color: #1D221B;
+  color: #1D221B;
+}
+
+/* Pillole categorie scorrevoli orizzontalmente */
+.menu-categories-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.menu-strip-arrow {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(191, 161, 99, 0.65);
+  background: #232920;
+  color: #F4E6C3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menu-strip-arrow[hidden] {
+  display: none;
+}
+
+.menu-strip-arrow:hover {
+  background: #BFA163;
+  color: #1D221B;
+}
+
+.menu-categories-strip {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0.15rem 0 0.25rem;
+}
+
+.menu-categories-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-cat-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(35, 41, 32, 0.18);
+  background: #FFFFFF;
+  color: #232920;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-cat-pill:hover {
+  border-color: #BFA163;
+  color: #1D221B;
+}
+
+.menu-cat-pill.is-active {
+  background: #232920;
+  border-color: #BFA163;
+  color: #F4E6C3;
+  box-shadow: 0 4px 12px rgba(29, 34, 27, 0.18);
+}
+
+/* Area Contenuto Lista Prodotti */
+.menu-content-wrap {
+  padding: 2.25rem 0 4rem;
+  background: #F2EFE9;
+  min-height: 55vh;
+}
+
+.menu-content-container {
+  max-width: 980px;
+}
+
+.menu-cat-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(191, 161, 99, 0.35);
+}
+
+.menu-cat-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  font-weight: 600;
+  color: #1D221B;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.menu-cat-count {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5C6450;
+  white-space: nowrap;
+}
+
+.menu-coperto-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.05rem;
+  margin-bottom: 1.4rem;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(191, 161, 99, 0.55);
+  border-left: 3.5px solid #BFA163;
+  color: #232920;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.menu-subcat-block {
+  margin-bottom: 2rem;
+}
+
+.menu-subcat-block:last-of-type {
+  margin-bottom: 0;
+}
+
+.menu-subcat-header {
+  margin-bottom: 0.85rem;
+  padding-left: 0.15rem;
+}
+
+.menu-subcat-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #232920;
+  margin: 0;
+}
+
+.menu-subcat-subtitle {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #5C6450;
+  margin: 0.15rem 0 0;
+}
+
+.menu-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+/* Card Prodotto */
+.menu-item-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(191, 161, 99, 0.24);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  box-shadow: 0 3px 12px rgba(29, 34, 27, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-item-card:hover {
+  border-color: rgba(191, 161, 99, 0.55);
+  box-shadow: 0 6px 18px rgba(29, 34, 27, 0.07);
+}
+
+.menu-item-card.has-selected {
+  border-color: #BFA163;
+  box-shadow: 0 4px 16px rgba(191, 161, 99, 0.18);
+  background: #FFFEFC;
+}
+
+.menu-item-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-item-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.menu-item-breadcrumb {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A6F36;
+  margin-bottom: 0.2rem;
+}
+
+.menu-item-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+}
+
+.menu-item-name {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1D221B;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.menu-frozen-star {
+  color: #9C7D3C;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.menu-item-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.menu-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.menu-badge-titano {
+  background: rgba(124, 133, 101, 0.14);
+  color: #3E4832;
+  border: 1px solid rgba(124, 133, 101, 0.32);
+}
+
+.menu-badge-casa {
+  background: #232920;
+  color: #E7D2A2;
+  border: 1px solid rgba(191, 161, 99, 0.5);
+}
+
+.menu-note-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(191, 161, 99, 0.14);
+  color: #7A5F26;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.menu-item-desc {
+  font-size: 0.87rem;
+  color: #555E4B;
+  line-height: 1.48;
+  margin: 0.3rem 0 0;
+}
+
+/* Chip Allergeni cliccabile */
+.menu-allergen-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.14rem 0.42rem 0.14rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(191, 161, 99, 0.52);
+  background: rgba(191, 161, 99, 0.1);
+  color: #7A5F26;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-allergen-chip:hover,
+.menu-allergen-chip:focus-visible {
+  background: #232920;
+  border-color: #232920;
+  color: #F4E6C3;
+  outline: none;
+}
+
+.menu-allergen-i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #BFA163;
+  color: #1D221B;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.68rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Prezzo e Stepper + / - */
+.menu-item-right {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+}
+
+.menu-price {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1D221B;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-price-sq {
+  font-weight: 500;
+  font-style: italic;
+  color: #5C6450;
+  font-size: 0.88rem;
+}
+
+.menu-qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.menu-qty-control.is-selected {
+  background: #232920;
+  padding: 2px;
+  border: 1px solid #BFA163;
+}
+
+.menu-qty-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #BFA163;
+  background: #FAF8F5;
+  color: #232920;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-qty-btn:hover {
+  background: #BFA163;
+  color: #1D221B;
+}
+
+.menu-qty-btn:active {
+  transform: scale(0.94);
+}
+
+.menu-qty-minus,
+.menu-qty-num {
+  display: none;
+}
+
+.menu-qty-control.is-selected .menu-qty-minus,
+.menu-qty-control.is-selected .menu-qty-num {
+  display: inline-flex;
+}
+
+.menu-qty-control.is-selected .menu-qty-btn {
+  width: 30px;
+  height: 30px;
+  border-color: transparent;
+  background: transparent;
+  color: #FAF8F5;
+}
+
+.menu-qty-control.is-selected .menu-qty-plus {
+  background: #BFA163;
+  color: #1D221B;
+}
+
+.menu-qty-control.is-selected .menu-qty-minus:hover {
+  background: rgba(250, 248, 245, 0.14);
+}
+
+.menu-qty-num {
+  min-width: 22px;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #FAF8F5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Varianti / Formati nidificati */
+.menu-variants-list {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed rgba(191, 161, 99, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.menu-variant-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-left: 0.45rem;
+}
+
+.menu-variant-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #3B4234;
+}
+
+/* Vini: Calice & Bottiglia */
+.menu-wine-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.menu-wine-options {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.menu-wine-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 124px;
+  padding: 0.35rem 0.6rem;
+  border-radius: 10px;
+  background: #FAF8F5;
+  border: 1px solid rgba(191, 161, 99, 0.25);
+}
+
+.menu-wine-slot.is-empty {
+  background: transparent;
+  border-color: transparent;
+  min-width: 72px;
+  align-items: center;
+}
+
+.menu-wine-slot-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6B7361;
+  margin-bottom: 0.25rem;
+}
+
+.menu-wine-slot-action {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.menu-wine-dash {
+  color: #A4A99D;
+  font-size: 0.95rem;
+  line-height: 34px;
+}
+
+/* Empty search state */
+.menu-empty-search {
+  background: #FFFFFF;
+  border: 1px solid rgba(191, 161, 99, 0.3);
+  border-radius: 14px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: #3B4234;
+  font-size: 0.98rem;
+}
+
+/* Legenda a fondo categoria */
+.menu-footer-legend {
+  margin-top: 2.25rem;
+  padding: 1.35rem 1.45rem;
+  border-radius: 14px;
+  background: #FAF8F5;
+  border: 1px solid rgba(191, 161, 99, 0.32);
+  color: #3B4234;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.menu-footer-legend p {
+  margin: 0 0 0.55rem;
+}
+
+.menu-footer-legend p:last-child {
+  margin-bottom: 0;
+}
+
+.menu-legend-coperto {
+  color: #1D221B;
+  font-weight: 600;
+}
+
+.menu-legend-allergens strong {
+  color: #8A6F36;
+}
+
+.menu-legend-validity {
+  color: #6B7361;
+  font-style: italic;
+}
+
+/* Barra inferiore fissa "Il mio tavolo" */
+.menu-table-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 960;
+  padding: 0.7rem 0 calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform 0.32s var(--ease-out-expo), opacity 0.25s ease;
+}
+
+.menu-table-bar.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.menu-table-bar-inner {
+  max-width: 980px;
+}
+
+.menu-table-bar-trigger {
+  pointer-events: auto;
+  width: 100%;
+  border: 1.5px solid #BFA163;
+  border-radius: 14px;
+  background: rgba(29, 34, 27, 0.97);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FAF8F5;
+  padding: 0.72rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-table-bar-trigger:hover {
+  transform: translateY(-2px);
+  border-color: #D6B87C;
+}
+
+.menu-table-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.menu-table-count-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #BFA163;
+  color: #1D221B;
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-table-bar-labels {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.menu-table-bar-labels strong {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #FAF8F5;
+}
+
+.menu-table-bar-labels small {
+  font-size: 0.76rem;
+  color: #D8D3C6;
+}
+
+.menu-table-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-shrink: 0;
+}
+
+.menu-table-total-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #F4E6C3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.menu-table-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  background: #BFA163;
+  color: #1D221B;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Modali Allergeni & Riepilogo "Il mio tavolo" */
+.menu-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2150;
+  background: rgba(20, 24, 18, 0.82);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.menu-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu-modal {
+  width: min(640px, 100%);
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1.5px solid #BFA163;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
+  transform: translateY(16px) scale(0.98);
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.menu-modal-overlay.active .menu-modal {
+  transform: translateY(0) scale(1);
+}
+
+.menu-modal-header {
+  background: #232920;
+  border-bottom: 1px solid rgba(191, 161, 99, 0.45);
+  padding: 1.1rem 1.35rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.menu-modal-overline {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #BFA163;
+  margin-bottom: 0.15rem;
+}
+
+.menu-modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #FAF8F5;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.menu-modal-subtitle {
+  margin: 0.3rem 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #E7D2A2;
+}
+
+.menu-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 248, 245, 0.25);
+  background: rgba(250, 248, 245, 0.08);
+  color: #FAF8F5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-modal-close:hover {
+  background: rgba(191, 161, 99, 0.24);
+  border-color: #BFA163;
+}
+
+.menu-modal-body {
+  padding: 1.25rem 1.35rem 1.4rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  color: #1D221B;
+}
+
+/* Modal Allergeni contenuto */
+.menu-alg-highlight-box {
+  background: #FAF6EC;
+  border: 1.5px solid #BFA163;
+  border-radius: 12px;
+  padding: 0.95rem 1.05rem;
+  margin-bottom: 1.15rem;
+}
+
+.menu-alg-item-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1D221B;
+  margin: 0 0 0.25rem;
+}
+
+.menu-alg-section-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7A5F26;
+  margin: 0 0 0.55rem;
+}
+
+.menu-alg-highlight-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.menu-alg-highlight-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: #232920;
+  color: #FAF8F5;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.menu-alg-frozen-tag {
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #7A5F26;
+}
+
+.menu-alg-subtitle {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #5C6450;
+  margin: 0 0 0.75rem;
+}
+
+.menu-alg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.75rem;
+}
+
+.menu-alg-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 8px;
+  background: #F6F4EE;
+  font-size: 0.84rem;
+  color: #232920;
+}
+
+.menu-alg-cell.is-highlighted {
+  background: #FAF3E0;
+  border: 1px solid #BFA163;
+  font-weight: 700;
+  color: #1D221B;
+}
+
+.menu-alg-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #BFA163;
+  color: #1D221B;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-alg-footer-notes {
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(35, 41, 32, 0.12);
+  font-size: 0.8rem;
+  color: #4C5444;
+  line-height: 1.55;
+}
+
+.menu-alg-footer-notes p {
+  margin: 0 0 0.35rem;
+}
+
+/* Modal Riepilogo "Il mio tavolo" (alto contrasto per cameriere/bancone) */
+.menu-summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.menu-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: #FAF8F5;
+  border: 1px solid rgba(35, 41, 32, 0.12);
+}
+
+.menu-summary-item-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.menu-summary-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.menu-summary-qty-x {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #232920;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-summary-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #111510;
+  line-height: 1.3;
+}
+
+.menu-summary-variant {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #555E4B;
+}
+
+.menu-summary-row-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.menu-summary-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #FFFFFF;
+  border: 1px solid rgba(35, 41, 32, 0.2);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.menu-summary-step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #1D221B;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-summary-step-btn:hover {
+  background: rgba(191, 161, 99, 0.25);
+}
+
+.menu-summary-step-val {
+  min-width: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1D221B;
+}
+
+.menu-summary-subtotal {
+  min-width: 62px;
+  text-align: right;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #111510;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-summary-total-box {
+  margin-top: 1.1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: #F2EFE9;
+  border: 1.5px solid #BFA163;
+}
+
+.menu-summary-total-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1D221B;
+}
+
+.menu-summary-total-line small {
+  font-weight: 500;
+  color: #5C6450;
+}
+
+.menu-summary-total-line strong {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #111510;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.menu-summary-coperto-note {
+  margin: 0.65rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border-left: 3px solid #BFA163;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #232920;
+}
+
+.menu-summary-disclaimer {
+  margin: 0.9rem 0 1.15rem;
+  font-size: 0.8rem;
+  color: #555E4B;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.menu-summary-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.menu-btn-clear {
+  padding: 0.72rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(35, 41, 32, 0.28);
+  background: transparent;
+  color: #232920;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-btn-clear:hover {
+  background: #f8e9e9;
+  border-color: #c24b4b;
+  color: #8f2222;
+}
+
+.menu-table-empty {
+  text-align: center;
+  padding: 1.5rem 0.75rem;
+}
+
+.menu-table-empty h3 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: #1D221B;
+  margin: 0 0 0.5rem;
+}
+
+.menu-table-empty p {
+  color: #555E4B;
+  font-size: 0.92rem;
+  margin: 0 0 1.25rem;
+}
+
+/* Mobile Responsive (< 768px) */
+@media (max-width: 768px) {
+  .page-hero.page-hero-menu-bar {
+    min-height: 290px;
+    padding: calc(var(--nav-height) + 1.5rem) 0 2.2rem;
+  }
+
+  .page-hero.page-hero-menu-bar .page-hero-brand-logo img {
+    height: 86px;
+  }
+
+  .menu-controls-sticky {
+    top: var(--menu-sticky-top, 56px);
+    padding: 0.65rem 0 0.55rem;
+  }
+
+  .menu-toolbar-row {
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .menu-search-input,
+  .menu-allergens-btn {
+    height: 40px;
+  }
+
+  .menu-search-input {
+    font-size: 0.88rem;
+  }
+
+  .menu-allergens-btn {
+    padding: 0 0.75rem 0 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .menu-cat-pill {
+    padding: 0.44rem 0.88rem;
+    font-size: 0.8rem;
+  }
+
+  .menu-strip-arrow {
+    display: none !important;
+  }
+
+  .menu-content-wrap {
+    padding: 1.45rem 0 3.25rem;
+  }
+
+  .menu-item-card {
+    padding: 0.85rem 0.95rem;
+  }
+
+  .menu-item-name {
+    font-size: 0.95rem;
+  }
+
+  .menu-item-right {
+    gap: 0.55rem;
+  }
+
+  .menu-price {
+    font-size: 0.94rem;
+  }
+
+  .menu-wine-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .menu-wine-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .menu-wine-slot {
+    min-width: 0;
+    align-items: stretch;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .menu-wine-slot.is-empty {
+    background: #F6F4EE;
+    border-color: rgba(35, 41, 32, 0.08);
+    min-width: 0;
+  }
+
+  .menu-wine-slot-action {
+    justify-content: space-between;
+  }
+
+  .menu-table-bar-trigger {
+    padding: 0.62rem 0.8rem;
+    border-radius: 12px;
+  }
+
+  .menu-table-cta-pill span {
+    display: none;
+  }
+
+  .menu-table-cta-pill {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .menu-alg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-summary-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+
+  .menu-summary-row-right {
+    justify-content: space-between;
+  }
+
+  .menu-summary-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .menu-summary-actions .btn,
+  .menu-summary-actions .menu-btn-clear {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
